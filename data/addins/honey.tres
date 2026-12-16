@@ -4,10 +4,9 @@
 
 [resource]
 script = ExtResource("1_script")
-enabled = false
 id = &"honey"
 display_name = "Honey"
-description = "A golden spoonful."
+description = "A golden spoonful from the honey pot. One sweetener per drink: honey or sugar."
 flag = 2
 color = Color(0.878431, 0.643137, 0.227451, 1)
 sort_order = 1

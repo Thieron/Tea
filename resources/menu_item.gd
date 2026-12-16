@@ -10,8 +10,10 @@ extends Resource
 enum Temperature { HOT, ICED }
 enum Category { TEA, COFFEE, FOOD }
 
-# Add-ins are bit flags. The first six can be ticked on a recipe (required / optional);
-# the three plant milks are never ticked: they stand in for "Milk" when a customer prefers one.
+# Add-ins are bit flags. Milk, sweeteners, syrups and chocolate can be ticked on a recipe
+# (required / optional); the three plant milks are never ticked: they stand in for "Milk" when a
+# customer prefers one. The four seasonal syrups are only around in their season.
+# Honey and sugar are both sweeteners: a drink gets one or the other, never both.
 const EXTRA_MILK: int = 1 << 0
 const EXTRA_HONEY: int = 1 << 1
 const EXTRA_SUGAR: int = 1 << 2
@@ -21,11 +23,19 @@ const EXTRA_CHOCOLATE: int = 1 << 5
 const EXTRA_OAT_MILK: int = 1 << 6
 const EXTRA_ALMOND_MILK: int = 1 << 7
 const EXTRA_COCONUT_MILK: int = 1 << 8
+const EXTRA_LAVENDER: int = 1 << 9
+const EXTRA_STRAWBERRY: int = 1 << 10
+const EXTRA_PUMPKIN_SPICE: int = 1 << 11
+const EXTRA_GINGERBREAD: int = 1 << 12
 const ALL_EXTRAS := [EXTRA_MILK, EXTRA_OAT_MILK, EXTRA_ALMOND_MILK, EXTRA_COCONUT_MILK, EXTRA_HONEY,
-	EXTRA_SUGAR, EXTRA_VANILLA, EXTRA_CARAMEL, EXTRA_CHOCOLATE]
+	EXTRA_SUGAR, EXTRA_VANILLA, EXTRA_CARAMEL, EXTRA_LAVENDER, EXTRA_STRAWBERRY, EXTRA_PUMPKIN_SPICE,
+	EXTRA_GINGERBREAD, EXTRA_CHOCOLATE]
 const MILK_TYPES := [EXTRA_MILK, EXTRA_OAT_MILK, EXTRA_ALMOND_MILK, EXTRA_COCONUT_MILK]
 const ANY_MILK_MASK: int = EXTRA_MILK | EXTRA_OAT_MILK | EXTRA_ALMOND_MILK | EXTRA_COCONUT_MILK
-const ALL_EXTRAS_MASK: int = (1 << 9) - 1
+## Only one of these per drink.
+const SWEETENERS := [EXTRA_HONEY, EXTRA_SUGAR]
+const SWEETENER_MASK: int = EXTRA_HONEY | EXTRA_SUGAR
+const ALL_EXTRAS_MASK: int = (1 << 13) - 1
 ## How often a customer who wants milk picks plain milk when plant milks are available.
 const PLAIN_MILK_CHANCE: float = 0.55
 
@@ -49,6 +59,8 @@ const _TEMPERATURE_HOT_FLAG: int = 1 << Temperature.HOT
 @export var unlocked_by_default: bool = false
 ## XP spent in the catalog to unlock it.
 @export_range(0, 10000, 5) var xp_cost: int = 50
+## Seasonal specials are only on the menu in their season (and customers love them then).
+@export_enum("All year:-1", "Spring:0", "Summer:1", "Autumn:2", "Winter:3") var season: int = -1
 ## Equipment needed first, e.g. "espresso_machine". Leave empty if none.
 @export var required_upgrade_id: StringName = &""
 
@@ -56,9 +68,11 @@ const _TEMPERATURE_HOT_FLAG: int = 1 << Temperature.HOT
 ## Which temperatures customers may ask for (food ignores this).
 @export_flags("Hot", "Iced") var allowed_temperatures: int = _TEMPERATURE_HOT_FLAG
 ## Add-ins that are always part of it (a latte always has milk). Not mentioned in the order text.
-@export_flags("Milk", "Honey", "Sugar", "Vanilla", "Caramel", "Chocolate") var required_extras: int = 0
+@export_flags("Milk:1", "Honey:2", "Sugar:4", "Vanilla:8", "Caramel:16", "Chocolate:32", "Lavender:512",
+	"Strawberry:1024", "Pumpkin Spice:2048", "Gingerbread:4096") var required_extras: int = 0
 ## Add-ins a customer *might* ask for on top ("...with Honey").
-@export_flags("Milk", "Honey", "Sugar", "Vanilla", "Caramel", "Chocolate") var optional_extras: int = 0
+@export_flags("Milk:1", "Honey:2", "Sugar:4", "Vanilla:8", "Caramel:16", "Chocolate:32", "Lavender:512",
+	"Strawberry:1024", "Pumpkin Spice:2048", "Gingerbread:4096") var optional_extras: int = 0
 ## Chance, per optional add-in, that a customer asks for it.
 @export_range(0.0, 1.0, 0.05) var optional_extra_chance: float = 0.35
 ## How often customers pick this compared with others (1 = normal, 2 = twice as often).
@@ -96,6 +110,10 @@ func is_drink() -> bool:
 	return get_category() != Category.FOOD
 
 
+func is_seasonal() -> bool:
+	return season >= 0
+
+
 static func category_name(category: Category) -> String:
 	match category:
 		Category.COFFEE:
@@ -112,11 +130,12 @@ func allows_temperature(temperature: Temperature) -> bool:
 
 
 ## Picks a temperature for an order. The ice maker never runs out, so ice is always available.
-func roll_temperature(rng: RandomNumberGenerator, ice_available: bool = true) -> Temperature:
+## iced_chance: how likely "iced" is when it can be either (more in summer, less in winter).
+func roll_temperature(rng: RandomNumberGenerator, ice_available: bool = true, iced_chance: float = 0.5) -> Temperature:
 	var can_hot := allows_temperature(Temperature.HOT)
 	var can_iced := allows_temperature(Temperature.ICED) and ice_available
 	if can_hot and can_iced:
-		return Temperature.ICED if rng.randf() < 0.5 else Temperature.HOT
+		return Temperature.ICED if rng.randf() < iced_chance else Temperature.HOT
 	return Temperature.ICED if can_iced else Temperature.HOT
 
 
@@ -132,6 +151,9 @@ func roll_extras(rng: RandomNumberGenerator, available_mask: int = ALL_EXTRAS_MA
 			extras |= flag
 	if (extras & EXTRA_MILK) != 0:
 		extras = (extras & ~ANY_MILK_MASK) | pick_milk(rng, available_mask)
+	# One sweetener per drink: honey or sugar, never both.
+	if (extras & SWEETENER_MASK) == SWEETENER_MASK:
+		extras &= ~(EXTRA_HONEY if rng.randf() < 0.5 else EXTRA_SUGAR)
 	return extras
 
 
@@ -167,6 +189,18 @@ static func is_milk(flag: int) -> bool:
 	return (ANY_MILK_MASK & flag) != 0
 
 
+static func is_sweetener(flag: int) -> bool:
+	return (SWEETENER_MASK & flag) != 0
+
+
+## The sweetener flag in a set of add-ins (0 if none).
+static func sweetener_in(extras: int) -> int:
+	for flag: int in SWEETENERS:
+		if (extras & flag) != 0:
+			return flag
+	return 0
+
+
 ## The milk flag in a set of add-ins (0 if none).
 static func milk_in(extras: int) -> int:
 	for flag: int in MILK_TYPES:
@@ -195,6 +229,14 @@ static func extra_to_item_id(flag: int) -> StringName:
 			return &"almond_milk"
 		EXTRA_COCONUT_MILK:
 			return &"coconut_milk"
+		EXTRA_LAVENDER:
+			return &"lavender_syrup"
+		EXTRA_STRAWBERRY:
+			return &"strawberry_syrup"
+		EXTRA_PUMPKIN_SPICE:
+			return &"pumpkin_spice_syrup"
+		EXTRA_GINGERBREAD:
+			return &"gingerbread_syrup"
 	return &""
 
 
@@ -218,6 +260,14 @@ static func extra_display_name(flag: int) -> String:
 			return "Almond Milk"
 		EXTRA_COCONUT_MILK:
 			return "Coconut Milk"
+		EXTRA_LAVENDER:
+			return "Lavender"
+		EXTRA_STRAWBERRY:
+			return "Strawberry"
+		EXTRA_PUMPKIN_SPICE:
+			return "Pumpkin Spice"
+		EXTRA_GINGERBREAD:
+			return "Gingerbread"
 	return "?"
 
 
@@ -232,8 +282,8 @@ func get_serving_summary() -> String:
 		parts.append("Hot or iced")
 	else:
 		parts.append("Iced" if can_iced else "Hot")
-	# Only mention add-ins that are in the game (honey and sugar are switched off).
-	var in_game: int = GameManager.get_enabled_extras_mask()
+	# Only mention add-ins that are in the game and in season.
+	var in_game: int = GameManager.get_enabled_extras_mask() & GameManager.get_in_season_extras_mask()
 	var always := _extra_names(required_extras & in_game)
 	if not always.is_empty():
 		parts.append("always with " + join_with_and(always).to_lower())
@@ -301,4 +351,6 @@ func get_problems() -> PackedStringArray:
 		problems.append("no temperature is allowed (tick Hot and/or Iced).")
 	if (required_extras & optional_extras) != 0:
 		problems.append("an add-in is ticked as both required and optional.")
+	if (required_extras & SWEETENER_MASK) == SWEETENER_MASK:
+		problems.append("both honey and sugar are required, but a drink only takes one sweetener.")
 	return problems

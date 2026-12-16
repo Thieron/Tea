@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AddIn" format=3]
+
+[ext_resource type="Script" path="res://resources/add_in.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"gingerbread_syrup"
+display_name = "Gingerbread"
+description = "Ginger, molasses and spice. A winter flavour: a fresh batch of 10 arrives with the Syrup Station every winter."
+flag = 4096
+season = 3
+color = Color(0.627451, 0.384314, 0.227451, 1)
+sort_order = 13
+unlocked_by_default = true
+xp_cost = 0
+required_upgrade_id = &"syrup_station"
+starter_stock = 10

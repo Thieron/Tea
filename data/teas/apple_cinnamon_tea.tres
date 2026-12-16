@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"apple_cinnamon_tea"
+display_name = "Apple Cinnamon Tea"
+description = "Spiced apple and cinnamon. An autumn special."
+tin_color = Color(0.709804, 0.266667, 0.180392, 1)
+brewed_color = Color(0.627451, 0.321569, 0.176471, 1)
+sort_order = 9
+unlocked_by_default = true
+xp_cost = 0
+season = 2
+allowed_temperatures = 1
+required_extras = 0
+optional_extras = 6
+steep_time = 9.0
+base_price = 6
+max_tip = 4
+xp_reward = 13

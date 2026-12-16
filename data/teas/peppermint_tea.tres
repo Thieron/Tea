@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"peppermint_tea"
+display_name = "Peppermint Tea"
+description = "Cool, fresh peppermint. A winter special."
+tin_color = Color(0.247059, 0.560784, 0.431373, 1)
+brewed_color = Color(0.788235, 0.713725, 0.352941, 1)
+sort_order = 10
+unlocked_by_default = true
+xp_cost = 0
+season = 3
+allowed_temperatures = 1
+required_extras = 0
+optional_extras = 6
+steep_time = 7.0
+base_price = 6
+max_tip = 4
+xp_reward = 13

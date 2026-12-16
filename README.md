@@ -118,9 +118,7 @@ Esc or Close shuts the computer.
 
 ## Changes after Step 7
 - The milk now lives in a little glass-door mini fridge on the back counter (where the jars were).
-- Honey and sugar are out of the game: customers never ask for them and they're gone from the
-  computer. To bring one back, open `data/addins/honey.tres` (or `sugar.tres`), tick **Enabled**,
-  and put a Dispenser with that add_in_id somewhere in the shop.
+- (Honey and sugar were switched off here; they're back in Step 9, one per drink.)
 - The yellow "static function" warnings are gone, and customers' paths are worked out from
   collision shapes (no more navigation warning at startup).
 
@@ -149,6 +147,43 @@ Esc or Close shuts the computer.
 - The front-left plant moved next to the window to make room, and the syrups moved next to the mini
   fridge so they no longer overlap the matcha frother.
 
+## Try in Step 9 (seasons, weather, sweeteners)
+- **Seasons**: spring, summer, autumn and winter, 21 days each (a year is 84 days). Day 1 is the
+  first day of spring. The HUD shows the date and the weather, e.g. "Spring, Day 3 · Rainy".
+- **Weather** is rolled each morning from the season's odds and lasts all day:
+  - Sunny, Cloudy, Rainy (spring, summer showers, autumn), Snowy (winter) and Foggy.
+  - Clouds dim the sun and grey the sky. Rain and snow fall over the street (watch through the
+    window), fog pulls the haze in, the sidewalk goes dark and shiny in the rain, and you hear the
+    rain (snow muffles the street).
+  - People on the sidewalk carry umbrellas on wet days. Nobody sits on the patio in rain or snow,
+    and fewer customers come out in bad weather.
+  - Iced drinks are more popular in summer and on sunny days; hot ones in winter and when it's wet.
+- **The street changes**: tree leaves are fresh green and blossom in spring, deep green in
+  summer, orange, red and gold in autumn, and snowy in winter. Autumn leaves blow down the
+  street, blossom petals drift in spring, fireflies come out on summer nights, and in winter
+  there's snow on the roofs, sills, awnings, signs and planters, and banks of snow along the curbs.
+- **Seasonal specials**: free, and on the menu only in their season (customers love them then):
+  - Spring: Cherry Blossom Tea, Lavender Latte, Strawberry Shortcake, Lavender syrup.
+  - Summer: Peach Iced Tea, Strawberry Latte (iced), Lemon Tart, Strawberry syrup.
+  - Autumn: Apple Cinnamon Tea, Pumpkin Spice Latte, Pumpkin Pie, Pumpkin Spice syrup.
+  - Winter: Peppermint Tea, Gingerbread Latte, Gingerbread Cookies, Gingerbread syrup.
+  The seasonal tea tin appears on the tea shelf and the dessert in the display fridge; the lattes
+  need the Espresso Machine, the desserts the Display Fridge, and the syrup the Syrup Station. A
+  fresh batch of the season's syrup (10) arrives each season (third pump on the syrup station).
+  Restock it at the computer while it's in season. Seasonal syrups also turn up in
+  cappuccinos, hot chocolates and matcha lattes. The chalkboard sign out front and the top of the
+  menu board list the specials. The catalog shows when each one comes back.
+- **Seasonal decorations** (computer > Decorations): Spring Blossoms, Summer Sunshine, Autumn
+  Harvest and Winter Lights. Buy them any time; each comes out only in its season (counter
+  centrepiece, window garland, planters or pumpkins by the door, and in winter a little tree, a
+  wreath, window lights and stockings on the fireplace).
+- **Sugar and honey are back**: a sugar jar and a honey pot sit on top of the mini fridge, from
+  the start. One sweetener per drink: customers ask for sugar or honey, never both, and a cup
+  that has one won't take the other.
+- The matcha frother moved a little to the right to make room for the third syrup pump.
+- Testing (only when you play from the editor): **F9** jumps to the first day of the next season,
+  **F10** switches to the next kind of weather. Both are saved, so use a spare save slot.
+
 ## Adding content in the Inspector
 - New tea / coffee / food: right-click `data/teas/`, `data/coffee/` or `data/food/` > Create New >
   Resource > TeaRecipe, CoffeeRecipe or FoodRecipe. Give it a unique `id`. GameManager picks up
@@ -157,6 +192,9 @@ Esc or Close shuts the computer.
   prepared (fridge, oven, griddle), its shape and the stock item it uses.
 - New add-in: `data/addins/` > AddIn. The flag must be one of MenuItem.EXTRA_* (they're fixed in
   code); put a Dispenser with the same add_in_id somewhere in the shop.
+- Seasonal anything: set `season` on a menu item, add-in or decoration UpgradeItem (and on the
+  owned_decoration.gd node in the shop). Tweak the weather odds, iced-drink chances and customer
+  numbers per season in `resources/seasons.gd`.
 - New swatch colour: add a hex code to a palette in `resources/character_appearance.gd`.
 - New hair style / accessory: add it to the enum in `character_appearance.gd`, then add a child
   node with the same name under HeadPivot/Hair or HeadPivot/Accessories in `character_model.tscn`.

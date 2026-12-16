@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AddIn" format=3]
+
+[ext_resource type="Script" path="res://resources/add_in.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"pumpkin_spice_syrup"
+display_name = "Pumpkin Spice"
+description = "Pumpkin, cinnamon and nutmeg. A autumn flavour: a fresh batch of 10 arrives with the Syrup Station every autumn."
+flag = 2048
+season = 2
+color = Color(0.85098, 0.509804, 0.168627, 1)
+sort_order = 12
+unlocked_by_default = true
+xp_cost = 0
+required_upgrade_id = &"syrup_station"
+starter_stock = 10

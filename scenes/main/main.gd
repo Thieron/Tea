@@ -48,13 +48,14 @@ func _ready() -> void:
 
 	GameManager.cozy_gift_received.connect(_on_cozy_gift)
 	ShopClock.day_started.connect(_on_day_started)
+	ShopClock.season_changed.connect(_on_season_changed)
 	ShopClock.shop_closed.connect(_on_shop_closed)
 	ShopClock.running = true
 	Audio.ambience_enabled = true
 
 	player.set_ui_mode(false)
 	if not ShopClock.opened_today:
-		hud.show_toast("Flip the sign on the door to OPEN to start Day %d." % ShopClock.day, 5.0)
+		hud.show_toast("Flip the sign on the door to OPEN to start the day (%s)." % ShopClock.get_date_text(), 5.0)
 	else:
 		hud.show_toast("Welcome back to the shop!")
 
@@ -65,6 +66,17 @@ func _exit_tree() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if OS.is_debug_build() and key and key.pressed and not key.echo:
+		# Testing shortcuts, only when playing from the editor.
+		if key.keycode == KEY_F9:
+			ShopClock.debug_next_season()
+			hud.show_toast("Test: jumped to %s (%s)." % [ShopClock.get_date_text(), ShopClock.get_weather_name()], 3.0)
+			return
+		if key.keycode == KEY_F10:
+			ShopClock.debug_next_weather()
+			hud.show_toast("Test: the weather is now %s." % ShopClock.get_weather_name().to_lower(), 3.0)
+			return
 	if not event.is_action_pressed("pause"):
 		return
 	get_viewport().set_input_as_handled()
@@ -173,8 +185,49 @@ func _on_cozy_gift(item_id: StringName, amount: int) -> void:
 	hud.show_toast("A friendly neighbour dropped off %d %s!" % [amount, GameManager.item_display_name(item_id)], 3.5)
 
 
-func _on_day_started(day: int) -> void:
-	hud.show_toast("Good morning! Day %d begins. Open until %s." % [day, ShopClock.format_time(ShopClock.close_minute)], 4.0)
+## Set when a new season starts, so the morning toast can announce it.
+var _new_season: bool = false
+
+
+func _on_season_changed(_season: int) -> void:
+	_new_season = ShopClock.running and ShopClock.opened_today
+
+
+func _on_day_started(_day: int) -> void:
+	var weather := _weather_line()
+	if _new_season:
+		_new_season = false
+		hud.show_toast("%s is here! %s %s" % [ShopClock.get_season_name(), _seasonal_menu_line(), weather], 7.0)
+		return
+	hud.show_toast("Good morning! %s. %s Open until %s." % [ShopClock.get_date_text(), weather,
+		ShopClock.format_time(ShopClock.close_minute)], 4.5)
+
+
+func _weather_line() -> String:
+	match ShopClock.weather:
+		Seasons.Weather.RAINY:
+			return "It's raining, so the patio's closed today."
+		Seasons.Weather.SNOWY:
+			return "It's snowing! The patio's closed today."
+		Seasons.Weather.FOGGY:
+			return "A foggy one today."
+		Seasons.Weather.CLOUDY:
+			return "Cloudy skies today."
+	return "The sun's out!"
+
+
+## "Specials: Peach Iced Tea, Strawberry Latte and Lemon Tart."
+func _seasonal_menu_line() -> String:
+	var names := PackedStringArray()
+	for recipe: MenuItem in GameManager.get_seasonal_recipes(ShopClock.get_season()):
+		if GameManager.is_recipe_available(recipe):
+			names.append(recipe.display_name)
+	for addin: AddIn in GameManager.get_seasonal_addins(ShopClock.get_season()):
+		if GameManager.is_addin_available(addin):
+			names.append("%s syrup" % addin.display_name.to_lower())
+	if names.is_empty():
+		return "New seasonal specials are in the computer's catalog."
+	return "Specials: %s." % MenuItem.join_with_and(names)
 
 
 func _on_shop_closed(day: int, summary: Dictionary) -> void:

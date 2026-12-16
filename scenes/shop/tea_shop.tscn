@@ -47,6 +47,11 @@
 [ext_resource type="PackedScene" path="res://scenes/shop/patio_tables.tscn" id="46_patiotable"]
 [ext_resource type="PackedScene" path="res://scenes/shop/cozy_lounge.tscn" id="47_cozylounge"]
 [ext_resource type="PackedScene" path="res://scenes/shop/fireplace.tscn" id="48_fireplace"]
+[ext_resource type="PackedScene" path="res://scenes/shop/seasons.tscn" id="49_seasons"]
+[ext_resource type="PackedScene" path="res://scenes/shop/decor_spring.tscn" id="50_decorspring"]
+[ext_resource type="PackedScene" path="res://scenes/shop/decor_summer.tscn" id="51_decorsummer"]
+[ext_resource type="PackedScene" path="res://scenes/shop/decor_autumn.tscn" id="52_decorautumn"]
+[ext_resource type="PackedScene" path="res://scenes/shop/decor_winter.tscn" id="53_decorwinter"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_window_glass"]
 transparency = 1
@@ -2287,7 +2292,7 @@ outline_size = 0
 text = "CHAI"
 
 [node name="MatchaFrother" type="Node3D" parent="Decorations"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.95, -3.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.95, -3.7)
 visible = false
 script = ExtResource("31_owneddecor")
 upgrade_id = &"matcha_frother"
@@ -5713,24 +5718,30 @@ script = ExtResource("31_owneddecor")
 upgrade_id = &"syrup_station"
 
 [node name="Rack" type="MeshInstance3D" parent="BackCounter/SyrupStation"]
-transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.965, -3.72)
+transform = Transform3D(0.94, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.965, -3.72)
 mesh = SubResource("BoxMesh_k_mesh50")
 material_override = ExtResource("2_counterwoo")
 
 [node name="RackBack" type="MeshInstance3D" parent="BackCounter/SyrupStation"]
-transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.08, -3.82)
+transform = Transform3D(0.94, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.08, -3.82)
 mesh = SubResource("BoxMesh_k_mesh51")
 material_override = ExtResource("2_counterwoo")
 
 [node name="VanillaSyrup" parent="BackCounter/SyrupStation" instance=ExtResource("21_dispenser")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.89, 0.98, -3.68)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.9, 0.98, -3.68)
 add_in_id = &"vanilla_syrup"
 look = 2
 
 [node name="CaramelSyrup" parent="BackCounter/SyrupStation" instance=ExtResource("21_dispenser")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.71, 0.98, -3.68)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.7, 0.98, -3.68)
 add_in_id = &"caramel_syrup"
 look = 2
+
+[node name="SeasonalSyrup" parent="BackCounter/SyrupStation" instance=ExtResource("21_dispenser")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.5, 0.98, -3.68)
+add_in_id = &"lavender_syrup"
+look = 2
+seasonal_add_in_ids = Array[StringName]([&"lavender_syrup", &"strawberry_syrup", &"pumpkin_spice_syrup", &"gingerbread_syrup"])
 
 [node name="Kettle2" type="Node3D" parent="BackCounter"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -6681,6 +6692,16 @@ material_override = SubResource("StandardMaterial3D_k_mat2")
 [node name="CozyLounge" parent="." instance=ExtResource("47_cozylounge")]
 
 [node name="Fireplace" parent="." instance=ExtResource("48_fireplace")]
+
+[node name="Seasons" parent="." instance=ExtResource("49_seasons")]
+
+[node name="SpringBlossoms" parent="." instance=ExtResource("50_decorspring")]
+
+[node name="SummerSunshine" parent="." instance=ExtResource("51_decorsummer")]
+
+[node name="AutumnHarvest" parent="." instance=ExtResource("52_decorautumn")]
+
+[node name="WinterLights" parent="." instance=ExtResource("53_decorwinter")]
 
 [node name="CounterSaver" type="Node" parent="."]
 script = ExtResource("42_countersav")

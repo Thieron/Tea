@@ -74,7 +74,7 @@ func _update_wallet() -> void:
 
 func _build_catalog() -> void:
 	_clear(_catalog_list)
-	_add_note(_catalog_list, "Spend XP from happy customers to grow your menu. Coffee and food also need their equipment (Supplies & Upgrades tab).")
+	_add_note(_catalog_list, "Spend XP from happy customers to grow your menu. Coffee and food also need their equipment (Supplies & Upgrades tab). It's %s: seasonal specials are free and come and go with the seasons (21 days each)." % ShopClock.get_date_text())
 	for category: int in [MenuItem.Category.TEA, MenuItem.Category.COFFEE, MenuItem.Category.FOOD]:
 		_add_header(_catalog_list, MenuItem.category_name(category as MenuItem.Category))
 		for recipe: MenuItem in GameManager.all_recipes:
@@ -92,6 +92,15 @@ func _add_recipe_card(recipe: MenuItem) -> void:
 		how = "%s\n%s" % [coffee.get_how_to(), how]
 	var body := "%s\n%s" % [recipe.description, how]
 	var needs_gear := recipe.needs_upgrade() and not GameManager.has_upgrade(recipe.required_upgrade_id)
+	if recipe.is_seasonal():
+		var season_name := Seasons.season_name(recipe.season)
+		var seasonal_status := "%s special\nOn the menu now" % season_name
+		if not GameManager.is_in_season(recipe.season):
+			seasonal_status = "%s special\nBack in %s" % [season_name, season_name.to_lower()]
+		elif needs_gear:
+			seasonal_status = "%s special\nNeeds the %s" % [season_name, GameManager.get_upgrade_name(recipe.required_upgrade_id)]
+		_add_card(_catalog_list, recipe.get_color(), recipe.icon, recipe.display_name, body, seasonal_status, "", false, Callable())
+		return
 	if GameManager.is_recipe_unlocked(recipe):
 		var status := "On the menu"
 		if needs_gear:
@@ -106,6 +115,15 @@ func _add_recipe_card(recipe: MenuItem) -> void:
 
 func _add_addin_card(addin: AddIn) -> void:
 	var needs_gear := addin.required_upgrade_id != &"" and not GameManager.has_upgrade(addin.required_upgrade_id)
+	if addin.season >= 0:
+		var season_name := Seasons.season_name(addin.season)
+		var addin_status := "%s flavour\nIn use" % season_name
+		if not GameManager.is_in_season(addin.season):
+			addin_status = "%s flavour\nBack in %s" % [season_name, season_name.to_lower()]
+		elif needs_gear:
+			addin_status = "%s flavour\nComes with the\n%s" % [season_name, GameManager.get_upgrade_name(addin.required_upgrade_id)]
+		_add_card(_catalog_list, addin.color, null, addin.display_name, addin.description, addin_status, "", false, Callable())
+		return
 	if GameManager.is_addin_unlocked(addin):
 		var status := "In use"
 		if needs_gear:
@@ -173,8 +191,14 @@ func _add_upgrade_card(item: UpgradeItem) -> void:
 		status = "$%d for %d\nYou have %d" % [item.price, item.stock_amount, have]
 		button_text = "Restock"
 	elif blocker == "Owned":
-		_add_card(_supplies_list, item.swatch_color, item.icon, item.display_name, item.description, "Owned", "", false, Callable())
+		var owned_status := "Owned"
+		if item.season >= 0:
+			var when := "Up now" if GameManager.is_in_season(item.season) else "Comes out in %s" % Seasons.season_name(item.season).to_lower()
+			owned_status = "Owned\n%s" % when
+		_add_card(_supplies_list, item.swatch_color, item.icon, item.display_name, item.description, owned_status, "", false, Callable())
 		return
+	if item.season >= 0:
+		status += "\n%s only" % Seasons.season_name(item.season)
 	if not blocker.is_empty():
 		status += "\n" + blocker
 	_add_card(_supplies_list, item.swatch_color, item.icon, item.display_name, item.description, status,
@@ -186,6 +210,8 @@ func _on_buy_pressed(item: UpgradeItem) -> void:
 		Audio.play(&"unlock" if item.category == UpgradeItem.Category.DECORATION else &"register", null, -2.0)
 		if item.is_repeatable():
 			_show_status("Restocked %d %s." % [item.stock_amount, item.display_name.to_lower()])
+		elif item.category == UpgradeItem.Category.DECORATION and not GameManager.is_in_season(item.season):
+			_show_status("%s bought! It comes out when %s arrives." % [item.display_name, Seasons.season_name(item.season).to_lower()])
 		elif item.category == UpgradeItem.Category.DECORATION:
 			_show_status("%s added to the shop. Go take a look!" % item.display_name)
 		elif item.category == UpgradeItem.Category.SEATING:

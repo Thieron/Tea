@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"decor_summer"
+display_name = "Summer Sunshine"
+description = "Sunflowers on the counter and in the planters out front, and a citrus garland in the window. Comes out every summer."
+category = 2
+price = 120
+swatch_color = Color(0.94902, 0.788235, 0.298039, 1)
+sort_order = 31
+season = 1

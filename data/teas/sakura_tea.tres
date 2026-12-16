@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"sakura_tea"
+display_name = "Cherry Blossom Tea"
+description = "Green tea with cherry blossoms. A spring special."
+tin_color = Color(0.909804, 0.639216, 0.709804, 1)
+brewed_color = Color(0.847059, 0.705882, 0.415686, 1)
+sort_order = 7
+unlocked_by_default = true
+xp_cost = 0
+season = 0
+allowed_temperatures = 3
+required_extras = 0
+optional_extras = 6
+steep_time = 6.0
+base_price = 6
+max_tip = 4
+xp_reward = 13

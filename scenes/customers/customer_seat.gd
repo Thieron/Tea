@@ -21,6 +21,7 @@ static var _place_names: Dictionary = {}
 ## Customers order at the counter first, then come and sit here, and you bring it over.
 @export var orders_at_counter: bool = true
 ## Outside the shop (patio): customers walk here along the sidewalk, not through the door.
+## Outside seats aren't used on rainy or snowy days.
 @export var outside: bool = false
 ## Chairs and sofas: bent-knee sitting pose. (Barstools use the perched pose.)
 @export var low_seat: bool = true
@@ -48,6 +49,8 @@ static func same_place(a: int, b: int) -> bool:
 
 
 func is_available() -> bool:
+	if outside and ShopClock.is_wet():
+		return false  # Nobody sits outside in the rain or snow.
 	return is_visible_in_tree()
 
 

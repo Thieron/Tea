@@ -1,0 +1,531 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="1_owneddecor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_summer_mat0"]
+albedo_color = Color(0.94902, 0.788235, 0.298039, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_summer_mat1"]
+albedo_color = Color(0.356863, 0.227451, 0.14902, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_summer_mat2"]
+albedo_color = Color(0.435294, 0.607843, 0.352941, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_summer_mat3"]
+albedo_color = Color(0.94902, 0.819608, 0.419608, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_summer_mat4"]
+albedo_color = Color(0.956863, 0.635294, 0.380392, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh0"]
+top_radius = 0.05
+bottom_radius = 0.06
+height = 0.2
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_summer_mat5"]
+albedo_color = Color(0.65098, 0.827451, 0.847059, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh1"]
+top_radius = 0.007
+bottom_radius = 0.009
+height = 0.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh2"]
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.012
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh3"]
+top_radius = 0.027
+bottom_radius = 0.027
+height = 0.02
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh4"]
+top_radius = 0.007
+bottom_radius = 0.009
+height = 0.36
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh5"]
+top_radius = 0.007
+bottom_radius = 0.009
+height = 0.48
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh6"]
+top_radius = 0.08
+bottom_radius = 0.05
+height = 0.05
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_summer_mat6"]
+albedo_color = Color(0.964706, 0.945098, 0.905882, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_summer_mesh7"]
+radius = 0.028
+height = 0.07
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh8"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.012
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_summer_mat7"]
+albedo_color = Color(0.419608, 0.352941, 0.282353, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh9"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.194598
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh10"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.194214
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh11"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.193548
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh12"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.192777
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh13"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.192106
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh14"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.191718
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh15"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.194214
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh16"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.194598
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh17"]
+top_radius = 0.007
+bottom_radius = 0.009
+height = 0.65
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh18"]
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.012
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh19"]
+top_radius = 0.0405
+bottom_radius = 0.0405
+height = 0.02
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh20"]
+top_radius = 0.007
+bottom_radius = 0.009
+height = 0.8
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_summer_mesh21"]
+top_radius = 0.007
+bottom_radius = 0.009
+height = 0.6
+radial_segments = 6
+rings = 1
+
+[node name="SummerSunshine" type="Node3D"]
+
+[node name="CounterSunflowers" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.06, -1.55)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_summer"
+season = 1
+
+[node name="Jug" type="MeshInstance3D" parent="CounterSunflowers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_summer_mesh0")
+material_override = SubResource("StandardMaterial3D_summer_mat5")
+
+[node name="Sunflower1" type="Node3D" parent="CounterSunflowers"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -0.02, 0.12, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="CounterSunflowers/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+mesh = SubResource("CylinderMesh_summer_mesh1")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="CounterSunflowers/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.42, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh2")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="CounterSunflowers/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.42, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh3")
+material_override = SubResource("StandardMaterial3D_summer_mat1")
+
+[node name="Sunflower2" type="Node3D" parent="CounterSunflowers"]
+transform = Transform3D(0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 0, 0, 1, 0.03, 0.12, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="CounterSunflowers/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("CylinderMesh_summer_mesh4")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="CounterSunflowers/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.36, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh2")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="CounterSunflowers/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.36, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh3")
+material_override = SubResource("StandardMaterial3D_summer_mat1")
+
+[node name="Sunflower3" type="Node3D" parent="CounterSunflowers"]
+transform = Transform3D(0.999391, -0.0348995, 0, 0.0348995, 0.999391, 0, 0, 0, 1, 0, 0.12, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="CounterSunflowers/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("CylinderMesh_summer_mesh5")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="CounterSunflowers/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.48, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh2")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="CounterSunflowers/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.48, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh3")
+material_override = SubResource("StandardMaterial3D_summer_mat1")
+
+[node name="Bowl" type="MeshInstance3D" parent="CounterSunflowers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.025, 0.02)
+mesh = SubResource("CylinderMesh_summer_mesh6")
+material_override = SubResource("StandardMaterial3D_summer_mat6")
+
+[node name="Lemon1" type="MeshInstance3D" parent="CounterSunflowers"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.135, 0.06, 0.02)
+mesh = SubResource("SphereMesh_summer_mesh7")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Lemon2" type="MeshInstance3D" parent="CounterSunflowers"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.171022, 0.07, 0.0549851)
+mesh = SubResource("SphereMesh_summer_mesh7")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Lemon3" type="MeshInstance3D" parent="CounterSunflowers"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.20494, 0.06, 0.0179569)
+mesh = SubResource("SphereMesh_summer_mesh7")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Lemon4" type="MeshInstance3D" parent="CounterSunflowers"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.166938, 0.07, -0.0148658)
+mesh = SubResource("SphereMesh_summer_mesh7")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="WindowGarland" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.33, 3.95)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_summer"
+season = 1
+
+[node name="Slice1" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -1.15, 0, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Slice2" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.958333, -0.0336465, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat4")
+
+[node name="Slice3" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.766667, -0.065, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Slice4" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.575, -0.0919239, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat4")
+
+[node name="Slice5" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.383333, -0.112583, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Slice6" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.191667, -0.12557, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat4")
+
+[node name="Slice7" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, -0.13, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Slice8" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.191667, -0.12557, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat4")
+
+[node name="Slice9" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.383333, -0.112583, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Slice10" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.575, -0.0919239, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat4")
+
+[node name="Slice11" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.766667, -0.065, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="Slice12" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.958333, -0.0336465, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat4")
+
+[node name="Slice13" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.15, 0, 0)
+mesh = SubResource("CylinderMesh_summer_mesh8")
+material_override = SubResource("StandardMaterial3D_summer_mat3")
+
+[node name="String1" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.172903, 0.984939, 0, -0.984939, -0.172903, 0, 0, 0, 1, -1.05417, 0.00317676, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh9")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String2" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.161438, 0.986883, 0, -0.986883, -0.161438, 0, 0, 0, 1, -0.8625, -0.0293232, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh10")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String3" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.139107, 0.990277, 0, -0.990277, -0.139107, 0, 0, 0, 1, -0.670833, -0.0584619, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh11")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String4" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.107168, 0.994241, 0, -0.994241, -0.107168, 0, 0, 0, 1, -0.479167, -0.0822536, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh12")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String5" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.0676035, 0.997712, 0, -0.997712, -0.0676035, 0, 0, 0, 1, -0.2875, -0.0990768, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh13")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String6" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.023105, 0.999733, 0, -0.999733, -0.023105, 0, 0, 0, 1, -0.0958333, -0.107785, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh14")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String7" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.023105, 0.999733, 0, -0.999733, 0.023105, 0, 0, 0, 1, 0.0958333, -0.107785, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh14")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String8" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.0676035, 0.997712, 0, -0.997712, 0.0676035, 0, 0, 0, 1, 0.2875, -0.0990768, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh13")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String9" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.107168, 0.994241, 0, -0.994241, 0.107168, 0, 0, 0, 1, 0.479167, -0.0822536, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh12")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String10" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.139107, 0.990277, 0, -0.990277, 0.139107, 0, 0, 0, 1, 0.670833, -0.0584619, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh11")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String11" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.161438, 0.986883, 0, -0.986883, 0.161438, 0, 0, 0, 1, 0.8625, -0.0293232, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh15")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="String12" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.172903, 0.984939, 0, -0.984939, 0.172903, 0, 0, 0, 1, 1.05417, 0.00317676, 0.004)
+mesh = SubResource("CylinderMesh_summer_mesh16")
+material_override = SubResource("StandardMaterial3D_summer_mat7")
+
+[node name="Sunflowers1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 4.55)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_summer"
+season = 1
+
+[node name="Sunflower1" type="Node3D" parent="Sunflowers1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.45, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Sunflowers1/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 0)
+mesh = SubResource("CylinderMesh_summer_mesh17")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="Sunflowers1/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.65, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh18")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="Sunflowers1/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.65, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh19")
+material_override = SubResource("StandardMaterial3D_summer_mat1")
+
+[node name="Sunflower2" type="Node3D" parent="Sunflowers1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Sunflowers1/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_summer_mesh20")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="Sunflowers1/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.8, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh18")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="Sunflowers1/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.8, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh19")
+material_override = SubResource("StandardMaterial3D_summer_mat1")
+
+[node name="Sunflower3" type="Node3D" parent="Sunflowers1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.45, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Sunflowers1/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("CylinderMesh_summer_mesh21")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="Sunflowers1/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.6, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh18")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="Sunflowers1/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.6, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh19")
+material_override = SubResource("StandardMaterial3D_summer_mat1")
+
+[node name="Sunflowers2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 0, 4.55)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_summer"
+season = 1
+
+[node name="Sunflower1" type="Node3D" parent="Sunflowers2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.45, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Sunflowers2/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.325, 0)
+mesh = SubResource("CylinderMesh_summer_mesh17")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="Sunflowers2/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.65, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh18")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="Sunflowers2/Sunflower1"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.65, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh19")
+material_override = SubResource("StandardMaterial3D_summer_mat1")
+
+[node name="Sunflower2" type="Node3D" parent="Sunflowers2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Sunflowers2/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_summer_mesh20")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="Sunflowers2/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.8, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh18")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="Sunflowers2/Sunflower2"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.8, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh19")
+material_override = SubResource("StandardMaterial3D_summer_mat1")
+
+[node name="Sunflower3" type="Node3D" parent="Sunflowers2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.45, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Sunflowers2/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("CylinderMesh_summer_mesh21")
+material_override = SubResource("StandardMaterial3D_summer_mat2")
+
+[node name="Petals" type="MeshInstance3D" parent="Sunflowers2/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.6, 0.01)
+mesh = SubResource("CylinderMesh_summer_mesh18")
+material_override = SubResource("StandardMaterial3D_summer_mat0")
+
+[node name="Centre" type="MeshInstance3D" parent="Sunflowers2/Sunflower3"]
+transform = Transform3D(1, 0, 0, 0, 0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0.6, 0.018)
+mesh = SubResource("CylinderMesh_summer_mesh19")
+material_override = SubResource("StandardMaterial3D_summer_mat1")

@@ -65,6 +65,7 @@ func _ready() -> void:
 	_on_xp_changed(GameManager.xp, 0)
 	ShopClock.minute_ticked.connect(_on_minute_ticked)
 	ShopClock.state_changed.connect(_update_clock)
+	ShopClock.weather_changed.connect(_on_weather_changed)
 	_update_clock()
 
 	_toast.modulate.a = 0.0
@@ -111,7 +112,7 @@ func show_toast(message: String, seconds: float = 2.5) -> void:
 
 func show_day_summary(day: int, summary: Dictionary) -> void:
 	var drinks := int(summary.get("drinks", 0))
-	_summary_title.text = "Day %d is wrapping up" % day
+	_summary_title.text = "%s is wrapping up" % Seasons.date_text(day)
 	if drinks == 0:
 		_summary_body.text = "A quiet day. Flip the sign to OPEN whenever you're ready for tomorrow."
 	else:
@@ -157,9 +158,14 @@ func _on_minute_ticked(_minute: int) -> void:
 	_update_clock()
 
 
+func _on_weather_changed(_weather: int) -> void:
+	_update_clock()
+
+
 func _update_clock() -> void:
 	var state := "OPEN" if ShopClock.is_open else "CLOSED"
-	_clock_label.text = "Day %d  ·  %s  ·  %s" % [ShopClock.day, ShopClock.format_time(ShopClock.minute), state]
+	_clock_label.text = "%s  ·  %s  ·  %s  ·  %s" % [ShopClock.get_date_text(), ShopClock.get_weather_name(),
+		ShopClock.format_time(ShopClock.minute), state]
 
 
 # --- Orders -----------------------------------------------------------------

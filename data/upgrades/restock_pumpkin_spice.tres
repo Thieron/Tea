@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_pumpkin_spice"
+display_name = "Pumpkin Spice Syrup"
+description = "10 more pumpkin spice syrup. Sold in autumn."
+category = 0
+price = 8
+swatch_color = Color(0.85098, 0.509804, 0.168627, 1)
+sort_order = 16
+stock_item_id = &"pumpkin_spice_syrup"
+stock_amount = 10
+requires_upgrade_id = &"syrup_station"

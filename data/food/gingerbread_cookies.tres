@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FoodRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/food_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"gingerbread_cookies"
+display_name = "Gingerbread Cookies"
+description = "Iced gingerbread cookies. A winter special. Ready in the fridge."
+sort_order = 11
+unlocked_by_default = true
+xp_cost = 0
+required_upgrade_id = &"fridge"
+season = 3
+base_price = 6
+max_tip = 4
+xp_reward = 12
+prep = 0
+shape = 3
+food_color = Color(0.627451, 0.384314, 0.227451, 1)
+accent_color = Color(0.984314, 0.972549, 0.94902, 1)
+raw_color = Color(0.627451, 0.384314, 0.227451, 1)
+ingredient_item_id = &"desserts"
+cook_time = 1.0

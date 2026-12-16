@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"decor_autumn"
+display_name = "Autumn Harvest"
+description = "Little pumpkins and gourds on the counter and by the planters, and a maple leaf garland in the window. Comes out every autumn."
+category = 2
+price = 120
+swatch_color = Color(0.85098, 0.509804, 0.168627, 1)
+sort_order = 32
+season = 2

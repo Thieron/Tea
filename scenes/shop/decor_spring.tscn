@@ -1,0 +1,684 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="1_owneddecor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat0"]
+albedo_color = Color(0.94902, 0.721569, 0.776471, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat1"]
+albedo_color = Color(0.984314, 0.890196, 0.917647, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat2"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat3"]
+albedo_color = Color(0.419608, 0.290196, 0.196078, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat4"]
+albedo_color = Color(0.8, 0.92, 0.94, 0.45)
+roughness = 0.1
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh0"]
+top_radius = 0.05
+bottom_radius = 0.06
+height = 0.24
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh1"]
+top_radius = 0.006
+bottom_radius = 0.009
+height = 0.5
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_spring_mesh2"]
+radius = 0.022
+height = 0.044
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_spring_mesh3"]
+radius = 0.028
+height = 0.056
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh4"]
+top_radius = 0.006
+bottom_radius = 0.009
+height = 0.45
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh5"]
+top_radius = 0.006
+bottom_radius = 0.009
+height = 0.55
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_spring_mesh6"]
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat5"]
+albedo_color = Color(0.419608, 0.352941, 0.282353, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh7"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.166813
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh8"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.166568
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh9"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.166125
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh10"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.16557
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh11"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.165014
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh12"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.164567
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh13"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.164318
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh14"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.164318
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh15"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.164567
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh16"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.165014
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh17"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.16557
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh18"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.166125
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh19"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.166568
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh20"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.166813
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh21"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.25
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat6"]
+albedo_color = Color(0.435294, 0.607843, 0.352941, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_spring_mesh22"]
+radius = 0.03
+height = 0.075
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat7"]
+albedo_color = Color(0.878431, 0.352941, 0.419608, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spring_mat8"]
+albedo_color = Color(0.94902, 0.788235, 0.298039, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh23"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.271369
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh24"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.211362
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh25"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.298494
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh26"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.200953
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh27"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.290189
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spring_mesh28"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.226379
+radial_segments = 6
+rings = 1
+
+[node name="SpringBlossoms" type="Node3D"]
+
+[node name="CounterBlossoms" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.06, -1.55)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_spring"
+season = 0
+
+[node name="Vase" type="MeshInstance3D" parent="CounterBlossoms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("CylinderMesh_spring_mesh0")
+material_override = SubResource("StandardMaterial3D_spring_mat4")
+
+[node name="Branch1" type="Node3D" parent="CounterBlossoms"]
+transform = Transform3D(0.978148, -0.207912, 0, 0.205888, 0.968628, -0.139173, 0.0289357, 0.136132, 0.990268, 0, 0.2, 0)
+
+[node name="Stick" type="MeshInstance3D" parent="CounterBlossoms/Branch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("CylinderMesh_spring_mesh1")
+material_override = SubResource("StandardMaterial3D_spring_mat3")
+
+[node name="Bloom1" type="MeshInstance3D" parent="CounterBlossoms/Branch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0.03)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Bloom2" type="MeshInstance3D" parent="CounterBlossoms/Branch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0258963, 0.265, -0.00386533)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Bloom3" type="MeshInstance3D" parent="CounterBlossoms/Branch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0261473, 0.305, -0.0290039)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Bloom4" type="MeshInstance3D" parent="CounterBlossoms/Branch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000504417, 0.345, 0.0113393)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Bloom5" type="MeshInstance3D" parent="CounterBlossoms/Branch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025638, 0.385, 0.0260819)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Bloom6" type="MeshInstance3D" parent="CounterBlossoms/Branch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0263909, 0.425, -0.0180604)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Bloom7" type="MeshInstance3D" parent="CounterBlossoms/Branch1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00100869, 0.465, -0.021428)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Branch2" type="Node3D" parent="CounterBlossoms"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.257401, 0.960634, 0.104528, 0.027054, -0.100967, 0.994522, 0, 0.2, 0)
+
+[node name="Stick" type="MeshInstance3D" parent="CounterBlossoms/Branch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("CylinderMesh_spring_mesh4")
+material_override = SubResource("StandardMaterial3D_spring_mat3")
+
+[node name="Bloom1" type="MeshInstance3D" parent="CounterBlossoms/Branch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2025, 0.03)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Bloom2" type="MeshInstance3D" parent="CounterBlossoms/Branch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0258963, 0.2385, -0.00386533)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Bloom3" type="MeshInstance3D" parent="CounterBlossoms/Branch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0261473, 0.2745, -0.0290039)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Bloom4" type="MeshInstance3D" parent="CounterBlossoms/Branch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000504417, 0.3105, 0.0113393)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Bloom5" type="MeshInstance3D" parent="CounterBlossoms/Branch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025638, 0.3465, 0.0260819)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Bloom6" type="MeshInstance3D" parent="CounterBlossoms/Branch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0263909, 0.3825, -0.0180604)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Bloom7" type="MeshInstance3D" parent="CounterBlossoms/Branch2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00100869, 0.4185, -0.021428)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Branch3" type="Node3D" parent="CounterBlossoms"]
+transform = Transform3D(0.997564, -0.0697565, 0, 0.0676844, 0.967932, 0.241922, -0.0168756, -0.241333, 0.970296, 0, 0.2, 0)
+
+[node name="Stick" type="MeshInstance3D" parent="CounterBlossoms/Branch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+mesh = SubResource("CylinderMesh_spring_mesh5")
+material_override = SubResource("StandardMaterial3D_spring_mat3")
+
+[node name="Bloom1" type="MeshInstance3D" parent="CounterBlossoms/Branch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2475, 0.03)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Bloom2" type="MeshInstance3D" parent="CounterBlossoms/Branch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0258963, 0.2915, -0.00386533)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Bloom3" type="MeshInstance3D" parent="CounterBlossoms/Branch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0261473, 0.3355, -0.0290039)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Bloom4" type="MeshInstance3D" parent="CounterBlossoms/Branch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000504417, 0.3795, 0.0113393)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Bloom5" type="MeshInstance3D" parent="CounterBlossoms/Branch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025638, 0.4235, 0.0260819)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Bloom6" type="MeshInstance3D" parent="CounterBlossoms/Branch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0263909, 0.4675, -0.0180604)
+mesh = SubResource("SphereMesh_spring_mesh3")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Bloom7" type="MeshInstance3D" parent="CounterBlossoms/Branch3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00100869, 0.5115, -0.021428)
+mesh = SubResource("SphereMesh_spring_mesh2")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="WindowGarland" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.33, 3.95)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_spring"
+season = 0
+
+[node name="Flower1" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Flower2" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.985714, -0.0289277, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Flower3" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.821429, -0.0564049, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Flower4" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.657143, -0.0810537, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Flower5" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.492857, -0.101638, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Flower6" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.328571, -0.117126, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Flower7" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.164286, -0.126741, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Flower8" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Flower9" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.164286, -0.126741, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Flower10" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.328571, -0.117126, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Flower11" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.492857, -0.101638, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Flower12" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.657143, -0.0810537, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="Flower13" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.821429, -0.0564049, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Flower14" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.985714, -0.0289277, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat2")
+
+[node name="Flower15" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0, 0)
+mesh = SubResource("SphereMesh_spring_mesh6")
+material_override = SubResource("StandardMaterial3D_spring_mat1")
+
+[node name="String1" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.173414, 0.984849, 0, -0.984849, -0.173414, 0, 0, 0, 1, -1.06786, 0.00553614, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh7")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String2" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.164961, 0.9863, 0, -0.9863, -0.164961, 0, 0, 0, 1, -0.903571, -0.0226663, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh8")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String3" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.148375, 0.988931, 0, -0.988931, -0.148375, 0, 0, 0, 1, -0.739286, -0.0487293, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh9")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String4" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.124324, 0.992242, 0, -0.992242, -0.124324, 0, 0, 0, 1, -0.575, -0.0713459, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh10")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String5" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.0938578, 0.995586, 0, -0.995586, -0.0938578, 0, 0, 0, 1, -0.410714, -0.089382, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh11")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String6" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.0584241, 0.998292, 0, -0.998292, -0.0584241, 0, 0, 0, 1, -0.246429, -0.101933, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh12")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String7" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.0198357, 0.999803, 0, -0.999803, -0.0198357, 0, 0, 0, 1, -0.0821429, -0.10837, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh13")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String8" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.0198357, 0.999803, 0, -0.999803, 0.0198357, 0, 0, 0, 1, 0.0821429, -0.10837, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh14")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String9" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.0584241, 0.998292, 0, -0.998292, 0.0584241, 0, 0, 0, 1, 0.246429, -0.101933, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh15")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String10" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.0938578, 0.995586, 0, -0.995586, 0.0938578, 0, 0, 0, 1, 0.410714, -0.089382, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh16")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String11" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.124324, 0.992242, 0, -0.992242, 0.124324, 0, 0, 0, 1, 0.575, -0.0713459, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh17")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String12" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.148375, 0.988931, 0, -0.988931, 0.148375, 0, 0, 0, 1, 0.739286, -0.0487293, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh18")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String13" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.164961, 0.9863, 0, -0.9863, 0.164961, 0, 0, 0, 1, 0.903571, -0.0226663, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh19")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="String14" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.173414, 0.984849, 0, -0.984849, 0.173414, 0, 0, 0, 1, 1.06786, 0.00553614, 0.004)
+mesh = SubResource("CylinderMesh_spring_mesh20")
+material_override = SubResource("StandardMaterial3D_spring_mat5")
+
+[node name="Tulips1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 4.55)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_spring"
+season = 0
+
+[node name="Stem1" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.575, 0)
+mesh = SubResource("CylinderMesh_spring_mesh21")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head1" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.72, 0)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat7")
+
+[node name="Stem2" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.227, 0.585684, 0.09463)
+mesh = SubResource("CylinderMesh_spring_mesh23")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head2" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.227, 0.741369, 0.09463)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat8")
+
+[node name="Stem3" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.114, 0.555681, -0.0611858)
+mesh = SubResource("CylinderMesh_spring_mesh24")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head3" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.114, 0.681362, -0.0611858)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Stem4" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001, 0.599247, -0.0550686)
+mesh = SubResource("CylinderMesh_spring_mesh25")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head4" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001, 0.768494, -0.0550686)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat7")
+
+[node name="Stem5" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112, 0.550477, 0.096792)
+mesh = SubResource("CylinderMesh_spring_mesh26")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head5" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112, 0.670953, 0.096792)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat8")
+
+[node name="Stem6" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.595095, -0.00751511)
+mesh = SubResource("CylinderMesh_spring_mesh27")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head6" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.760189, -0.00751511)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Stem7" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.338, 0.563189, -0.0919329)
+mesh = SubResource("CylinderMesh_spring_mesh28")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head7" type="MeshInstance3D" parent="Tulips1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.338, 0.696379, -0.0919329)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat7")
+
+[node name="Tulips2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 0, 4.55)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_spring"
+season = 0
+
+[node name="Stem1" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.575, 0)
+mesh = SubResource("CylinderMesh_spring_mesh21")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head1" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.72, 0)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat7")
+
+[node name="Stem2" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.227, 0.585684, 0.09463)
+mesh = SubResource("CylinderMesh_spring_mesh23")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head2" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.227, 0.741369, 0.09463)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat8")
+
+[node name="Stem3" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.114, 0.555681, -0.0611858)
+mesh = SubResource("CylinderMesh_spring_mesh24")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head3" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.114, 0.681362, -0.0611858)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Stem4" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001, 0.599247, -0.0550686)
+mesh = SubResource("CylinderMesh_spring_mesh25")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head4" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001, 0.768494, -0.0550686)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat7")
+
+[node name="Stem5" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112, 0.550477, 0.096792)
+mesh = SubResource("CylinderMesh_spring_mesh26")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head5" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.112, 0.670953, 0.096792)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat8")
+
+[node name="Stem6" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.595095, -0.00751511)
+mesh = SubResource("CylinderMesh_spring_mesh27")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head6" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.760189, -0.00751511)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat0")
+
+[node name="Stem7" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.338, 0.563189, -0.0919329)
+mesh = SubResource("CylinderMesh_spring_mesh28")
+material_override = SubResource("StandardMaterial3D_spring_mat6")
+
+[node name="Head7" type="MeshInstance3D" parent="Tulips2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.338, 0.696379, -0.0919329)
+mesh = SubResource("SphereMesh_spring_mesh22")
+material_override = SubResource("StandardMaterial3D_spring_mat7")

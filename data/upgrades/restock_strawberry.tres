@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_strawberry"
+display_name = "Strawberry Syrup"
+description = "10 more strawberry syrup. Sold in summer."
+category = 0
+price = 8
+swatch_color = Color(0.878431, 0.352941, 0.419608, 1)
+sort_order = 15
+stock_item_id = &"strawberry_syrup"
+stock_amount = 10
+requires_upgrade_id = &"syrup_station"

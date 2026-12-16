@@ -22,6 +22,11 @@ signal recipe_unlocked(recipe: MenuItem)
 ## An add-in (plant milk, syrup...) was unlocked in the catalog.
 signal addin_unlocked(addin: AddIn)
 signal upgrade_acquired(upgrade_id: StringName)
+## The season changed: seasonal teas, coffees, desserts and syrups come and go. Shelves and
+## the menu board listen to this.
+signal seasonal_menu_changed
+## A season's syrup arrived (once per season, once you own its equipment).
+signal seasonal_stock_arrived(addin: AddIn, amount: int)
 signal order_served(recipe: MenuItem, cash_earned: int, xp_earned: int)
 ## The no-fail-state safety net gave the player free essentials.
 signal cozy_gift_received(item_id: StringName, amount: int)
@@ -57,6 +62,8 @@ const STARTING_XP: int = 0
 const STARTING_INVENTORY := {
 	&"cups": 20,
 	&"milk": 10,
+	&"sugar": 10,
+	&"honey": 10,
 }
 
 ## Cozy promise: the shop can never get stuck. If one of these runs out while cash is below
@@ -100,6 +107,8 @@ var _known_items: Dictionary[StringName, bool] = {}
 ## Add-ins switched off in their .tres (enabled = false), like honey and sugar.
 var _disabled_items: Dictionary[StringName, bool] = {}
 var _save_queued: bool = false
+## Seasonal add-in id -> the season (ShopClock.get_season_serial()) its batch last arrived.
+var _seasonal_stock: Dictionary = {}
 ## Extra save data owned by other systems, keyed by name (e.g. "clock" for ShopClock).
 var _sections: Dictionary = {}
 
@@ -221,11 +230,25 @@ func is_addin_unlocked(addin: AddIn) -> bool:
 	return addin.required_upgrade_id != &"" and has_upgrade(addin.required_upgrade_id)
 
 
-## Unlocked, and its equipment (fridge, syrup station...) is in the shop.
+## Unlocked, in season, and its equipment (fridge, syrup station...) is in the shop.
 func is_addin_available(addin: AddIn) -> bool:
-	if not is_addin_unlocked(addin):
+	if not is_addin_unlocked(addin) or not is_in_season(addin.season):
 		return false
 	return addin.required_upgrade_id == &"" or has_upgrade(addin.required_upgrade_id)
+
+
+## season -1 = all year.
+func is_in_season(season: int) -> bool:
+	return season < 0 or season == ShopClock.get_season()
+
+
+## Every add-in that's around this season (all-year ones plus this season's syrup).
+func get_in_season_extras_mask() -> int:
+	var mask := 0
+	for addin: AddIn in all_addins:
+		if is_in_season(addin.season):
+			mask |= addin.flag
+	return mask
 
 
 func is_flag_available(flag: int) -> bool:
@@ -292,9 +315,9 @@ func is_recipe_unlocked(recipe: MenuItem) -> bool:
 	return recipe != null and unlocked_recipe_ids.has(recipe.id)
 
 
-## Unlocked and its equipment is in the shop: it can be made (stock permitting).
+## Unlocked, in season, and its equipment is in the shop: it can be made (stock permitting).
 func is_recipe_available(recipe: MenuItem) -> bool:
-	if not is_recipe_unlocked(recipe):
+	if not is_recipe_unlocked(recipe) or not is_in_season(recipe.season):
 		return false
 	return not recipe.needs_upgrade() or has_upgrade(recipe.required_upgrade_id)
 
@@ -314,6 +337,48 @@ func get_available_recipes(category: int = -1) -> Array[MenuItem]:
 		if is_recipe_available(recipe):
 			result.append(recipe)
 	return result
+
+
+## A season's specials (teas, coffees, desserts), in catalog order.
+func get_seasonal_recipes(season: int) -> Array[MenuItem]:
+	var result: Array[MenuItem] = []
+	for recipe: MenuItem in all_recipes:
+		if recipe.season == season:
+			result.append(recipe)
+	return result
+
+
+## Seasonal add-ins (syrups) for a season.
+func get_seasonal_addins(season: int) -> Array[AddIn]:
+	var result: Array[AddIn] = []
+	for addin: AddIn in all_addins:
+		if addin.season == season:
+			result.append(addin)
+	return result
+
+
+## Called by ShopClock when a new season starts.
+func on_season_changed() -> void:
+	refresh_seasonal_stock()
+	seasonal_menu_changed.emit()
+
+
+## Each season's syrup arrives with a fresh batch at the start of its season (and when you buy
+## its equipment mid-season). Leftovers keep until next year.
+func refresh_seasonal_stock() -> void:
+	if current_slot <= 0:
+		return  # Title screen (or the debug sandbox).
+	var serial: int = ShopClock.get_season_serial()
+	for addin: AddIn in all_addins:
+		if addin.season < 0 or not is_in_season(addin.season):
+			continue
+		if addin.required_upgrade_id != &"" and not has_upgrade(addin.required_upgrade_id):
+			continue
+		if int(_seasonal_stock.get(String(addin.id), -1)) == serial:
+			continue
+		_seasonal_stock[String(addin.id)] = serial
+		add_item(addin.id, addin.starter_stock)
+		seasonal_stock_arrived.emit(addin, addin.starter_stock)
 
 
 ## Why something can't be unlocked yet, or "" if it can. Shown in the catalog.
@@ -426,6 +491,10 @@ func is_upgrade_listed(item: UpgradeItem) -> bool:
 		return false
 	if item.is_repeatable() and _disabled_items.has(item.stock_item_id):
 		return false  # Restocks for switched-off add-ins (honey, sugar).
+	if item.is_repeatable():
+		var addin := get_addin_by_id(item.stock_item_id)
+		if addin and not is_in_season(addin.season):
+			return false  # Seasonal syrups are only sold in their season.
 	if item.is_repeatable() and item.requires_upgrade_id != &"":
 		return has_upgrade(item.requires_upgrade_id)
 	return true
@@ -465,6 +534,7 @@ func try_purchase(item: UpgradeItem) -> bool:
 	for item_id: Variant in item.bonus_items:
 		add_item(StringName(str(item_id)), int(item.bonus_items[item_id]))
 	_hand_out_equipment_addins()
+	refresh_seasonal_stock()
 	return true
 
 
@@ -475,6 +545,8 @@ func _hand_out_equipment_addins() -> void:
 	for addin: AddIn in all_addins:
 		if addin.required_upgrade_id == &"" or not has_upgrade(addin.required_upgrade_id):
 			continue
+		if addin.season >= 0:
+			continue  # Seasonal syrups arrive each season instead (refresh_seasonal_stock).
 		if unlocked_addin_ids.has(addin.id):
 			continue
 		unlocked_addin_ids[addin.id] = true
@@ -656,6 +728,7 @@ func save_game() -> bool:
 		"unlocked_recipes": _ids_to_strings(unlocked_recipe_ids),
 		"unlocked_addins": _ids_to_strings(unlocked_addin_ids),
 		"owned_upgrades": _ids_to_strings(owned_upgrade_ids),
+		"seasonal_stock": _seasonal_stock,
 		"sections": _sections,
 	}
 	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
@@ -713,6 +786,10 @@ func _apply_save_data(data: Dictionary) -> void:
 	for upgrade_id: StringName in _strings_to_ids(data.get("owned_upgrades", [])):
 		owned_upgrade_ids[upgrade_id] = true
 
+	var saved_seasonal: Variant = data.get("seasonal_stock", {})
+	if saved_seasonal is Dictionary:
+		for key: Variant in saved_seasonal:
+			_seasonal_stock[str(key)] = int((saved_seasonal as Dictionary)[key])
 	var saved_sections: Variant = data.get("sections", {})
 	if saved_sections is Dictionary:
 		_sections = (saved_sections as Dictionary).duplicate(true)
@@ -768,6 +845,7 @@ func _apply_defaults() -> void:
 	owned_upgrade_ids.clear()
 	unlocked_recipe_ids.clear()
 	unlocked_addin_ids.clear()
+	_seasonal_stock.clear()
 	_sections.clear()
 	# Starter items are always unlocked, even in old saves made before they existed.
 	for recipe: MenuItem in all_recipes:

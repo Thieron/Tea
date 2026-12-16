@@ -15,6 +15,7 @@ func _ready() -> void:
 	GameManager.recipe_unlocked.connect(_on_recipe_unlocked)
 	GameManager.upgrade_acquired.connect(_on_upgrade_acquired)
 	GameManager.state_reloaded.connect(_rebuild)
+	GameManager.seasonal_menu_changed.connect(_rebuild)  # Seasonal desserts come and go.
 	_rebuild()
 
 

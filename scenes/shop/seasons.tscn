@@ -1,0 +1,1908 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/seasonal_world.gd" id="1_seasonalwo"]
+[ext_resource type="Script" path="res://scenes/shop/weather_effects.gd" id="2_weathereff"]
+[ext_resource type="Script" path="res://scenes/shop/seasonal_visibility.gd" id="3_seasonalvi"]
+[ext_resource type="Script" path="res://scenes/shop/specials_board.gd" id="4_specialsbo"]
+[ext_resource type="StandardMaterial3D" path="res://materials/stool_wood.tres" id="5_stoolwood"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seasons_mat0"]
+albedo_color = Color(0.8, 0.86, 0.94, 0.4)
+roughness = 0.8
+shading_mode = 0
+transparency = 1
+billboard_mode = 2
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rain_process"]
+emission_shape = 3
+emission_box_extents = Vector3(11, 0.3, 5.1)
+direction = Vector3(0.06, -1, 0)
+spread = 2
+initial_velocity_min = 9
+initial_velocity_max = 11
+gravity = Vector3(0, -3, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_rain_quad"]
+size = Vector2(0.012, 0.34)
+material = SubResource("StandardMaterial3D_seasons_mat0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seasons_mat1"]
+albedo_color = Color(1, 1, 1, 0.9)
+roughness = 0.8
+shading_mode = 0
+transparency = 1
+billboard_mode = 3
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_snow_process"]
+emission_shape = 3
+emission_box_extents = Vector3(11, 0.5, 5.1)
+direction = Vector3(0, -1, 0)
+spread = 15
+initial_velocity_min = 0.5
+initial_velocity_max = 0.9
+gravity = Vector3(0, -0.25, 0)
+scale_min = 0.6
+scale_max = 1.3
+turbulence_enabled = true
+turbulence_noise_strength = 1.5
+turbulence_noise_scale = 4
+turbulence_influence_min = 0.04
+turbulence_influence_max = 0.1
+
+[sub_resource type="QuadMesh" id="QuadMesh_snow_quad"]
+size = Vector2(0.045, 0.045)
+material = SubResource("StandardMaterial3D_seasons_mat1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seasons_mat2"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.9
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+cull_mode = 2
+
+[sub_resource type="Gradient" id="Gradient_leaf_gradient"]
+offsets = PackedFloat32Array(0, 0.33, 0.66, 1)
+colors = PackedColorArray(0.85, 0.51, 0.17, 1, 0.71, 0.27, 0.18, 1, 0.88, 0.7, 0.23, 1, 0.55, 0.33, 0.18, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_leaf_texture"]
+gradient = SubResource("Gradient_leaf_gradient")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_leaves_process"]
+emission_shape = 3
+emission_box_extents = Vector3(12, 1, 4.5)
+direction = Vector3(1, -0.4, 0.3)
+spread = 45
+initial_velocity_min = 0.4
+initial_velocity_max = 1
+gravity = Vector3(0, -0.35, 0)
+angle_min = -180
+angle_max = 180
+angular_velocity_min = -140
+angular_velocity_max = 140
+scale_min = 0.7
+scale_max = 1.3
+color_initial_ramp = SubResource("GradientTexture1D_leaf_texture")
+turbulence_enabled = true
+turbulence_noise_strength = 1
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.15
+
+[sub_resource type="QuadMesh" id="QuadMesh_leaves_quad"]
+size = Vector2(0.09, 0.07)
+material = SubResource("StandardMaterial3D_seasons_mat2")
+
+[sub_resource type="Gradient" id="Gradient_petal_gradient"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.95, 0.72, 0.78, 1, 0.98, 0.89, 0.92, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_petal_texture"]
+gradient = SubResource("Gradient_petal_gradient")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_petals_process"]
+emission_shape = 3
+emission_box_extents = Vector3(12, 1, 4.5)
+direction = Vector3(1, -0.3, 0.2)
+spread = 40
+initial_velocity_min = 0.3
+initial_velocity_max = 0.8
+gravity = Vector3(0, -0.2, 0)
+angle_min = -180
+angle_max = 180
+angular_velocity_min = -90
+angular_velocity_max = 90
+scale_min = 0.6
+scale_max = 1.2
+color_initial_ramp = SubResource("GradientTexture1D_petal_texture")
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_influence_min = 0.05
+turbulence_influence_max = 0.15
+
+[sub_resource type="QuadMesh" id="QuadMesh_petals_quad"]
+size = Vector2(0.05, 0.04)
+material = SubResource("StandardMaterial3D_seasons_mat2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seasons_mat3"]
+albedo_color = Color(2.2, 2.4, 1.1, 1)
+roughness = 0.8
+shading_mode = 0
+vertex_color_use_as_albedo = true
+transparency = 1
+blend_mode = 1
+billboard_mode = 3
+
+[sub_resource type="Gradient" id="Gradient_firefly_gradient"]
+offsets = PackedFloat32Array(0, 0.3, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_firefly_texture"]
+gradient = SubResource("Gradient_firefly_gradient")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fireflies_process"]
+emission_shape = 3
+emission_box_extents = Vector3(7, 0.6, 1.2)
+direction = Vector3(0, 1, 0)
+spread = 180
+initial_velocity_min = 0.05
+initial_velocity_max = 0.2
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_firefly_texture")
+turbulence_enabled = true
+turbulence_noise_strength = 2
+turbulence_influence_min = 0.1
+turbulence_influence_max = 0.25
+
+[sub_resource type="QuadMesh" id="QuadMesh_fireflies_quad"]
+size = Vector2(0.035, 0.035)
+material = SubResource("StandardMaterial3D_seasons_mat3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seasons_mat4"]
+albedo_color = Color(0.956863, 0.968627, 0.980392, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_snow_unit"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_snow_mound"]
+radius = 0.5
+height = 1
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seasons_mat5"]
+albedo_color = Color(0.168627, 0.2, 0.188235, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_seasons_mesh0"]
+size = Vector3(0.56, 0.84, 0.01)
+
+[node name="Seasons" type="Node3D"]
+script = ExtResource("1_seasonalwo")
+
+[node name="Weather" type="Node3D" parent="."]
+script = ExtResource("2_weathereff")
+
+[node name="Rain" type="GPUParticles3D" parent="Weather"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6, 10.2)
+emitting = false
+amount = 2400
+lifetime = 0.7
+visibility_aabb = AABB(-12, -7, -6, 24, 8, 12)
+process_material = SubResource("ParticleProcessMaterial_rain_process")
+draw_pass_1 = SubResource("QuadMesh_rain_quad")
+
+[node name="Snow" type="GPUParticles3D" parent="Weather"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6, 10.2)
+emitting = false
+amount = 2200
+lifetime = 8
+visibility_aabb = AABB(-12, -7, -6, 24, 8, 12)
+process_material = SubResource("ParticleProcessMaterial_snow_process")
+draw_pass_1 = SubResource("QuadMesh_snow_quad")
+preprocess = 8
+
+[node name="Leaves" type="GPUParticles3D" parent="Weather"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.8, 9)
+emitting = false
+amount = 70
+lifetime = 10
+visibility_aabb = AABB(-14, -6, -6, 28, 8, 12)
+process_material = SubResource("ParticleProcessMaterial_leaves_process")
+draw_pass_1 = SubResource("QuadMesh_leaves_quad")
+preprocess = 10
+
+[node name="Petals" type="GPUParticles3D" parent="Weather"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.5, 9)
+emitting = false
+amount = 90
+lifetime = 9
+visibility_aabb = AABB(-14, -6, -6, 28, 8, 12)
+process_material = SubResource("ParticleProcessMaterial_petals_process")
+draw_pass_1 = SubResource("QuadMesh_petals_quad")
+preprocess = 9
+
+[node name="Fireflies" type="GPUParticles3D" parent="Weather"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 5.6)
+emitting = false
+amount = 30
+lifetime = 5
+visibility_aabb = AABB(-9, -2, -3, 18, 4, 6)
+process_material = SubResource("ParticleProcessMaterial_fireflies_process")
+draw_pass_1 = SubResource("QuadMesh_fireflies_quad")
+
+[node name="SnowCover" type="Node3D" parent="."]
+script = ExtResource("3_seasonalvi")
+season = 3
+
+[node name="Cap1" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.94, 0, 0, 0, 0.05, 0, 0, 0, 0.44, 2.2, 0.47, 4.55)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap2" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.94, 0, 0, 0, 0.05, 0, 0, 0, 0.44, 4.85, 0.47, 4.55)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap3" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.44, 0, 0, 0, 0.09, 0, 0, 0, 8.44, 0, 7.44, 0)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap4" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.74, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 0, 7.495, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap5" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -3.9, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap6" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -1.3, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap7" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 1.3, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap8" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 3.9, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap9" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(4.64, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -0.6, 3.38, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap10" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, -3.075, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap11" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, -2.625, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap12" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, -2.175, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap13" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, -1.725, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap14" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, -1.275, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap15" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, -0.825, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap16" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, 3.075, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap17" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, 3.525, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap18" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(0.49, 0, 0, 0, 0.047, -0.3215, 0, 0.0171, 0.8833, 3.975, 2.547, 4.6371)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap19" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(9.84, 0, 0, 0, 0.09, 0, 0, 0, 10.04, -10.1, 8.04, -0.8)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap20" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.14, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -10.1, 8.095, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap21" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -13.3667, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap22" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -10.1, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap23" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -6.8333, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap24" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.116, 0, 0, 0, 0.0476, -0.3523, 0, 0.0155, 1.0842, -11.276, 2.7023, 4.767)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap25" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.43, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -11.276, 3.47, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap26" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.04, 0, 0, 0, 0.09, 0, 0, 0, 10.04, -20.5, 11.04, -0.8)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap27" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -20.5, 11.095, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap28" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -24.625, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap29" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -21.875, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap30" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -19.125, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap31" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -16.375, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap32" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -24.625, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap33" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -21.875, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap34" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -19.125, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap35" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -16.375, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap36" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.86, 0, 0, 0, 0.0476, -0.3523, 0, 0.0155, 1.0842, -21.82, 2.7023, 4.767)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap37" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -21.82, 3.47, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap38" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.04, 0, 0, 0, 0.09, 0, 0, 0, 10.04, -31.5, 9.04, -0.8)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap39" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -31.5, 9.095, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap40" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -35.625, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap41" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -32.875, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap42" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -30.125, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap43" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -27.375, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap44" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.86, 0, 0, 0, 0.0476, -0.3523, 0, 0.0155, 1.0842, -32.82, 2.7023, 4.767)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap45" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -32.82, 3.47, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap46" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.04, 0, 0, 0, 0.09, 0, 0, 0, 10.04, -42.5, 7.04, -0.8)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap47" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -42.5, 7.095, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap48" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -46.625, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap49" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -43.875, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap50" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -41.125, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap51" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -38.375, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap52" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.86, 0, 0, 0, 0.0476, -0.3523, 0, 0.0155, 1.0842, -43.82, 2.7023, 4.767)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap53" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -43.82, 3.47, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap54" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.84, 0, 0, 0, 0.09, 0, 0, 0, 10.04, 9.6, 9.04, -0.8)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap55" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(9.14, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 9.6, 9.095, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap56" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 6.6667, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap57" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 9.6, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap58" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 12.5333, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap59" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.496, 0, 0, 0, 0.0476, -0.3523, 0, 0.0155, 1.0842, 8.544, 2.7023, 4.767)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap60" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(4.88, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 8.544, 3.47, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap61" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.04, 0, 0, 0, 0.09, 0, 0, 0, 10.04, 19.5, 12.04, -0.8)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap62" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 19.5, 12.095, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap63" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 15.375, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap64" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 18.125, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap65" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 20.875, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap66" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 23.625, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap67" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 15.375, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap68" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 18.125, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap69" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 20.875, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap70" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 23.625, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap71" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.86, 0, 0, 0, 0.0476, -0.3523, 0, 0.0155, 1.0842, 18.18, 2.7023, 4.767)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap72" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 18.18, 3.47, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap73" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.04, 0, 0, 0, 0.09, 0, 0, 0, 10.04, 30, 8.04, -0.8)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap74" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 30, 8.095, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap75" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 26.6667, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap76" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 30, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap77" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 33.3333, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap78" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.24, 0, 0, 0, 0.0476, -0.3523, 0, 0.0155, 1.0842, 28.8, 2.7023, 4.767)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap79" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 28.8, 3.47, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap80" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.04, 0, 0, 0, 0.09, 0, 0, 0, 10.04, 40.5, 10.04, -0.8)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap81" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(11.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 40.5, 10.095, 4.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap82" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 36.375, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap83" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 39.125, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap84" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 41.875, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap85" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 44.625, 4.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap86" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 36.375, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap87" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 39.125, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap88" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 41.875, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap89" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 44.625, 7.11, 4.28)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap90" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.86, 0, 0, 0, 0.0476, -0.3523, 0, 0.0155, 1.0842, 39.18, 2.7023, 4.767)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap91" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 39.18, 3.47, 4.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap92" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, -39, 9.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap93" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -39, 9.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap94" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -42.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap95" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -39, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap96" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -35.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap97" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.24, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, -40.2, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap98" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -40.2, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap99" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, -30, 12.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap100" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -30, 12.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap101" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -32.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap102" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -30, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap103" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -27.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap104" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -32.6667, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap105" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -30, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap106" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -27.3333, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap107" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, -30.96, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap108" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(4.44, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -30.96, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap109" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(9.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, -21.5, 7.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap110" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(9.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -21.5, 7.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap111" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -24.5, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap112" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -21.5, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap113" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -18.5, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap114" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.62, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, -22.58, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap115" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(4.99, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -22.58, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap116" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, -13, 10.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap117" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -13, 10.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap118" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -15.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap119" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -13, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap120" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -10.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap121" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -15.6667, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap122" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -13, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap123" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -10.3333, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap124" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, -13.96, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap125" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(4.44, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -13.96, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap126" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, -4, 13.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap127" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, -4, 13.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap128" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -7.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap129" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -4, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap130" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -0.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap131" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -7.3333, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap132" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -4, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap133" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -0.6667, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap134" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -7.3333, 10.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap135" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -4, 10.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap136" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, -0.6667, 10.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap137" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.24, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, -5.2, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap138" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, -5.2, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap139" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, 5, 8.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap140" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 5, 8.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap141" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 2.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap142" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 5, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap143" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 7.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap144" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, 4.04, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap145" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(4.44, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 4.04, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap146" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, 14, 11.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap147" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 14, 11.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap148" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 10.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap149" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 14, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap150" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 17.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap151" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 10.6667, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap152" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 14, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap153" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 17.3333, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap154" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.24, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, 12.8, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap155" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 12.8, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap156" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, 23, 9.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap157" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 23, 9.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap158" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 20.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap159" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 23, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap160" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 25.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap161" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, 22.04, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap162" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(4.44, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 22.04, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap163" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, 32, 12.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap164" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(10.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 32, 12.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap165" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 28.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap166" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 32, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap167" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 35.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap168" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 28.6667, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap169" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 32, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap170" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 35.3333, 7.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap171" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.24, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, 30.8, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap172" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5.54, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 30.8, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap173" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.04, 0, 0, 0, 0.09, 0, 0, 0, 9.64, 41, 8.04, 22.2)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap174" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(8.34, 0, 0, 0, 0.05, 0, 0, 0, 0.64, 41, 8.095, 17.25)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap175" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 38.3333, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap176" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 41, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap177" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.34, 0, 0, 0, 0.05, 0, 0, 0, 0.24, 43.6667, 4.11, 17.32)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap178" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(5, 0, 0, 0, 0.0476, 0.3523, 0, -0.0155, 1.0842, 40.04, 2.7023, 16.833)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Cap179" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(4.44, 0, 0, 0, 0.05, 0, 0, 0, 0.12, 40.04, 3.47, 17.35)
+mesh = SubResource("BoxMesh_snow_unit")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank1" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.3615, 0, 0, 0, 0.32083, 0, 0, 0, 0.42, -56.5192, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank2" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.17836, 0, 0, 0, 0.344177, 0, 0, 0, 0.42, -53.6493, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank3" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.33846, 0, 0, 0, 0.352444, 0, 0, 0, 0.42, -51.2909, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank4" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.19736, 0, 0, 0, 0.382565, 0, 0, 0, 0.42, -48.923, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank5" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.26627, 0, 0, 0, 0.367394, 0, 0, 0, 0.42, -46.0912, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank6" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.50164, 0, 0, 0, 0.341761, 0, 0, 0, 0.42, -43.6072, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank7" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.85347, 0, 0, 0, 0.496511, 0, 0, 0, 0.42, -41.3297, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank8" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28456, 0, 0, 0, 0.548557, 0, 0, 0, 0.42, -38.6606, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank9" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54478, 0, 0, 0, 0.524328, 0, 0, 0, 0.42, -36.146, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank10" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76092, 0, 0, 0, 0.541759, 0, 0, 0, 0.42, -33.8931, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank11" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28352, 0, 0, 0, 0.459013, 0, 0, 0, 0.42, -31.2709, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank12" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54224, 0, 0, 0, 0.498375, 0, 0, 0, 0.42, -28.758, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank13" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76631, 0, 0, 0, 0.350006, 0, 0, 0, 0.42, -26.5037, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank14" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.320833, 0, 0, 0, 0.42, -23.8788, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank15" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54239, 0, 0, 0, 0.323193, 0, 0, 0, 0.42, -21.3658, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank16" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76601, 0, 0, 0, 0.388206, 0, 0, 0, 0.42, -19.1116, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank17" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.486186, 0, 0, 0, 0.42, -16.4868, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank18" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.445522, 0, 0, 0, 0.42, -13.9738, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank19" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76603, 0, 0, 0, 0.558289, 0, 0, 0, 0.42, -11.7196, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank20" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.533889, 0, 0, 0, 0.42, -9.09483, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank21" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.553786, 0, 0, 0, 0.42, -6.58185, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank22" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.71066, 0, 0, 0, 0.427047, 0, 0, 0, 0.42, -4.35533, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank23" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.35194, 0, 0, 0, 0.545654, 0, 0, 0, 0.42, 4.17597, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank24" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.17093, 0, 0, 0, 0.361153, 0, 0, 0, 0.42, 6.53741, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank25" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.27093, 0, 0, 0, 0.369599, 0, 0, 0, 0.42, 9.35834, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank26" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.5123, 0, 0, 0, 0.403738, 0, 0, 0, 0.42, 11.85, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank27" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.83045, 0, 0, 0, 0.321554, 0, 0, 0, 0.42, 14.1213, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank28" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28432, 0, 0, 0, 0.361185, 0, 0, 0, 0.42, 16.7787, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank29" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.5442, 0, 0, 0, 0.334891, 0, 0, 0, 0.42, 19.293, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank30" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76216, 0, 0, 0, 0.473648, 0, 0, 0, 0.42, 21.5462, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank31" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28354, 0, 0, 0, 0.548755, 0, 0, 0, 0.42, 24.169, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank32" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54228, 0, 0, 0, 0.52486, 0, 0, 0, 0.42, 26.6819, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank33" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76624, 0, 0, 0, 0.540987, 0, 0, 0, 0.42, 28.9362, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank34" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.459039, 0, 0, 0, 0.42, 31.5611, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank35" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.498412, 0, 0, 0, 0.42, 34.0741, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank36" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76601, 0, 0, 0, 0.350059, 0, 0, 0, 0.42, 36.3283, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank37" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.320833, 0, 0, 0, 0.42, 38.9531, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank38" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.323192, 0, 0, 0, 0.42, 41.466, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank39" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76603, 0, 0, 0, 0.38821, 0, 0, 0, 0.42, 43.7202, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank40" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.486186, 0, 0, 0, 0.42, 46.345, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank41" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.445522, 0, 0, 0, 0.42, 48.858, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank42" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76603, 0, 0, 0, 0.558289, 0, 0, 0, 0.42, 51.1122, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank43" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.533889, 0, 0, 0, 0.42, 53.737, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank44" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.553786, 0, 0, 0, 0.42, 56.25, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank45" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.07881, 0, 0, 0, 0.427047, 0, 0, 0, 0.42, 57.6606, 0, 7.18)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank46" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.3615, 0, 0, 0, 0.32083, 0, 0, 0, 0.42, -56.5192, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank47" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.17836, 0, 0, 0, 0.344177, 0, 0, 0, 0.42, -53.6493, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank48" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.33846, 0, 0, 0, 0.352444, 0, 0, 0, 0.42, -51.2909, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank49" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.19736, 0, 0, 0, 0.382565, 0, 0, 0, 0.42, -48.923, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank50" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.26627, 0, 0, 0, 0.367394, 0, 0, 0, 0.42, -46.0912, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank51" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.50164, 0, 0, 0, 0.341761, 0, 0, 0, 0.42, -43.6072, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank52" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.85347, 0, 0, 0, 0.496511, 0, 0, 0, 0.42, -41.3297, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank53" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28456, 0, 0, 0, 0.548557, 0, 0, 0, 0.42, -38.6606, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank54" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54478, 0, 0, 0, 0.524328, 0, 0, 0, 0.42, -36.146, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank55" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76092, 0, 0, 0, 0.541759, 0, 0, 0, 0.42, -33.8931, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank56" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28352, 0, 0, 0, 0.459013, 0, 0, 0, 0.42, -31.2709, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank57" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54224, 0, 0, 0, 0.498375, 0, 0, 0, 0.42, -28.758, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank58" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76631, 0, 0, 0, 0.350006, 0, 0, 0, 0.42, -26.5037, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank59" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.320833, 0, 0, 0, 0.42, -23.8788, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank60" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54239, 0, 0, 0, 0.323193, 0, 0, 0, 0.42, -21.3658, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank61" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76601, 0, 0, 0, 0.388206, 0, 0, 0, 0.42, -19.1116, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank62" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.486186, 0, 0, 0, 0.42, -16.4868, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank63" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.445522, 0, 0, 0, 0.42, -13.9738, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank64" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76603, 0, 0, 0, 0.558289, 0, 0, 0, 0.42, -11.7196, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank65" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.533889, 0, 0, 0, 0.42, -9.09483, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank66" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.553786, 0, 0, 0, 0.42, -6.58185, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank67" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.71066, 0, 0, 0, 0.427047, 0, 0, 0, 0.42, -4.35533, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank68" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.35194, 0, 0, 0, 0.545654, 0, 0, 0, 0.42, 4.17597, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank69" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.17093, 0, 0, 0, 0.361153, 0, 0, 0, 0.42, 6.53741, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank70" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.27093, 0, 0, 0, 0.369599, 0, 0, 0, 0.42, 9.35834, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank71" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.5123, 0, 0, 0, 0.403738, 0, 0, 0, 0.42, 11.85, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank72" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.83045, 0, 0, 0, 0.321554, 0, 0, 0, 0.42, 14.1213, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank73" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28432, 0, 0, 0, 0.361185, 0, 0, 0, 0.42, 16.7787, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank74" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.5442, 0, 0, 0, 0.334891, 0, 0, 0, 0.42, 19.293, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank75" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76216, 0, 0, 0, 0.473648, 0, 0, 0, 0.42, 21.5462, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank76" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28354, 0, 0, 0, 0.548755, 0, 0, 0, 0.42, 24.169, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank77" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54228, 0, 0, 0, 0.52486, 0, 0, 0, 0.42, 26.6819, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank78" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76624, 0, 0, 0, 0.540987, 0, 0, 0, 0.42, 28.9362, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank79" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.459039, 0, 0, 0, 0.42, 31.5611, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank80" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.498412, 0, 0, 0, 0.42, 34.0741, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank81" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76601, 0, 0, 0, 0.350059, 0, 0, 0, 0.42, 36.3283, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank82" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.320833, 0, 0, 0, 0.42, 38.9531, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank83" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.323192, 0, 0, 0, 0.42, 41.466, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank84" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76603, 0, 0, 0, 0.38821, 0, 0, 0, 0.42, 43.7202, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank85" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.486186, 0, 0, 0, 0.42, 46.345, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank86" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.445522, 0, 0, 0, 0.42, 48.858, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank87" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.76603, 0, 0, 0, 0.558289, 0, 0, 0, 0.42, 51.1122, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank88" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.28358, 0, 0, 0, 0.533889, 0, 0, 0, 0.42, 53.737, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank89" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(2.54238, 0, 0, 0, 0.553786, 0, 0, 0, 0.42, 56.25, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Bank90" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(1.07881, 0, 0, 0, 0.427047, 0, 0, 0, 0.42, 57.6606, 0, 14.85)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Drift1" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(6.9, 0, 0, 0, 0.14, 0, 0, 0, 0.34, -1.75, 0, 4.32)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="Drift2" type="MeshInstance3D" parent="SnowCover"]
+transform = Transform3D(3.85, 0, 0, 0, 0.14, 0, 0, 0, 0.34, 7.275, 0, 4.32)
+mesh = SubResource("SphereMesh_snow_mound")
+material_override = SubResource("StandardMaterial3D_seasons_mat4")
+cast_shadow = 0
+
+[node name="SpecialsBoard" type="Node3D" parent="." groups=["navigation_geometry"]]
+script = ExtResource("4_specialsbo")
+transform = Transform3D(0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, 0.906308, 6.25, 0, 5)
+
+[node name="Frame" type="CSGCombiner3D" parent="SpecialsBoard"]
+use_collision = true
+
+[node name="FrontPanel" type="CSGBox3D" parent="SpecialsBoard/Frame"]
+transform = Transform3D(1, 0, 0, 0, 0.981627, 0.190809, 0, -0.190809, 0.981627, 0, 0.49, 0.13)
+size = Vector3(0.66, 1, 0.035)
+material = ExtResource("5_stoolwood")
+
+[node name="BackPanel" type="CSGBox3D" parent="SpecialsBoard/Frame"]
+transform = Transform3D(1, 0, 0, 0, 0.981627, -0.190809, 0, 0.190809, 0.981627, 0, 0.49, -0.13)
+size = Vector3(0.66, 1, 0.035)
+material = ExtResource("5_stoolwood")
+
+[node name="Front" type="Node3D" parent="SpecialsBoard"]
+transform = Transform3D(1, 0, 0, 0, 0.981627, 0.190809, 0, -0.190809, 0.981627, 0, 0.49, 0.13)
+
+[node name="Slate" type="MeshInstance3D" parent="SpecialsBoard/Front"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.02)
+mesh = SubResource("BoxMesh_seasons_mesh0")
+material_override = SubResource("StandardMaterial3D_seasons_mat5")
+
+[node name="Title" type="Label3D" parent="SpecialsBoard/Front"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.027)
+pixel_size = 0.0012
+font_size = 48
+outline_size = 0
+modulate = Color(0.94902, 0.788235, 0.298039, 1)
+text = "Specials"
+double_sided = false
+
+[node name="Items" type="Label3D" parent="SpecialsBoard/Front"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.027)
+pixel_size = 0.0009
+font_size = 40
+outline_size = 0
+modulate = Color(0.964706, 0.945098, 0.905882, 1)
+text = ""
+double_sided = false
+vertical_alignment = 0
+autowrap_mode = 3
+width = 540
+line_spacing = 6

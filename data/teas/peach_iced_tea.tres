@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"peach_iced_tea"
+display_name = "Peach Iced Tea"
+description = "Black tea with sweet peach, always over ice. A summer special."
+tin_color = Color(0.956863, 0.635294, 0.380392, 1)
+brewed_color = Color(0.85098, 0.509804, 0.168627, 1)
+sort_order = 8
+unlocked_by_default = true
+xp_cost = 0
+season = 1
+allowed_temperatures = 2
+required_extras = 0
+optional_extras = 6
+steep_time = 8.0
+base_price = 6
+max_tip = 4
+xp_reward = 13

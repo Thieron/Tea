@@ -3,7 +3,8 @@ extends Node
 ##  - the sun moves across a real sky and shines in through the front window and door,
 ##  - the sky turns from dawn peach to day blue to sunset orange to deep night blue,
 ##  - the ambient light inside warms up and cools down,
-##  - building windows and street lamps light up as it gets dark.
+##  - building windows and street lamps light up as it gets dark,
+##  - the weather dims the sun, greys the sky and pulls the haze in (rain, snow and fog).
 ##
 ## Tweak the look in the KEYS table below (one row per time of day).
 
@@ -24,6 +25,18 @@ const DAY_SKY_TOP := Color("7fb0dc")
 const DAY_SKY_HORIZON := Color("d8e7ee")
 ## The sky only redraws after this much in-game time has passed (it's not free).
 const SKY_UPDATE_HOURS: float = 0.04
+const OVERCAST_SKY := Color("a9b1b8")
+const OVERCAST_HORIZON := Color("cdd2d6")
+## Per Seasons.Weather: cloud cover (0-1), distance haze start and end (m), volumetric fog density.
+const WEATHER_LOOK := [
+	[0.0, 26.0, 56.0, 0.012],
+	[0.45, 24.0, 52.0, 0.014],
+	[0.75, 14.0, 42.0, 0.02],
+	[0.6, 10.0, 36.0, 0.02],
+	[0.55, 8.0, 30.0, 0.03],
+]
+## How fast the look follows a change of weather (per second).
+const WEATHER_BLEND_SPEED: float = 0.4
 
 # hour, outside light colour, outside brightness, ambient colour, ambient energy, sun colour, sun energy
 const KEYS := [
@@ -48,6 +61,10 @@ var _outside_colors: Array[Color] = []
 var _ambient_colors: Array[Color] = []
 var _sun_colors: Array[Color] = []
 var _last_sky_hour: float = -100.0
+var _cloud: float = 0.0
+var _fog_begin: float = 26.0
+var _fog_end: float = 56.0
+var _fog_density: float = 0.012
 
 
 func _ready() -> void:
@@ -63,11 +80,22 @@ func _ready() -> void:
 		_outside_colors.append(Color(str(key[1])))
 		_ambient_colors.append(Color(str(key[3])))
 		_sun_colors.append(Color(str(key[5])))
+	_blend_weather(1.0)
 	_apply(ShopClock.get_hour())
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_blend_weather(delta * WEATHER_BLEND_SPEED)
 	_apply(ShopClock.get_hour())
+
+
+func _blend_weather(amount: float) -> void:
+	var look: Array = WEATHER_LOOK[clampi(ShopClock.weather, 0, WEATHER_LOOK.size() - 1)]
+	var t := clampf(amount, 0.0, 1.0)
+	_cloud = lerpf(_cloud, float(look[0]), t)
+	_fog_begin = lerpf(_fog_begin, float(look[1]), t)
+	_fog_end = lerpf(_fog_end, float(look[2]), t)
+	_fog_density = lerpf(_fog_density, float(look[3]), t)
 
 
 func _apply(hour: float) -> void:
@@ -82,6 +110,11 @@ func _apply(hour: float) -> void:
 	var outside := _outside_colors[i].lerp(_outside_colors[i + 1], t)
 	var brightness := lerpf(float(key_a[2]), float(key_b[2]), t)
 	var sun_energy := lerpf(float(key_a[6]), float(key_b[6]), t)
+	# Clouds: a weaker sun, a greyer and dimmer day.
+	sun_energy *= 1.0 - 0.85 * _cloud
+	brightness *= 1.0 - 0.3 * _cloud
+	var grey := Color(outside.get_luminance(), outside.get_luminance(), outside.get_luminance())
+	outside = outside.lerp(grey, 0.6 * _cloud)
 	# 0 in full daylight, 1 at night.
 	var night := clampf((1.1 - brightness) / 0.8, 0.0, 1.0)
 
@@ -91,13 +124,18 @@ func _apply(hour: float) -> void:
 
 	if _environment:
 		_environment.ambient_light_color = _ambient_colors[i].lerp(_ambient_colors[i + 1], t)
-		_environment.ambient_light_energy = lerpf(float(key_a[4]), float(key_b[4]), t)
+		_environment.ambient_light_energy = lerpf(float(key_a[4]), float(key_b[4]), t) + 0.05 * _cloud
+		_environment.fog_depth_begin = _fog_begin
+		_environment.fog_depth_end = _fog_end
+		_environment.volumetric_fog_density = _fog_density
 
 	if _sky_material and absf(hour - _last_sky_hour) >= SKY_UPDATE_HOURS:
 		_last_sky_hour = hour
-		var daylight := clampf(sun_energy / 2.3, 0.0, 1.0)
-		_sky_material.sky_top_color = outside.darkened(0.35).lerp(DAY_SKY_TOP, daylight)
-		_sky_material.sky_horizon_color = outside.lerp(DAY_SKY_HORIZON, daylight * daylight)
+		var daylight := clampf(lerpf(float(key_a[6]), float(key_b[6]), t) / 2.3, 0.0, 1.0)
+		var sky_top := DAY_SKY_TOP.lerp(OVERCAST_SKY, _cloud)
+		var sky_horizon := DAY_SKY_HORIZON.lerp(OVERCAST_HORIZON, _cloud)
+		_sky_material.sky_top_color = outside.darkened(0.35).lerp(sky_top, daylight)
+		_sky_material.sky_horizon_color = outside.lerp(sky_horizon, daylight * daylight)
 		_sky_material.ground_horizon_color = outside.darkened(0.3)
 		_sky_material.ground_bottom_color = outside.darkened(0.7)
 		_sky_material.sky_energy_multiplier = 0.35 + brightness * 0.45

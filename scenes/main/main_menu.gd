@@ -62,7 +62,7 @@ func _show_home() -> void:
 	_load_button.disabled = latest == 0
 	if latest > 0:
 		var summary: Dictionary = GameManager.get_slot_summary(latest)
-		_continue_button.text = "Continue: %s (Day %d)" % [summary.get("shop_name", ""), int(summary.get("day", 1))]
+		_continue_button.text = "Continue: %s (%s)" % [summary.get("shop_name", ""), Seasons.date_text(int(summary.get("day", 1)))]
 		_continue_button.grab_focus()
 	else:
 		_new_button.grab_focus()
@@ -102,8 +102,8 @@ func _make_slot_row(slot: int) -> Control:
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.custom_minimum_size = Vector2(320, 0)
 	if exists:
-		label.text = "Slot %d   %s\nDay %d  ·  $%d  ·  %d served  ·  %s" % [slot, summary.get("shop_name", ""),
-			int(summary.get("day", 1)), int(summary.get("cash", 0)), int(summary.get("served", 0)),
+		label.text = "Slot %d   %s\n%s  ·  $%d  ·  %d served  ·  %s" % [slot, summary.get("shop_name", ""),
+			Seasons.date_text(int(summary.get("day", 1))), int(summary.get("cash", 0)), int(summary.get("served", 0)),
 			_format_saved_at(float(summary.get("saved_at", 0.0)))]
 	else:
 		label.text = "Slot %d   (empty)" % slot

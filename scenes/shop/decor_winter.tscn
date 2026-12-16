@@ -1,0 +1,829 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="1_owneddecor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat0"]
+albedo_color = Color(0.184314, 0.364706, 0.262745, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat1"]
+albedo_color = Color(0.14902, 0.298039, 0.215686, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat2"]
+albedo_color = Color(0.752941, 0.223529, 0.168627, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat3"]
+albedo_color = Color(0.878431, 0.698039, 0.227451, 1)
+roughness = 0.35
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat4"]
+albedo_color = Color(0.964706, 0.945098, 0.905882, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat5"]
+albedo_color = Color(1, 0.85098, 0.541176, 1)
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 0.811765, 0.478431, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh0"]
+top_radius = 0.17
+bottom_radius = 0.14
+height = 0.26
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh1"]
+top_radius = 0.04
+bottom_radius = 0.05
+height = 0.25
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat6"]
+albedo_color = Color(0.356863, 0.227451, 0.14902, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh2"]
+top_radius = 0.02
+bottom_radius = 0.42
+height = 0.55
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh3"]
+top_radius = 0.02
+bottom_radius = 0.33
+height = 0.48
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh4"]
+top_radius = 0.02
+bottom_radius = 0.23
+height = 0.4
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh5"]
+top_radius = 0.02
+bottom_radius = 0.13
+height = 0.3
+radial_segments = 14
+rings = 1
+
+[sub_resource type="PrismMesh" id="PrismMesh_winter_mesh6"]
+size = Vector3(0.12, 0.12, 0.03)
+
+[sub_resource type="SphereMesh" id="SphereMesh_winter_mesh7"]
+radius = 0.028
+height = 0.056
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_winter_mesh8"]
+radius = 0.018
+height = 0.036
+radial_segments = 8
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat7"]
+albedo_color = Color(0.419608, 0.352941, 0.282353, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh9"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.129757
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh10"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.129639
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh11"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.129418
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh12"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.129119
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh13"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.128779
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh14"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.128437
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh15"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.128136
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh16"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.127912
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh17"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.127793
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh18"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.127912
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh19"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.128136
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_winter_mesh20"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.129639
+radial_segments = 5
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh21"]
+size = Vector3(0.11, 0.012, 0.003)
+
+[sub_resource type="SphereMesh" id="SphereMesh_winter_mesh22"]
+radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_winter_mesh23"]
+radius = 0.02
+height = 0.04
+radial_segments = 6
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh24"]
+size = Vector3(0.12, 0.06, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat8"]
+albedo_color = Color(0.627451, 0.384314, 0.227451, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh25"]
+size = Vector3(0.26, 0.012, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh26"]
+size = Vector3(0.16, 0.1, 0.12)
+
+[sub_resource type="PrismMesh" id="PrismMesh_winter_mesh27"]
+size = Vector3(0.2, 0.08, 0.15)
+
+[sub_resource type="PrismMesh" id="PrismMesh_winter_mesh28"]
+size = Vector3(0.205, 0.02, 0.155)
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh29"]
+size = Vector3(0.035, 0.05, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh30"]
+size = Vector3(0.025, 0.025, 0.004)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_winter_mat9"]
+albedo_color = Color(0.184314, 0.419608, 0.368627, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh31"]
+size = Vector3(0.08, 0.18, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh32"]
+size = Vector3(0.1, 0.06, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_winter_mesh33"]
+size = Vector3(0.095, 0.045, 0.035)
+
+[node name="WinterLights" type="Node3D"]
+
+[node name="Tree" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -0.35)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_winter"
+season = 3
+
+[node name="Pot" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+mesh = SubResource("CylinderMesh_winter_mesh0")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Trunk" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0)
+mesh = SubResource("CylinderMesh_winter_mesh1")
+material_override = SubResource("StandardMaterial3D_winter_mat6")
+
+[node name="Tier1" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+mesh = SubResource("CylinderMesh_winter_mesh2")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Tier2" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("CylinderMesh_winter_mesh3")
+material_override = SubResource("StandardMaterial3D_winter_mat1")
+
+[node name="Tier3" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("CylinderMesh_winter_mesh4")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Tier4" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+mesh = SubResource("CylinderMesh_winter_mesh5")
+material_override = SubResource("StandardMaterial3D_winter_mat1")
+
+[node name="Star" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76, 0)
+mesh = SubResource("PrismMesh_winter_mesh6")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bauble1" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.45, 0)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Bauble2" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.276168, 0.52, 0.2581)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat3")
+
+[node name="Bauble3" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0240512, 0.59, -0.355187)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bauble4" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.211049, 0.66, 0.258871)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Bauble5" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.309152, 0.73, -0.0420608)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Bauble6" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.236635, 0.8, -0.167642)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat3")
+
+[node name="Bauble7" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0539873, 0.87, 0.262506)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bauble8" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.128321, 0.94, -0.20988)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Bauble9" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215858, 1.01, 0.0598437)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Bauble10" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.179066, 1.08, 0.0934851)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat3")
+
+[node name="Bauble11" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0596975, 1.15, -0.169812)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bauble12" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0634925, 1.22, 0.144681)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Bauble13" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.124962, 1.29, -0.0536698)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Bauble14" type="MeshInstance3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.107247, 1.36, -0.0386538)
+mesh = SubResource("SphereMesh_winter_mesh7")
+material_override = SubResource("StandardMaterial3D_winter_mat3")
+
+[node name="TreeGlow" type="OmniLight3D" parent="Tree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.3)
+light_color = Color(1, 0.811765, 0.541176, 1)
+light_energy = 0.35
+omni_range = 1.8
+
+[node name="WindowLights" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.33, 3.95)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_winter"
+season = 3
+
+[node name="Bulb1" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb2" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02222, -0.0225743, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb3" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.894444, -0.0444626, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb4" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.766667, -0.065, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb5" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.638889, -0.0835624, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb6" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.511111, -0.0995858, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb7" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.383333, -0.112583, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb8" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255556, -0.12216, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb9" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.127778, -0.128025, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb10" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb11" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.127778, -0.128025, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb12" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.255556, -0.12216, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb13" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.383333, -0.112583, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb14" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.511111, -0.0995858, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb15" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.638889, -0.0835624, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb16" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.766667, -0.065, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb17" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.894444, -0.0444626, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb18" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02222, -0.0225743, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Bulb19" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0, 0)
+mesh = SubResource("SphereMesh_winter_mesh8")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="String1" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.173974, 0.98475, 0, -0.98475, -0.173974, 0, 0, 0, 1, -1.08611, 0.00871287, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh9")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String2" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.168841, 0.985643, 0, -0.985643, -0.168841, 0, 0, 0, 1, -0.958333, -0.0135184, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh10")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String3" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.158691, 0.987328, 0, -0.987328, -0.158691, 0, 0, 0, 1, -0.830556, -0.0347313, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh11")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String4" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.143762, 0.989612, 0, -0.989612, -0.143762, 0, 0, 0, 1, -0.702778, -0.0542812, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh12")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String5" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.124426, 0.992229, 0, -0.992229, -0.124426, 0, 0, 0, 1, -0.575, -0.0715741, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh13")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String6" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.101198, 0.994866, 0, -0.994866, -0.101198, 0, 0, 0, 1, -0.447222, -0.0860845, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh14")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String7" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.0747388, 0.997203, 0, -0.997203, -0.0747388, 0, 0, 0, 1, -0.319444, -0.0973717, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh15")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String8" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.0458515, 0.998948, 0, -0.998948, -0.0458515, 0, 0, 0, 1, -0.191667, -0.105093, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh16")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String9" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(-0.0154546, 0.999881, 0, -0.999881, -0.0154546, 0, 0, 0, 1, -0.0638889, -0.109013, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh17")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String10" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.0154546, 0.999881, 0, -0.999881, 0.0154546, 0, 0, 0, 1, 0.0638889, -0.109013, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh17")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String11" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.0458515, 0.998948, 0, -0.998948, 0.0458515, 0, 0, 0, 1, 0.191667, -0.105093, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh18")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String12" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.0747388, 0.997203, 0, -0.997203, 0.0747388, 0, 0, 0, 1, 0.319444, -0.0973717, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh19")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String13" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.101198, 0.994866, 0, -0.994866, 0.101198, 0, 0, 0, 1, 0.447222, -0.0860845, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh14")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String14" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.124426, 0.992229, 0, -0.992229, 0.124426, 0, 0, 0, 1, 0.575, -0.0715741, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh13")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String15" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.143762, 0.989612, 0, -0.989612, 0.143762, 0, 0, 0, 1, 0.702778, -0.0542812, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh12")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String16" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.158691, 0.987328, 0, -0.987328, 0.158691, 0, 0, 0, 1, 0.830556, -0.0347313, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh11")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String17" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.168841, 0.985643, 0, -0.985643, 0.168841, 0, 0, 0, 1, 0.958333, -0.0135184, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh20")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="String18" type="MeshInstance3D" parent="WindowLights"]
+transform = Transform3D(0.173974, 0.98475, 0, -0.98475, 0.173974, 0, 0, 0, 1, 1.08611, 0.00871287, 0.004)
+mesh = SubResource("CylinderMesh_winter_mesh9")
+material_override = SubResource("StandardMaterial3D_winter_mat7")
+
+[node name="Snowflake1" type="Node3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, -0.45, 0.17)
+
+[node name="Arm1" type="MeshInstance3D" parent="WindowLights/Snowflake1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm2" type="MeshInstance3D" parent="WindowLights/Snowflake1"]
+transform = Transform3D(0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm3" type="MeshInstance3D" parent="WindowLights/Snowflake1"]
+transform = Transform3D(-0.5, -0.866025, 0, 0.866025, -0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Snowflake2" type="Node3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.75, 0.17)
+
+[node name="Arm1" type="MeshInstance3D" parent="WindowLights/Snowflake2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm2" type="MeshInstance3D" parent="WindowLights/Snowflake2"]
+transform = Transform3D(0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm3" type="MeshInstance3D" parent="WindowLights/Snowflake2"]
+transform = Transform3D(-0.5, -0.866025, 0, 0.866025, -0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Snowflake3" type="Node3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.5, 0.17)
+
+[node name="Arm1" type="MeshInstance3D" parent="WindowLights/Snowflake3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm2" type="MeshInstance3D" parent="WindowLights/Snowflake3"]
+transform = Transform3D(0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm3" type="MeshInstance3D" parent="WindowLights/Snowflake3"]
+transform = Transform3D(-0.5, -0.866025, 0, 0.866025, -0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Snowflake4" type="Node3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.8, 0.17)
+
+[node name="Arm1" type="MeshInstance3D" parent="WindowLights/Snowflake4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm2" type="MeshInstance3D" parent="WindowLights/Snowflake4"]
+transform = Transform3D(0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm3" type="MeshInstance3D" parent="WindowLights/Snowflake4"]
+transform = Transform3D(-0.5, -0.866025, 0, 0.866025, -0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Snowflake5" type="Node3D" parent="WindowLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.05, 0.17)
+
+[node name="Arm1" type="MeshInstance3D" parent="WindowLights/Snowflake5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm2" type="MeshInstance3D" parent="WindowLights/Snowflake5"]
+transform = Transform3D(0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Arm3" type="MeshInstance3D" parent="WindowLights/Snowflake5"]
+transform = Transform3D(-0.5, -0.866025, 0, 0.866025, -0.5, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_winter_mesh21")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Wreath" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.75, 4.23)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_winter"
+season = 3
+
+[node name="Sprig1" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Berry1" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0, 0.05)
+mesh = SubResource("SphereMesh_winter_mesh23")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Sprig2" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.138564, 0.08, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Sprig3" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.138564, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Sprig4" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Berry4" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.05)
+mesh = SubResource("SphereMesh_winter_mesh23")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Sprig5" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.138564, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Sprig6" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.138564, 0.08, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Sprig7" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Berry7" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0, 0.05)
+mesh = SubResource("SphereMesh_winter_mesh23")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Sprig8" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.138564, -0.08, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Sprig9" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, -0.138564, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Sprig10" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Berry10" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0.05)
+mesh = SubResource("SphereMesh_winter_mesh23")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Sprig11" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, -0.138564, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Sprig12" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.138564, -0.08, 0)
+mesh = SubResource("SphereMesh_winter_mesh22")
+material_override = SubResource("StandardMaterial3D_winter_mat0")
+
+[node name="Bow" type="MeshInstance3D" parent="Wreath"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17, 0.05)
+mesh = SubResource("BoxMesh_winter_mesh24")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="GingerbreadHouse" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.06, -1.55)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_winter"
+season = 3
+
+[node name="Board" type="MeshInstance3D" parent="GingerbreadHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+mesh = SubResource("BoxMesh_winter_mesh25")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Walls" type="MeshInstance3D" parent="GingerbreadHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0)
+mesh = SubResource("BoxMesh_winter_mesh26")
+material_override = SubResource("StandardMaterial3D_winter_mat8")
+
+[node name="Roof" type="MeshInstance3D" parent="GingerbreadHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.152, 0)
+mesh = SubResource("PrismMesh_winter_mesh27")
+material_override = SubResource("StandardMaterial3D_winter_mat8")
+
+[node name="Icing" type="MeshInstance3D" parent="GingerbreadHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.183, 0)
+mesh = SubResource("PrismMesh_winter_mesh28")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Door" type="MeshInstance3D" parent="GingerbreadHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037, 0.061)
+mesh = SubResource("BoxMesh_winter_mesh29")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Window1" type="MeshInstance3D" parent="GingerbreadHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.075, 0.061)
+mesh = SubResource("BoxMesh_winter_mesh30")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Window2" type="MeshInstance3D" parent="GingerbreadHouse"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.075, 0.061)
+mesh = SubResource("BoxMesh_winter_mesh30")
+material_override = SubResource("StandardMaterial3D_winter_mat5")
+
+[node name="Stockings" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 3.78)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_winter"
+season = 3
+
+[node name="WithFireplace" type="Node3D" parent="Stockings"]
+script = ExtResource("1_owneddecor")
+upgrade_id = &"fireplace"
+
+[node name="Stocking1" type="Node3D" parent="Stockings/WithFireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, 1.06, -0.27)
+
+[node name="Leg" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_winter_mesh31")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Foot" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.2, 0)
+mesh = SubResource("BoxMesh_winter_mesh32")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Cuff" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
+mesh = SubResource("BoxMesh_winter_mesh33")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Stocking2" type="Node3D" parent="Stockings/WithFireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, -0.27)
+
+[node name="Leg" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_winter_mesh31")
+material_override = SubResource("StandardMaterial3D_winter_mat9")
+
+[node name="Foot" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.2, 0)
+mesh = SubResource("BoxMesh_winter_mesh32")
+material_override = SubResource("StandardMaterial3D_winter_mat9")
+
+[node name="Cuff" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
+mesh = SubResource("BoxMesh_winter_mesh33")
+material_override = SubResource("StandardMaterial3D_winter_mat4")
+
+[node name="Stocking3" type="Node3D" parent="Stockings/WithFireplace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1.06, -0.27)
+
+[node name="Leg" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_winter_mesh31")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Foot" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.2, 0)
+mesh = SubResource("BoxMesh_winter_mesh32")
+material_override = SubResource("StandardMaterial3D_winter_mat2")
+
+[node name="Cuff" type="MeshInstance3D" parent="Stockings/WithFireplace/Stocking3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, 0)
+mesh = SubResource("BoxMesh_winter_mesh33")
+material_override = SubResource("StandardMaterial3D_winter_mat4")

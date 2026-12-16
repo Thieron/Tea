@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CoffeeRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/coffee_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"strawberry_latte"
+display_name = "Strawberry Latte"
+description = "An iced latte with strawberry syrup. A summer special."
+sort_order = 8
+unlocked_by_default = true
+xp_cost = 0
+required_upgrade_id = &"espresso_machine"
+season = 1
+allowed_temperatures = 2
+required_extras = 1025
+optional_extras = 6
+base_price = 7
+max_tip = 4
+xp_reward = 17
+base = 2
+needs_water = false
+milk_style = 1
+drink_color = Color(0.909804, 0.639216, 0.658824, 1)

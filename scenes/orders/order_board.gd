@@ -18,6 +18,8 @@ signal needs_cooking(plate: Plate)
 const GROUP := &"order_board"
 ## Chance that a customer who orders a drink also wants something to eat (once food is on the menu).
 const FOOD_CHANCE: float = 0.45
+## Seasonal specials are this many times more popular while they're around.
+const SEASONAL_POPULARITY: float = 2.5
 
 @export var max_practice_orders: int = 3
 ## While true, items that match nothing don't trigger "nobody ordered that" (used when the
@@ -91,7 +93,9 @@ func create_order_for(recipe: MenuItem, seat_index: int, is_practice: bool, cust
 	var order := ShopOrder.new()
 	order.recipe = recipe
 	if recipe.is_drink():
-		order.temperature = recipe.roll_temperature(_rng, true)  # The ice maker never runs out.
+		# The ice maker never runs out. Iced drinks are more popular in summer and on sunny days.
+		var iced_chance: float = Seasons.iced_chance(ShopClock.get_season(), ShopClock.weather)
+		order.temperature = recipe.roll_temperature(_rng, true, iced_chance)
 		order.extras = recipe.roll_extras(_rng, GameManager.get_available_extras_mask())
 	order.seat_index = seat_index
 	order.is_practice = is_practice
@@ -176,10 +180,14 @@ func _serve_waiting_items() -> void:
 func _pick_weighted(options: Array[MenuItem]) -> MenuItem:
 	var total := 0.0
 	for recipe: MenuItem in options:
-		total += recipe.popularity
+		total += _weight(recipe)
 	var roll := _rng.randf() * total
 	for recipe: MenuItem in options:
-		roll -= recipe.popularity
+		roll -= _weight(recipe)
 		if roll <= 0.0:
 			return recipe
 	return options.back()
+
+
+func _weight(recipe: MenuItem) -> float:
+	return recipe.popularity * (SEASONAL_POPULARITY if recipe.is_seasonal() else 1.0)

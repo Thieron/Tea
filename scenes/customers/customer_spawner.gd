@@ -2,6 +2,8 @@ class_name CustomerSpawner
 extends Node3D
 ## Sends customers in while ShopClock says the shop is accepting them (sign OPEN, within hours).
 ## Times are in in-game minutes, so faster day speeds bring customers faster too.
+## Fewer people are out in rain, snow and fog (Seasons.TRAFFIC), and nobody sits on the patio
+## when it's wet.
 ## Each customer gets a free seat: a barstool, or (once bought) a table, the patio or the lounge.
 ## Nobody comes in when every seat is taken. When a new day starts, anyone still around has
 ## quietly gone home.
@@ -87,7 +89,8 @@ func _on_day_started(_day: int) -> void:
 
 
 func _schedule(min_minutes: float, max_minutes: float) -> void:
-	_next_arrival = ShopClock.minute + _rng.randf_range(min_minutes, max_minutes)
+	var traffic: float = Seasons.traffic(ShopClock.weather)
+	_next_arrival = ShopClock.minute + _rng.randf_range(min_minutes, max_minutes) * traffic
 
 
 ## Every seat customers can use right now: the barstools, plus any bought tables and lounges.

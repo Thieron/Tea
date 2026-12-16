@@ -64,6 +64,10 @@ func get_how_to() -> String:
 			steps.append("steamed milk")
 		MilkStyle.FOAM:
 			steps.append("foamy milk")
+	for flag: int in [EXTRA_VANILLA, EXTRA_CARAMEL, EXTRA_LAVENDER, EXTRA_STRAWBERRY, EXTRA_PUMPKIN_SPICE,
+			EXTRA_GINGERBREAD]:
+		if (required_extras & flag) != 0:
+			steps.append("%s syrup" % extra_display_name(flag).to_lower())
 	if (required_extras & EXTRA_CHOCOLATE) != 0:
 		steps.append("chocolate")
 	return "Made with " + join_with_and(steps)

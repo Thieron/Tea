@@ -88,6 +88,79 @@ rings = 1
 [sub_resource type="BoxMesh" id="BoxMesh_scoop"]
 size = Vector3(0.012, 0.012, 0.08)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jar_glass"]
+transparency = 1
+albedo_color = Color(0.85, 0.94, 0.97, 0.25)
+roughness = 0.05
+metallic_specular = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spoon_wood"]
+albedo_color = Color(0.788235, 0.635294, 0.419608, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sugar"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.09
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jar_glass"]
+top_radius = 0.058
+bottom_radius = 0.058
+height = 0.14
+radial_segments = 18
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_jar_rim"]
+inner_radius = 0.052
+outer_radius = 0.062
+rings = 20
+ring_segments = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_spoon"]
+size = Vector3(0.014, 0.16, 0.006)
+
+[sub_resource type="SphereMesh" id="SphereMesh_honey_pot"]
+radius = 0.062
+height = 0.11
+radial_segments = 18
+rings = 9
+
+[sub_resource type="TorusMesh" id="TorusMesh_pot_band"]
+inner_radius = 0.05
+outer_radius = 0.064
+rings = 20
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pot_band"]
+albedo_color = Color(0.721569, 0.470588, 0.164706, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pot_lid"]
+top_radius = 0.04
+bottom_radius = 0.046
+height = 0.022
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pot_lid"]
+albedo_color = Color(0.788235, 0.552941, 0.2, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dipper"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.12
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_dipper_knob"]
+radius = 0.011
+height = 0.022
+radial_segments = 8
+rings = 4
+
 [node name="Dispenser" type="Area3D"]
 script = ExtResource("1_dispenser")
 
@@ -171,6 +244,55 @@ material_override = SubResource("StandardMaterial3D_charcoal")
 transform = Transform3D(0.813798, -0.296198, 0.5, 0.34202, 0.939693, 0, -0.469846, 0.17101, 0.866025, 0.03, 0.15, -0.02)
 mesh = SubResource("BoxMesh_scoop")
 material_override = SubResource("StandardMaterial3D_cream")
+
+[node name="SugarJarLook" type="Node3D" parent="."]
+visible = false
+
+[node name="Body" type="MeshInstance3D" parent="SugarJarLook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("CylinderMesh_sugar")
+
+[node name="Glass" type="MeshInstance3D" parent="SugarJarLook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("CylinderMesh_jar_glass")
+material_override = SubResource("StandardMaterial3D_jar_glass")
+
+[node name="Rim" type="MeshInstance3D" parent="SugarJarLook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("TorusMesh_jar_rim")
+material_override = SubResource("StandardMaterial3D_jar_glass")
+
+[node name="Spoon" type="MeshInstance3D" parent="SugarJarLook"]
+transform = Transform3D(0.970296, 0.241922, 0, -0.241922, 0.970296, 0, 0, 0, 1, 0.022, 0.13, 0.01)
+mesh = SubResource("BoxMesh_spoon")
+material_override = SubResource("StandardMaterial3D_spoon_wood")
+
+[node name="HoneyPotLook" type="Node3D" parent="."]
+visible = false
+
+[node name="Body" type="MeshInstance3D" parent="HoneyPotLook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+mesh = SubResource("SphereMesh_honey_pot")
+
+[node name="Band" type="MeshInstance3D" parent="HoneyPotLook"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("TorusMesh_pot_band")
+material_override = SubResource("StandardMaterial3D_pot_band")
+
+[node name="Lid" type="MeshInstance3D" parent="HoneyPotLook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0)
+mesh = SubResource("CylinderMesh_pot_lid")
+material_override = SubResource("StandardMaterial3D_pot_lid")
+
+[node name="Dipper" type="MeshInstance3D" parent="HoneyPotLook"]
+transform = Transform3D(0.951057, 0.309017, 0, -0.309017, 0.951057, 0, 0, 0, 1, 0.02, 0.15, 0)
+mesh = SubResource("CylinderMesh_dipper")
+material_override = SubResource("StandardMaterial3D_spoon_wood")
+
+[node name="DipperKnob" type="MeshInstance3D" parent="HoneyPotLook"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.21, 0)
+mesh = SubResource("SphereMesh_dipper_knob")
+material_override = SubResource("StandardMaterial3D_spoon_wood")
 
 [node name="NameTag" type="Label3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.09, -0.07)

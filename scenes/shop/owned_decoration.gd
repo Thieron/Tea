@@ -4,10 +4,14 @@ extends Node3D
 ## espresso machine, fridge, stove, extra kettles...).
 ## Put it on any model you want to sell and set upgrade_id to the UpgradeItem's id.
 ## Hidden items can't be used: interactables check is_visible_in_tree().
+## Seasonal decorations set season: they come out only in that season (bought or not, they're
+## packed away the rest of the year).
 
 @export var upgrade_id: StringName = &""
 ## Show this only while the upgrade is NOT owned (e.g. a plain cabinet where the stove will go).
 @export var show_when_missing: bool = false
+## Only shown in this season (Any season = all year).
+@export_enum("Any season:-1", "Spring:0", "Summer:1", "Autumn:2", "Winter:3") var season: int = -1
 ## Also switch the collision of CSG shapes under this node on and off with it, so hidden
 ## equipment doesn't block anything (and its replacement doesn't block it).
 @export var toggle_collision: bool = false
@@ -36,6 +40,8 @@ func _ready() -> void:
 		add_child(_sound)
 	GameManager.upgrade_acquired.connect(_on_upgrade_acquired)
 	GameManager.state_reloaded.connect(_refresh)
+	if season >= 0:
+		ShopClock.season_changed.connect(_on_season_changed)
 	_refresh()
 
 
@@ -48,7 +54,7 @@ func _process(delta: float) -> void:
 
 
 func _refresh() -> void:
-	visible = GameManager.has_upgrade(upgrade_id) != show_when_missing
+	visible = GameManager.has_upgrade(upgrade_id) != show_when_missing and _in_season()
 	_update_collision()
 	_update_sound()
 
@@ -71,10 +77,18 @@ func _update_sound() -> void:
 		_sound.stop()
 
 
+func _in_season() -> bool:
+	return season < 0 or season == ShopClock.get_season()
+
+
+func _on_season_changed(_current: int) -> void:
+	_refresh()
+
+
 func _on_upgrade_acquired(acquired_id: StringName) -> void:
 	if acquired_id != upgrade_id:
 		return
-	if show_when_missing:
+	if show_when_missing or not _in_season():
 		_refresh()
 		return
 	visible = true

@@ -30,6 +30,8 @@ enum Category { SUPPLIES, EQUIPMENT, DECORATION, SEATING }
 @export var swatch_color: Color = Color("d4973f")
 ## Lower numbers appear first within their category.
 @export var sort_order: int = 0
+## Seasonal decorations only come out in their season (buy them any time).
+@export_enum("All year:-1", "Spring:0", "Summer:1", "Autumn:2", "Winter:3") var season: int = -1
 
 @export_group("Supplies")
 ## Inventory item a SUPPLIES pack adds (cups, milk, coffee_beans...).

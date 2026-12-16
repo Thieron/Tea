@@ -24,6 +24,7 @@ const MUSIC := {
 const AMBIENCE := {
 	&"day": "res://audio/ambience/street_day.ogg",
 	&"night": "res://audio/ambience/street_night.ogg",
+	&"rain": "res://audio/ambience/rain.ogg",
 }
 const LOOPS := {
 	&"car_engine": "res://audio/ambience/car_engine.ogg",
@@ -60,7 +61,10 @@ var _active_music: int = 0
 var _music_key: StringName = &""
 var _ambience_day: AudioStreamPlayer
 var _ambience_night: AudioStreamPlayer
+var _ambience_rain: AudioStreamPlayer
 var _outdoor_mix: float = 0.0
+var _rain_mix: float = 0.0
+var _snow_mix: float = 0.0
 
 
 func _ready() -> void:
@@ -91,6 +95,7 @@ func _ready() -> void:
 		_music_players.append(music)
 	_ambience_day = _make_ambience_player(AMBIENCE[&"day"])
 	_ambience_night = _make_ambience_player(AMBIENCE[&"night"])
+	_ambience_rain = _make_ambience_player(AMBIENCE[&"rain"])
 	get_tree().node_added.connect(_on_node_added)
 
 
@@ -219,8 +224,14 @@ func _update_ambience(hour: float, delta: float) -> void:
 	_outdoor_mix = move_toward(_outdoor_mix, outside, delta * 0.8)
 	var place_db := lerpf(INDOOR_AMBIENCE_DB, 0.0, _outdoor_mix)
 	var on := 1.0 if ambience_enabled else 0.0
-	_set_ambience(_ambience_day, (1.0 - night) * on, place_db, delta)
-	_set_ambience(_ambience_night, night * on, place_db, delta)
+	# Rain patters (softer indoors, on the window); snow muffles the street.
+	var weather: int = ShopClock.weather
+	_rain_mix = move_toward(_rain_mix, 1.0 if weather == Seasons.Weather.RAINY else 0.0, delta * 0.3)
+	_snow_mix = move_toward(_snow_mix, 1.0 if weather == Seasons.Weather.SNOWY else 0.0, delta * 0.3)
+	var street := on * (1.0 - 0.6 * _snow_mix) * (1.0 - 0.35 * _rain_mix)
+	_set_ambience(_ambience_day, (1.0 - night) * street, place_db, delta)
+	_set_ambience(_ambience_night, night * street, place_db, delta)
+	_set_ambience(_ambience_rain, _rain_mix * on, place_db, delta)
 
 
 func _set_ambience(player: AudioStreamPlayer, weight: float, place_db: float, delta: float) -> void:

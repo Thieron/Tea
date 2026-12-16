@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CoffeeRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/coffee_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"gingerbread_latte"
+display_name = "Gingerbread Latte"
+description = "A latte with gingerbread syrup. A winter special."
+sort_order = 10
+unlocked_by_default = true
+xp_cost = 0
+required_upgrade_id = &"espresso_machine"
+season = 3
+allowed_temperatures = 3
+required_extras = 4097
+optional_extras = 6
+base_price = 7
+max_tip = 4
+xp_reward = 17
+base = 2
+needs_water = false
+milk_style = 1
+drink_color = Color(0.658824, 0.458824, 0.309804, 1)

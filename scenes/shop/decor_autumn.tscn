@@ -1,0 +1,555 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="1_owneddecor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat0"]
+albedo_color = Color(0.878431, 0.482353, 0.164706, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat1"]
+albedo_color = Color(0.788235, 0.380392, 0.164706, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat2"]
+albedo_color = Color(0.356863, 0.419608, 0.227451, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat3"]
+albedo_color = Color(0.94902, 0.819608, 0.419608, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat4"]
+albedo_color = Color(0.541176, 0.627451, 0.352941, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_autumn_mesh0"]
+radius = 0.07
+height = 0.098
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh1"]
+top_radius = 0.0084
+bottom_radius = 0.0105
+height = 0.028
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_autumn_mesh2"]
+radius = 0.045
+height = 0.063
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh3"]
+top_radius = 0.0054
+bottom_radius = 0.00675
+height = 0.018
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_autumn_mesh4"]
+radius = 0.03
+height = 0.09
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_autumn_mesh5"]
+radius = 0.028
+height = 0.07
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh6"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.11
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat5"]
+albedo_color = Color(0.8, 0.92, 0.94, 0.5)
+roughness = 0.8
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh7"]
+top_radius = 0.006
+bottom_radius = 0.006
+height = 0.15
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat6"]
+albedo_color = Color(0.541176, 0.352941, 0.235294, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat7"]
+albedo_color = Color(0.85098, 0.509804, 0.168627, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat8"]
+albedo_color = Color(0.709804, 0.266667, 0.180392, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat9"]
+albedo_color = Color(0.878431, 0.698039, 0.227451, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_autumn_mesh8"]
+size = Vector3(0.07, 0.07, 0.006)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_autumn_mat10"]
+albedo_color = Color(0.419608, 0.352941, 0.282353, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh9"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.14597
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh10"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.145804
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh11"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.145496
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh12"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.145094
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh13"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.144656
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh14"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.144251
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh15"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.14394
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh16"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.143772
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh17"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.14394
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh18"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.144251
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh19"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.145496
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh20"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.145804
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh21"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.14597
+radial_segments = 5
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_autumn_mesh22"]
+radius = 0.17
+height = 0.238
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh23"]
+top_radius = 0.0204
+bottom_radius = 0.0255
+height = 0.068
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_autumn_mesh24"]
+radius = 0.1
+height = 0.14
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh25"]
+top_radius = 0.012
+bottom_radius = 0.015
+height = 0.04
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_autumn_mesh26"]
+radius = 0.08
+height = 0.112
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_autumn_mesh27"]
+top_radius = 0.0096
+bottom_radius = 0.012
+height = 0.032
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_autumn_mesh28"]
+radius = 0.045
+height = 0.12
+radial_segments = 10
+rings = 5
+
+[node name="AutumnHarvest" type="Node3D"]
+
+[node name="CounterHarvest" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 1.06, -1.55)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_autumn"
+season = 2
+
+[node name="Pumpkin1" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.049, 0)
+mesh = SubResource("SphereMesh_autumn_mesh0")
+material_override = SubResource("StandardMaterial3D_autumn_mat0")
+
+[node name="Pumpkin1Stalk" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+mesh = SubResource("CylinderMesh_autumn_mesh1")
+material_override = SubResource("StandardMaterial3D_autumn_mat2")
+
+[node name="Pumpkin2" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.0315, 0.03)
+mesh = SubResource("SphereMesh_autumn_mesh2")
+material_override = SubResource("StandardMaterial3D_autumn_mat1")
+
+[node name="Pumpkin2Stalk" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.0675, 0.03)
+mesh = SubResource("CylinderMesh_autumn_mesh3")
+material_override = SubResource("StandardMaterial3D_autumn_mat2")
+
+[node name="Gourd1" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, 0.11, 0.045, 0.03)
+mesh = SubResource("SphereMesh_autumn_mesh4")
+material_override = SubResource("StandardMaterial3D_autumn_mat3")
+
+[node name="Gourd2" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.035, -0.05)
+mesh = SubResource("SphereMesh_autumn_mesh5")
+material_override = SubResource("StandardMaterial3D_autumn_mat4")
+
+[node name="CinnamonJar" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.055, -0.02)
+mesh = SubResource("CylinderMesh_autumn_mesh6")
+material_override = SubResource("StandardMaterial3D_autumn_mat5")
+
+[node name="Stick1" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(0.994522, 0.104528, 0, -0.104528, 0.994522, 0, 0, 0, 1, -0.238, 0.09, -0.02)
+mesh = SubResource("CylinderMesh_autumn_mesh7")
+material_override = SubResource("StandardMaterial3D_autumn_mat6")
+
+[node name="Stick2" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(0.999391, 0.0348995, 0, -0.0348995, 0.999391, 0, 0, 0, 1, -0.226, 0.09, -0.02)
+mesh = SubResource("CylinderMesh_autumn_mesh7")
+material_override = SubResource("StandardMaterial3D_autumn_mat6")
+
+[node name="Stick3" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(0.999391, -0.0348995, 0, 0.0348995, 0.999391, 0, 0, 0, 1, -0.214, 0.09, -0.02)
+mesh = SubResource("CylinderMesh_autumn_mesh7")
+material_override = SubResource("StandardMaterial3D_autumn_mat6")
+
+[node name="Stick4" type="MeshInstance3D" parent="CounterHarvest"]
+transform = Transform3D(0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 0, 0, 1, -0.202, 0.09, -0.02)
+mesh = SubResource("CylinderMesh_autumn_mesh7")
+material_override = SubResource("StandardMaterial3D_autumn_mat6")
+
+[node name="WindowGarland" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.33, 3.95)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_autumn"
+season = 2
+
+[node name="Leaf1" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, -1.15, 0, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat7")
+
+[node name="Leaf2" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.472098, -0.881546, 0, 0.881546, 0.472098, 0, 0, 0, 1, -1.00625, -0.0253617, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat8")
+
+[node name="Leaf3" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.451096, -0.892475, 0, 0.892475, 0.451096, 0, 0, 0, 1, -0.8625, -0.0497488, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat9")
+
+[node name="Leaf4" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.671431, -0.741067, 0, 0.741067, 0.671431, 0, 0, 0, 1, -0.71875, -0.0722241, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat7")
+
+[node name="Leaf5" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.86721, -0.497942, 0, 0.497942, 0.86721, 0, 0, 0, 1, -0.575, -0.0919239, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat8")
+
+[node name="Leaf6" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.900155, -0.435569, 0, 0.435569, 0.900155, 0, 0, 0, 1, -0.43125, -0.108091, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat9")
+
+[node name="Leaf7" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.772604, -0.634888, 0, 0.634888, 0.772604, 0, 0, 0, 1, -0.2875, -0.120104, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat7")
+
+[node name="Leaf8" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.527849, -0.849338, 0, 0.849338, 0.527849, 0, 0, 0, 1, -0.14375, -0.127502, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat8")
+
+[node name="Leaf9" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.425982, -0.904732, 0, 0.904732, 0.425982, 0, 0, 0, 1, 0, -0.13, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat9")
+
+[node name="Leaf10" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.598431, -0.801174, 0, 0.801174, 0.598431, 0, 0, 0, 1, 0.14375, -0.127502, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat7")
+
+[node name="Leaf11" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.827869, -0.560922, 0, 0.560922, 0.827869, 0, 0, 0, 1, 0.2875, -0.120104, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat8")
+
+[node name="Leaf12" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.906306, -0.422621, 0, 0.422621, 0.906306, 0, 0, 0, 1, 0.43125, -0.108091, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat9")
+
+[node name="Leaf13" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.826408, -0.563072, 0, 0.563072, 0.826408, 0, 0, 0, 1, 0.575, -0.0919239, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat7")
+
+[node name="Leaf14" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.596178, -0.802852, 0, 0.802852, 0.596178, 0, 0, 0, 1, 0.71875, -0.0722241, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat8")
+
+[node name="Leaf15" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.425587, -0.904917, 0, 0.904917, 0.425587, 0, 0, 0, 1, 0.8625, -0.0497488, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat9")
+
+[node name="Leaf16" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.529834, -0.848101, 0, 0.848101, 0.529834, 0, 0, 0, 1, 1.00625, -0.0253617, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat7")
+
+[node name="Leaf17" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.774482, -0.632596, 0, 0.632596, 0.774482, 0, 0, 0, 1, 1.15, 0, 0)
+mesh = SubResource("BoxMesh_autumn_mesh8")
+material_override = SubResource("StandardMaterial3D_autumn_mat8")
+
+[node name="String1" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.173746, 0.98479, 0, -0.98479, -0.173746, 0, 0, 0, 1, -1.07812, 0.00731913, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh9")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String2" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.16726, 0.985913, 0, -0.985913, -0.16726, 0, 0, 0, 1, -0.934375, -0.0175553, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh10")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String3" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.154473, 0.987997, 0, -0.987997, -0.154473, 0, 0, 0, 1, -0.790625, -0.0409865, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh11")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String4" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.135773, 0.99074, 0, -0.99074, -0.135773, 0, 0, 0, 1, -0.646875, -0.062074, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh12")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String5" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.111763, 0.993735, 0, -0.993735, -0.111763, 0, 0, 0, 1, -0.503125, -0.0800075, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh13")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String6" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.0832804, 0.996526, 0, -0.996526, -0.0832804, 0, 0, 0, 1, -0.359375, -0.0940977, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh14")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String7" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.0513946, 0.998678, 0, -0.998678, -0.0513946, 0, 0, 0, 1, -0.215625, -0.103803, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh15")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String8" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(-0.0173742, 0.999849, 0, -0.999849, -0.0173742, 0, 0, 0, 1, -0.071875, -0.108751, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh16")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String9" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.0173742, 0.999849, 0, -0.999849, 0.0173742, 0, 0, 0, 1, 0.071875, -0.108751, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh16")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String10" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.0513946, 0.998678, 0, -0.998678, 0.0513946, 0, 0, 0, 1, 0.215625, -0.103803, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh17")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String11" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.0832804, 0.996526, 0, -0.996526, 0.0832804, 0, 0, 0, 1, 0.359375, -0.0940977, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh18")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String12" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.111763, 0.993735, 0, -0.993735, 0.111763, 0, 0, 0, 1, 0.503125, -0.0800075, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh13")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String13" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.135773, 0.99074, 0, -0.99074, 0.135773, 0, 0, 0, 1, 0.646875, -0.062074, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh12")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String14" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.154473, 0.987997, 0, -0.987997, 0.154473, 0, 0, 0, 1, 0.790625, -0.0409865, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh19")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String15" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.16726, 0.985913, 0, -0.985913, 0.16726, 0, 0, 0, 1, 0.934375, -0.0175553, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh20")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="String16" type="MeshInstance3D" parent="WindowGarland"]
+transform = Transform3D(0.173746, 0.98479, 0, -0.98479, 0.173746, 0, 0, 0, 1, 1.07812, 0.00731913, 0.004)
+mesh = SubResource("CylinderMesh_autumn_mesh21")
+material_override = SubResource("StandardMaterial3D_autumn_mat10")
+
+[node name="PumpkinPile1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0, 4.5)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_autumn"
+season = 2
+
+[node name="Big" type="MeshInstance3D" parent="PumpkinPile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.119, 0)
+mesh = SubResource("SphereMesh_autumn_mesh22")
+material_override = SubResource("StandardMaterial3D_autumn_mat0")
+
+[node name="BigStalk" type="MeshInstance3D" parent="PumpkinPile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.255, 0)
+mesh = SubResource("CylinderMesh_autumn_mesh23")
+material_override = SubResource("StandardMaterial3D_autumn_mat2")
+
+[node name="Small" type="MeshInstance3D" parent="PumpkinPile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.07, 0.12)
+mesh = SubResource("SphereMesh_autumn_mesh24")
+material_override = SubResource("StandardMaterial3D_autumn_mat1")
+
+[node name="SmallStalk" type="MeshInstance3D" parent="PumpkinPile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.15, 0.12)
+mesh = SubResource("CylinderMesh_autumn_mesh25")
+material_override = SubResource("StandardMaterial3D_autumn_mat2")
+
+[node name="Top" type="MeshInstance3D" parent="PumpkinPile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.256, 0)
+mesh = SubResource("SphereMesh_autumn_mesh26")
+material_override = SubResource("StandardMaterial3D_autumn_mat0")
+
+[node name="TopStalk" type="MeshInstance3D" parent="PumpkinPile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.32, 0)
+mesh = SubResource("CylinderMesh_autumn_mesh27")
+material_override = SubResource("StandardMaterial3D_autumn_mat2")
+
+[node name="Gourd" type="MeshInstance3D" parent="PumpkinPile1"]
+transform = Transform3D(0.34202, -0.939693, 0, 0.939693, 0.34202, 0, 0, 0, 1, -0.2, 0.05, 0.1)
+mesh = SubResource("SphereMesh_autumn_mesh28")
+material_override = SubResource("StandardMaterial3D_autumn_mat3")
+
+[node name="PumpkinPile2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 0, 4.5)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"decor_autumn"
+season = 2
+
+[node name="Big" type="MeshInstance3D" parent="PumpkinPile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.119, 0)
+mesh = SubResource("SphereMesh_autumn_mesh22")
+material_override = SubResource("StandardMaterial3D_autumn_mat0")
+
+[node name="BigStalk" type="MeshInstance3D" parent="PumpkinPile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.255, 0)
+mesh = SubResource("CylinderMesh_autumn_mesh23")
+material_override = SubResource("StandardMaterial3D_autumn_mat2")
+
+[node name="Small" type="MeshInstance3D" parent="PumpkinPile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.07, 0.12)
+mesh = SubResource("SphereMesh_autumn_mesh24")
+material_override = SubResource("StandardMaterial3D_autumn_mat1")
+
+[node name="SmallStalk" type="MeshInstance3D" parent="PumpkinPile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.15, 0.12)
+mesh = SubResource("CylinderMesh_autumn_mesh25")
+material_override = SubResource("StandardMaterial3D_autumn_mat2")
+
+[node name="Top" type="MeshInstance3D" parent="PumpkinPile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.256, 0)
+mesh = SubResource("SphereMesh_autumn_mesh26")
+material_override = SubResource("StandardMaterial3D_autumn_mat0")
+
+[node name="TopStalk" type="MeshInstance3D" parent="PumpkinPile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.32, 0)
+mesh = SubResource("CylinderMesh_autumn_mesh27")
+material_override = SubResource("StandardMaterial3D_autumn_mat2")
+
+[node name="Gourd" type="MeshInstance3D" parent="PumpkinPile2"]
+transform = Transform3D(0.34202, -0.939693, 0, 0.939693, 0.34202, 0, 0, 0, 1, -0.2, 0.05, 0.1)
+mesh = SubResource("SphereMesh_autumn_mesh28")
+material_override = SubResource("StandardMaterial3D_autumn_mat3")
