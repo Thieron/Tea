@@ -213,7 +213,12 @@ func get_addin(flag: int) -> AddIn:
 
 
 func is_addin_unlocked(addin: AddIn) -> bool:
-	return addin != null and (addin.unlocked_by_default or unlocked_addin_ids.has(addin.id))
+	if addin == null:
+		return false
+	if addin.unlocked_by_default or unlocked_addin_ids.has(addin.id):
+		return true
+	# Add-ins that belong to a piece of equipment (syrups, plant milks, cocoa) come with it.
+	return addin.required_upgrade_id != &"" and has_upgrade(addin.required_upgrade_id)
 
 
 ## Unlocked, and its equipment (fridge, syrup station...) is in the shop.
@@ -442,6 +447,8 @@ func get_purchase_blocker(item: UpgradeItem) -> String:
 			return "Unlock %s in the catalog first" % addin.display_name
 	if cash < item.price:
 		return "Need $%d more" % (item.price - cash)
+	if not item.is_repeatable() and xp < item.xp_cost:
+		return "Need %d more XP" % (item.xp_cost - xp)
 	return ""
 
 
@@ -451,11 +458,28 @@ func try_purchase(item: UpgradeItem) -> bool:
 		return false
 	if item.is_repeatable():
 		return try_buy_stock(item.stock_item_id, item.stock_amount, item.price)
-	if not try_buy_upgrade(item.id, item.price):
+	if xp < item.xp_cost or not try_buy_upgrade(item.id, item.price):
 		return false
+	if item.xp_cost > 0:
+		try_spend_xp(item.xp_cost)
 	for item_id: Variant in item.bonus_items:
 		add_item(StringName(str(item_id)), int(item.bonus_items[item_id]))
+	_hand_out_equipment_addins()
 	return true
+
+
+## Add-ins that come with equipment you own (syrups with the Syrup Station, plant milks with the
+## Fridge, cocoa with the Espresso Machine) get a little starter stock, once each.
+## Also runs when a save is loaded, so shops that bought the equipment earlier get theirs too.
+func _hand_out_equipment_addins() -> void:
+	for addin: AddIn in all_addins:
+		if addin.required_upgrade_id == &"" or not has_upgrade(addin.required_upgrade_id):
+			continue
+		if unlocked_addin_ids.has(addin.id):
+			continue
+		unlocked_addin_ids[addin.id] = true
+		add_item(addin.id, addin.starter_stock)
+		addin_unlocked.emit(addin)
 
 
 func has_upgrade(upgrade_id: StringName) -> bool:
@@ -692,6 +716,7 @@ func _apply_save_data(data: Dictionary) -> void:
 	var saved_sections: Variant = data.get("sections", {})
 	if saved_sections is Dictionary:
 		_sections = (saved_sections as Dictionary).duplicate(true)
+	_hand_out_equipment_addins()
 
 
 ## Moves the old single save (and barista) into slot 1 the first time this version runs.

@@ -6,9 +6,10 @@
 script = ExtResource("1_script")
 id = &"fridge"
 display_name = "Display Fridge"
-description = "A glass-door fridge for cakes and plant milks. Puts Cheesecake on the menu. Comes with 8 desserts."
+description = "A glass-door fridge. Cheesecake and oat, almond and coconut milk are ready to use straight away. Comes with 8 desserts."
 category = 1
 price = 180
+xp_cost = 80
 swatch_color = Color(0.65098, 0.827451, 0.847059, 1)
 sort_order = 33
 bonus_items = {&"desserts": 8}

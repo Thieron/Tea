@@ -42,6 +42,8 @@ const BLINK_SECONDS: float = 0.12
 @onready var _eyes_root: Node3D = $HeadPivot/Face/Eyes
 @onready var _left_leg: Node3D = $LeftLegPivot
 @onready var _right_leg: Node3D = $RightLegPivot
+@onready var _left_knee: Node3D = $LeftLegPivot/Knee
+@onready var _right_knee: Node3D = $RightLegPivot/Knee
 @onready var _left_arm: Node3D = $LeftArmPivot
 @onready var _right_arm: Node3D = $RightArmPivot
 @onready var _hand_anchor: Node3D = $RightArmPivot/HandAnchor
@@ -52,6 +54,7 @@ var _walk_speed: float = 0.0
 var _walk_amount: float = 0.0
 var _walk_phase: float = 0.0
 var _sitting: bool = false
+var _low_seat: bool = false
 var _arm_raise_target: float = 0.0
 var _arm_raise: float = 0.0
 var _can_blink: bool = true
@@ -95,9 +98,13 @@ func _animate_limbs(delta: float) -> void:
 	_arm_raise = move_toward(_arm_raise, _arm_raise_target, delta * 2.5)
 	var raised := deg_to_rad(120.0)
 	if _sitting:
-		# Perched on a barstool: legs angled forward, arms resting toward the counter.
-		_left_leg.rotation.x = deg_to_rad(40.0)
-		_right_leg.rotation.x = deg_to_rad(40.0)
+		# Perched on a barstool: legs angled forward. On a chair or sofa: thighs level, shins down.
+		var thigh := deg_to_rad(85.0 if _low_seat else 40.0)
+		var shin := deg_to_rad(-80.0 if _low_seat else -25.0)
+		_left_leg.rotation.x = thigh
+		_right_leg.rotation.x = thigh
+		_left_knee.rotation.x = shin
+		_right_knee.rotation.x = shin
 		_left_arm.rotation.x = deg_to_rad(20.0)
 		_right_arm.rotation.x = lerpf(deg_to_rad(20.0), raised, _arm_raise)
 		_body.position.y = 0.0
@@ -109,6 +116,9 @@ func _animate_limbs(delta: float) -> void:
 		var swing := sin(_walk_phase) * deg_to_rad(28.0) * _walk_amount
 		_left_leg.rotation.x = swing
 		_right_leg.rotation.x = -swing
+		# The back leg's knee bends a little as it lifts off.
+		_left_knee.rotation.x = -maxf(0.0, -swing) * 0.9
+		_right_knee.rotation.x = -maxf(0.0, swing) * 0.9
 		_left_arm.rotation.x = -swing * 0.8
 		_right_arm.rotation.x = lerpf(swing * 0.8, raised, _arm_raise)
 		_body.position.y = absf(sin(_walk_phase)) * 0.015 * _walk_amount
@@ -160,8 +170,8 @@ func apply_appearance(appearance: CharacterAppearance) -> void:
 	for side: String in ["Left", "Right"]:
 		_set_visible("%sArmPivot/ForearmSleeve" % side, not short_sleeves)
 		_set_visible("%sArmPivot/ForearmSkin" % side, short_sleeves)
-		_set_visible("%sLegPivot/ShinPants" % side, not bare_legs)
-		_set_visible("%sLegPivot/ShinSkin" % side, bare_legs)
+		_set_visible("%sLegPivot/Knee/ShinPants" % side, not bare_legs)
+		_set_visible("%sLegPivot/Knee/ShinSkin" % side, bare_legs)
 		# A skirt covers the thighs.
 		_set_visible("%sLegPivot/Thigh" % side, appearance.bottoms != CharacterAppearance.Bottoms.SKIRT)
 
@@ -180,9 +190,10 @@ func set_walk_speed(speed: float) -> void:
 	_walk_speed = speed
 
 
-## Seated pose for customers on barstools.
-func set_sitting(value: bool) -> void:
+## Seated pose for customers. low = a chair or sofa (knees bent), otherwise a barstool.
+func set_sitting(value: bool, low: bool = false) -> void:
 	_sitting = value
+	_low_seat = low
 
 
 ## 0 = arm down, 1 = cup raised to the mouth. Eases toward the target.

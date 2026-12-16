@@ -6,9 +6,10 @@
 script = ExtResource("1_script")
 id = &"stove"
 display_name = "Stove & Oven"
-description = "Bake pastries in the oven and toast things on the griddle. Puts Butter Croissants on the menu. Comes with dough and bread."
+description = "Bake pastries in the oven and toast things on the griddle. Butter Croissants go on the menu right away. Comes with dough and bread."
 category = 1
 price = 260
+xp_cost = 100
 swatch_color = Color(0.658824, 0.282353, 0.164706, 1)
 sort_order = 34
 bonus_items = {&"dough": 10, &"bread": 8}

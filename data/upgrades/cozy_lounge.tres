@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"cozy_lounge"
+display_name = "Window Lounge"
+description = "A sofa under the window, an armchair, a coffee table, a lamp and a rug. Customers order at the counter, then settle in."
+category = 3
+price = 240
+xp_cost = 60
+swatch_color = Color(0.709804, 0.396078, 0.290196, 1)
+sort_order = 42
+requires_upgrade_id = &"cafe_tables"

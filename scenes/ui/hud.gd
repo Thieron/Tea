@@ -186,7 +186,7 @@ func _rebuild_orders() -> void:
 		return
 	for order: ShopOrder in order_board.orders:
 		var label := Label.new()
-		var where := "Practice" if order.is_practice else "Seat %d" % (order.seat_index + 1)
+		var where := "Practice" if order.is_practice else CustomerSeat.place_name_for(order.seat_index)
 		label.text = "%s:  %s" % [where, order.get_text()]
 		_orders_list.add_child(label)
 	_orders_panel.show()

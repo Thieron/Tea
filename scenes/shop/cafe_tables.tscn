@@ -1,0 +1,440 @@
+[gd_scene format=3]
+
+[ext_resource type="StandardMaterial3D" path="res://materials/stool_wood.tres" id="1_stoolwood"]
+[ext_resource type="StandardMaterial3D" path="res://materials/counter_wood.tres" id="2_counterwoo"]
+[ext_resource type="StandardMaterial3D" path="res://materials/panel_mint.tres" id="3_panelmint"]
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="4_owneddecor"]
+[ext_resource type="Script" path="res://scenes/customers/customer_seat.gd" id="5_customerse"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/serving_spot.tscn" id="6_servingspo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cafe_mat0"]
+albedo_color = Color(0.8, 0.92, 0.94, 0.45)
+roughness = 0.1
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cafe_mesh0"]
+top_radius = 0.025
+bottom_radius = 0.03
+height = 0.09
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cafe_mesh1"]
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.12
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cafe_mat1"]
+albedo_color = Color(0.435294, 0.607843, 0.352941, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_cafe_mesh2"]
+radius = 0.028
+height = 0.056
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cafe_mat2"]
+albedo_color = Color(0.909804, 0.541176, 0.627451, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_cafe_mesh3"]
+size = Vector3(0.32, 0.035, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cafe_mat3"]
+albedo_color = Color(0.94902, 0.788235, 0.298039, 1)
+roughness = 0.8
+
+[node name="CafeTables" type="Node3D" groups=["navigation_geometry"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, 1.55)
+script = ExtResource("4_owneddecor")
+upgrade_id = &"cafe_tables"
+toggle_collision = true
+
+[node name="Table1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 0)
+
+[node name="Table" type="CSGCombiner3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+use_collision = true
+
+[node name="Top" type="CSGCylinder3D" parent="Table1/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+radius = 0.36
+height = 0.04
+sides = 24
+material = ExtResource("2_counterwoo")
+
+[node name="Pedestal" type="CSGCylinder3D" parent="Table1/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+radius = 0.035
+height = 0.56
+sides = 10
+material = ExtResource("1_stoolwood")
+
+[node name="Foot" type="CSGCylinder3D" parent="Table1/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+radius = 0.22
+height = 0.03
+sides = 16
+material = ExtResource("1_stoolwood")
+
+[node name="Vase" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.665, -0.17)
+mesh = SubResource("CylinderMesh_cafe_mesh0")
+material_override = SubResource("StandardMaterial3D_cafe_mat0")
+
+[node name="Stem" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, -0.17)
+mesh = SubResource("CylinderMesh_cafe_mesh1")
+material_override = SubResource("StandardMaterial3D_cafe_mat1")
+
+[node name="Bloom" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.17)
+mesh = SubResource("SphereMesh_cafe_mesh2")
+material_override = SubResource("StandardMaterial3D_cafe_mat2")
+
+[node name="ChairW" type="CSGCombiner3D" parent="Table1"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.55, 0, 0)
+use_collision = true
+
+[node name="Seat" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = ExtResource("1_stoolwood")
+
+[node name="Leg1" type="CSGCylinder3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, -0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg2" type="CSGCylinder3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, -0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg3" type="CSGCylinder3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg4" type="CSGCylinder3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, 0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="PostL" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="PostR" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="TopRail" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.165)
+size = Vector3(0.33, 0.08, 0.025)
+material = ExtResource("1_stoolwood")
+
+[node name="MidRail" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.165)
+size = Vector3(0.33, 0.035, 0.02)
+material = ExtResource("1_stoolwood")
+
+[node name="Cushion" type="MeshInstance3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.345, -0.005)
+mesh = SubResource("BoxMesh_cafe_mesh3")
+material_override = ExtResource("3_panelmint")
+
+[node name="SeatW" type="Marker3D" parent="Table1"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.5115, 0.42, 0)
+script = ExtResource("5_customerse")
+seat_index = 10
+place_name = "Table 1"
+stand_offset = Vector3(0, 0, 0.6)
+
+[node name="SpotW" parent="Table1" instance=ExtResource("6_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.176, 0.62, 0.02)
+seat_index = 10
+accepts = 65
+coaster_color = Color(0.65098, 0.827451, 0.847059, 1)
+
+[node name="ChairE" type="CSGCombiner3D" parent="Table1"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.55, 0, 0)
+use_collision = true
+
+[node name="Seat" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = ExtResource("1_stoolwood")
+
+[node name="Leg1" type="CSGCylinder3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, -0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg2" type="CSGCylinder3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, -0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg3" type="CSGCylinder3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg4" type="CSGCylinder3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, 0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="PostL" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="PostR" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="TopRail" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.165)
+size = Vector3(0.33, 0.08, 0.025)
+material = ExtResource("1_stoolwood")
+
+[node name="MidRail" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.165)
+size = Vector3(0.33, 0.035, 0.02)
+material = ExtResource("1_stoolwood")
+
+[node name="Cushion" type="MeshInstance3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.345, -0.005)
+mesh = SubResource("BoxMesh_cafe_mesh3")
+material_override = ExtResource("3_panelmint")
+
+[node name="SeatE" type="Marker3D" parent="Table1"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.5115, 0.42, 0)
+script = ExtResource("5_customerse")
+seat_index = 11
+place_name = "Table 1"
+stand_offset = Vector3(0, 0, 0.6)
+
+[node name="SpotE" parent="Table1" instance=ExtResource("6_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.176, 0.62, 0.02)
+seat_index = 11
+accepts = 65
+coaster_color = Color(0.65098, 0.827451, 0.847059, 1)
+
+[node name="Table2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 0)
+
+[node name="Table" type="CSGCombiner3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+use_collision = true
+
+[node name="Top" type="CSGCylinder3D" parent="Table2/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+radius = 0.36
+height = 0.04
+sides = 24
+material = ExtResource("2_counterwoo")
+
+[node name="Pedestal" type="CSGCylinder3D" parent="Table2/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+radius = 0.035
+height = 0.56
+sides = 10
+material = ExtResource("1_stoolwood")
+
+[node name="Foot" type="CSGCylinder3D" parent="Table2/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+radius = 0.22
+height = 0.03
+sides = 16
+material = ExtResource("1_stoolwood")
+
+[node name="Vase" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.665, -0.17)
+mesh = SubResource("CylinderMesh_cafe_mesh0")
+material_override = SubResource("StandardMaterial3D_cafe_mat0")
+
+[node name="Stem" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, -0.17)
+mesh = SubResource("CylinderMesh_cafe_mesh1")
+material_override = SubResource("StandardMaterial3D_cafe_mat1")
+
+[node name="Bloom" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.17)
+mesh = SubResource("SphereMesh_cafe_mesh2")
+material_override = SubResource("StandardMaterial3D_cafe_mat3")
+
+[node name="ChairW" type="CSGCombiner3D" parent="Table2"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.55, 0, 0)
+use_collision = true
+
+[node name="Seat" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = ExtResource("1_stoolwood")
+
+[node name="Leg1" type="CSGCylinder3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, -0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg2" type="CSGCylinder3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, -0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg3" type="CSGCylinder3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg4" type="CSGCylinder3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, 0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="PostL" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="PostR" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="TopRail" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.165)
+size = Vector3(0.33, 0.08, 0.025)
+material = ExtResource("1_stoolwood")
+
+[node name="MidRail" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.165)
+size = Vector3(0.33, 0.035, 0.02)
+material = ExtResource("1_stoolwood")
+
+[node name="Cushion" type="MeshInstance3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.345, -0.005)
+mesh = SubResource("BoxMesh_cafe_mesh3")
+material_override = ExtResource("3_panelmint")
+
+[node name="SeatW" type="Marker3D" parent="Table2"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.5115, 0.42, 0)
+script = ExtResource("5_customerse")
+seat_index = 12
+place_name = "Table 2"
+stand_offset = Vector3(0, 0, 0.6)
+
+[node name="SpotW" parent="Table2" instance=ExtResource("6_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.176, 0.62, 0.02)
+seat_index = 12
+accepts = 65
+coaster_color = Color(0.65098, 0.827451, 0.847059, 1)
+
+[node name="ChairE" type="CSGCombiner3D" parent="Table2"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.55, 0, 0)
+use_collision = true
+
+[node name="Seat" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+size = Vector3(0.36, 0.04, 0.36)
+material = ExtResource("1_stoolwood")
+
+[node name="Leg1" type="CSGCylinder3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, -0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg2" type="CSGCylinder3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, -0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg3" type="CSGCylinder3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg4" type="CSGCylinder3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, 0.15)
+radius = 0.018
+height = 0.3
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="PostL" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="PostR" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="TopRail" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.165)
+size = Vector3(0.33, 0.08, 0.025)
+material = ExtResource("1_stoolwood")
+
+[node name="MidRail" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.165)
+size = Vector3(0.33, 0.035, 0.02)
+material = ExtResource("1_stoolwood")
+
+[node name="Cushion" type="MeshInstance3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.345, -0.005)
+mesh = SubResource("BoxMesh_cafe_mesh3")
+material_override = ExtResource("3_panelmint")
+
+[node name="SeatE" type="Marker3D" parent="Table2"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.5115, 0.42, 0)
+script = ExtResource("5_customerse")
+seat_index = 13
+place_name = "Table 2"
+stand_offset = Vector3(0, 0, 0.6)
+
+[node name="SpotE" parent="Table2" instance=ExtResource("6_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.176, 0.62, 0.02)
+seat_index = 13
+accepts = 65
+coaster_color = Color(0.65098, 0.827451, 0.847059, 1)

@@ -112,6 +112,10 @@ func _add_addin_card(addin: AddIn) -> void:
 			status = "Ready once you buy the\n%s" % GameManager.get_upgrade_name(addin.required_upgrade_id)
 		_add_card(_catalog_list, addin.color, null, addin.display_name, addin.description, status, "", false, Callable())
 		return
+	if addin.required_upgrade_id != &"":
+		var comes_with := "Comes with the\n%s" % GameManager.get_upgrade_name(addin.required_upgrade_id)
+		_add_card(_catalog_list, addin.color, null, addin.display_name, addin.description, comes_with, "", false, Callable())
+		return
 	var blocker: String = GameManager.get_addin_unlock_blocker(addin)
 	var status_text := "%d XP" % addin.xp_cost if blocker.is_empty() else "%d XP\n%s" % [addin.xp_cost, blocker]
 	_add_card(_catalog_list, addin.color, null, addin.display_name, addin.description, status_text,
@@ -145,7 +149,8 @@ static func _where_to_find(recipe: MenuItem) -> String:
 
 func _build_supplies() -> void:
 	_clear(_supplies_list)
-	for category: int in [UpgradeItem.Category.SUPPLIES, UpgradeItem.Category.EQUIPMENT, UpgradeItem.Category.DECORATION]:
+	for category: int in [UpgradeItem.Category.SUPPLIES, UpgradeItem.Category.EQUIPMENT,
+			UpgradeItem.Category.SEATING, UpgradeItem.Category.DECORATION]:
 		var items: Array[UpgradeItem] = []
 		for item: UpgradeItem in GameManager.get_upgrades_in(category as UpgradeItem.Category):
 			if GameManager.is_upgrade_listed(item):
@@ -160,6 +165,8 @@ func _build_supplies() -> void:
 func _add_upgrade_card(item: UpgradeItem) -> void:
 	var blocker: String = GameManager.get_purchase_blocker(item)
 	var status := "$%d" % item.price
+	if item.xp_cost > 0 and not item.is_repeatable():
+		status += " + %d XP" % item.xp_cost
 	var button_text := "Buy"
 	if item.is_repeatable():
 		var have: int = GameManager.get_item_count(item.stock_item_id)
@@ -181,8 +188,10 @@ func _on_buy_pressed(item: UpgradeItem) -> void:
 			_show_status("Restocked %d %s." % [item.stock_amount, item.display_name.to_lower()])
 		elif item.category == UpgradeItem.Category.DECORATION:
 			_show_status("%s added to the shop. Go take a look!" % item.display_name)
+		elif item.category == UpgradeItem.Category.SEATING:
+			_show_status("%s set up. Customers can sit there from now on." % item.display_name)
 		else:
-			_show_status("%s installed." % item.display_name)
+			_show_status("%s installed and ready to use." % item.display_name)
 	_refresh()
 
 

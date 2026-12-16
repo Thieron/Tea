@@ -5,14 +5,16 @@ extends Resource
 ## To add one: FileSystem dock > right-click "data/upgrades/" > Create New > Resource > UpgradeItem,
 ## fill it in, save. GameManager finds every UpgradeItem in that folder automatically.
 ##
-## Three kinds:
+## Four kinds:
 ##  - SUPPLIES: a restock pack (e.g. 20 cups). Can be bought again and again.
-##  - EQUIPMENT: bought once. Gameplay code checks GameManager.has_upgrade(id)
-##    (the kettle checks "fast_kettle", the teapot "big_teapot", Matcha Latte needs "matcha_frother").
+##  - EQUIPMENT: bought once, for cash and (for machines that add to the menu) XP. Everything that
+##    comes with it works straight away: menu items marked unlocked_by_default with this as their
+##    required_upgrade_id, and add-ins whose required_upgrade_id is this (with starter stock).
 ##  - DECORATION: bought once. Any node in the shop with owned_decoration.gd and the same
 ##    upgrade_id appears when it's bought, so you can tag your own models as decorations.
+##  - SEATING: tables and lounges. Their CustomerSeat markers are used once bought.
 
-enum Category { SUPPLIES, EQUIPMENT, DECORATION }
+enum Category { SUPPLIES, EQUIPMENT, DECORATION, SEATING }
 
 @export_group("Identity")
 ## Unique, permanent id used in save files (e.g. "fast_kettle"). Don't rename it once players have saves.
@@ -21,6 +23,8 @@ enum Category { SUPPLIES, EQUIPMENT, DECORATION }
 @export_multiline var description: String = ""
 @export var category: Category = Category.EQUIPMENT
 @export_range(0, 100000) var price: int = 50
+## XP spent as well as cash (0 = cash only). Used for equipment that adds things to the menu.
+@export_range(0, 10000, 5) var xp_cost: int = 0
 ## Optional picture for the shop list. Without one, a colour chip is shown.
 @export var icon: Texture2D
 @export var swatch_color: Color = Color("d4973f")
@@ -52,6 +56,8 @@ static func category_name(value: Category) -> String:
 			return "Supplies"
 		Category.EQUIPMENT:
 			return "Equipment"
+		Category.SEATING:
+			return "Seating"
 	return "Decorations"
 
 

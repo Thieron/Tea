@@ -1,0 +1,731 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/fire_flicker.gd" id="1_fireflicke"]
+[ext_resource type="StandardMaterial3D" path="res://materials/counter_wood.tres" id="2_counterwoo"]
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="3_owneddecor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat0"]
+albedo_color = Color(0.937255, 0.894118, 0.827451, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat1"]
+albedo_color = Color(0.847059, 0.796078, 0.713725, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat2"]
+albedo_color = Color(0.164706, 0.113725, 0.0901961, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat3"]
+albedo_color = Color(0.541176, 0.521569, 0.501961, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat4"]
+albedo_color = Color(0.356863, 0.227451, 0.14902, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat5"]
+albedo_color = Color(0.168627, 0.141176, 0.12549, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat6"]
+albedo_color = Color(0.168627, 0.168627, 0.168627, 1)
+roughness = 0.5
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat7"]
+albedo_color = Color(1, 0.62, 0.2, 0.85)
+roughness = 0.8
+shading_mode = 0
+transparency = 1
+emission_enabled = true
+emission = Color(1, 0.541176, 0.164706, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat8"]
+albedo_color = Color(1, 0.88, 0.5, 0.9)
+roughness = 0.8
+shading_mode = 0
+transparency = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire_mesh0"]
+size = Vector3(0.29, 0.012, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire_mesh1"]
+size = Vector3(0.012, 0.12, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire_mesh2"]
+size = Vector3(1.3, 0.012, 0.004)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire_mesh3"]
+size = Vector3(0.03, 0.06, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire_mesh4"]
+size = Vector3(0.46, 0.02, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh5"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.5
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh6"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.012
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh7"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.5
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh8"]
+top_radius = 0.0405
+bottom_radius = 0.0405
+height = 0.012
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh9"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.5
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh10"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.012
+radial_segments = 10
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_fire_mesh11"]
+radius = 0.07
+height = 0.14
+radial_segments = 10
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_fire_mesh12"]
+radius = 0.04
+height = 0.08
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Gradient" id="Gradient_fire_ramp"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.9, 0.5, 1, 1, 0.55, 0.15, 0.9, 0.8, 0.2, 0.05, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat9"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.8
+shading_mode = 0
+vertex_color_use_as_albedo = true
+transparency = 1
+blend_mode = 1
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_fire_mesh13"]
+size = Vector2(0.05, 0.05)
+material = SubResource("StandardMaterial3D_fire_mat9")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat10"]
+albedo_color = Color(0.984314, 0.972549, 0.94902, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh14"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.16
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_fire_mesh15"]
+radius = 0.012
+height = 0.04
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh16"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.11
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire_mesh17"]
+size = Vector3(0.3, 0.36, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire_mesh18"]
+size = Vector3(0.24, 0.3, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat11"]
+albedo_color = Color(0.65098, 0.827451, 0.847059, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire_mesh19"]
+size = Vector3(0.24, 0.1, 0.01)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat12"]
+albedo_color = Color(0.498039, 0.639216, 0.419608, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh20"]
+top_radius = 0.055
+bottom_radius = 0.045
+height = 0.09
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat13"]
+albedo_color = Color(0.784314, 0.392157, 0.247059, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_fire_mesh21"]
+radius = 0.05
+height = 0.1
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat14"]
+albedo_color = Color(0.435294, 0.607843, 0.352941, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat15"]
+albedo_color = Color(0.309804, 0.490196, 0.321569, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat16"]
+albedo_color = Color(0.721569, 0.196078, 0.227451, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_fire_mesh22"]
+radius = 0.035
+height = 0.07
+radial_segments = 8
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_fire_mesh23"]
+radius = 0.015
+height = 0.03
+radial_segments = 6
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh24"]
+top_radius = 0.17
+bottom_radius = 0.14
+height = 0.22
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire_mat17"]
+albedo_color = Color(0.658824, 0.482353, 0.309804, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fire_mesh25"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.3
+radial_segments = 8
+rings = 1
+
+[node name="Fireplace" type="Node3D" groups=["navigation_geometry"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 3.78)
+script = ExtResource("3_owneddecor")
+upgrade_id = &"fireplace"
+toggle_collision = true
+loop_sound = &"fire_crackle"
+loop_sound_volume_db = -6
+loop_sound_distance = 7
+
+[node name="Surround" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Body" type="CSGBox3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+size = Vector3(1.3, 1.12, 0.44)
+material = SubResource("StandardMaterial3D_fire_mat0")
+
+[node name="Opening" type="CSGBox3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, -0.06)
+size = Vector3(0.72, 0.62, 0.36)
+material = SubResource("StandardMaterial3D_fire_mat2")
+operation = 2
+
+[node name="Chimney" type="CSGBox3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.27, 0.07)
+size = Vector3(1, 2.3, 0.3)
+material = SubResource("StandardMaterial3D_fire_mat0")
+
+[node name="Course0_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505, 0.12, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course0_36" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.505, 0.12, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.06, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.06, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course1_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505, 0.24, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course1_36" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.505, 0.24, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0.18, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course2_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505, 0.36, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course2_36" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.505, 0.36, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.3, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.3, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course3_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505, 0.48, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course3_36" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.505, 0.48, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0.42, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course4_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.505, 0.6, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course4_36" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.505, 0.6, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh0")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.54, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.54, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course5_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh2")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0.66, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course6_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh2")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.78, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.78, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.78, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.78, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.78, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course7_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh2")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 0.9, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.9, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.9, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 0.9, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Course8_-65" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh2")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint19" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 1.02, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 1.02, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint21" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 1.02, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint22" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 1.02, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Joint23" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.02, -0.222)
+mesh = SubResource("BoxMesh_fire_mesh1")
+material_override = SubResource("StandardMaterial3D_fire_mat1")
+
+[node name="Mantel" type="CSGBox3D" parent="Surround"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.155, -0.09)
+size = Vector3(1.5, 0.07, 0.3)
+material = ExtResource("2_counterwoo")
+
+[node name="Hearth" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, -0.39)
+size = Vector3(1.55, 0.05, 0.36)
+material = SubResource("StandardMaterial3D_fire_mat3")
+
+[node name="GrateFoot1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.08, -0.05)
+mesh = SubResource("BoxMesh_fire_mesh3")
+material_override = SubResource("StandardMaterial3D_fire_mat6")
+
+[node name="GrateFoot2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.08, -0.05)
+mesh = SubResource("BoxMesh_fire_mesh3")
+material_override = SubResource("StandardMaterial3D_fire_mat6")
+
+[node name="GrateBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -0.13)
+mesh = SubResource("BoxMesh_fire_mesh4")
+material_override = SubResource("StandardMaterial3D_fire_mat6")
+
+[node name="Log1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.14, -0.02)
+mesh = SubResource("CylinderMesh_fire_mesh5")
+material_override = SubResource("StandardMaterial3D_fire_mat4")
+
+[node name="Log1End1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.25, 0.14, -0.02)
+mesh = SubResource("CylinderMesh_fire_mesh6")
+material_override = SubResource("StandardMaterial3D_fire_mat5")
+
+[node name="Log1End2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.25, 0.14, -0.02)
+mesh = SubResource("CylinderMesh_fire_mesh6")
+material_override = SubResource("StandardMaterial3D_fire_mat5")
+
+[node name="Log2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.14, -0.13)
+mesh = SubResource("CylinderMesh_fire_mesh7")
+material_override = SubResource("StandardMaterial3D_fire_mat4")
+
+[node name="Log2End1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.25, 0.14, -0.13)
+mesh = SubResource("CylinderMesh_fire_mesh8")
+material_override = SubResource("StandardMaterial3D_fire_mat5")
+
+[node name="Log2End2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.25, 0.14, -0.13)
+mesh = SubResource("CylinderMesh_fire_mesh8")
+material_override = SubResource("StandardMaterial3D_fire_mat5")
+
+[node name="Log3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.906308, 0.422618, 1, 0, 0, 0, 0.422618, 0.906308, 0, 0.22, -0.07)
+mesh = SubResource("CylinderMesh_fire_mesh9")
+material_override = SubResource("StandardMaterial3D_fire_mat4")
+
+[node name="Log3End1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.906308, 0.422618, 1, 0, 0, 0, 0.422618, 0.906308, -0.226577, 0.22, 0.0356546)
+mesh = SubResource("CylinderMesh_fire_mesh10")
+material_override = SubResource("StandardMaterial3D_fire_mat5")
+
+[node name="Log3End2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -0.906308, 0.422618, 1, 0, 0, 0, 0.422618, 0.906308, 0.226577, 0.22, -0.175655)
+mesh = SubResource("CylinderMesh_fire_mesh10")
+material_override = SubResource("StandardMaterial3D_fire_mat5")
+
+[node name="Flame1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8, 0, 0, 0, 1.57143, 0, 0, 0, 0.56, -0.12, 0.29, -0.08)
+mesh = SubResource("SphereMesh_fire_mesh11")
+material_override = SubResource("StandardMaterial3D_fire_mat7")
+
+[node name="Flame1Core" type="MeshInstance3D" parent="Flame1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, -0.01)
+mesh = SubResource("SphereMesh_fire_mesh12")
+material_override = SubResource("StandardMaterial3D_fire_mat8")
+
+[node name="Flame2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2.14286, 0, 0, 0, 0.7, 0.02, 0.33, -0.08)
+mesh = SubResource("SphereMesh_fire_mesh11")
+material_override = SubResource("StandardMaterial3D_fire_mat7")
+
+[node name="Flame2Core" type="MeshInstance3D" parent="Flame2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, -0.01)
+mesh = SubResource("SphereMesh_fire_mesh12")
+material_override = SubResource("StandardMaterial3D_fire_mat8")
+
+[node name="Flame3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.75, 0, 0, 0, 1.42857, 0, 0, 0, 0.525, 0.14, 0.28, -0.08)
+mesh = SubResource("SphereMesh_fire_mesh11")
+material_override = SubResource("StandardMaterial3D_fire_mat7")
+
+[node name="Flame3Core" type="MeshInstance3D" parent="Flame3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015, -0.01)
+mesh = SubResource("SphereMesh_fire_mesh12")
+material_override = SubResource("StandardMaterial3D_fire_mat8")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.08)
+amount = 28
+lifetime = 0.9
+mesh = SubResource("QuadMesh_fire_mesh13")
+emission_shape = 3
+emission_box_extents = Vector3(0.2, 0.03, 0.06)
+direction = Vector3(0, 1, 0)
+spread = 12
+gravity = Vector3(0, 0.4, 0)
+initial_velocity_min = 0.18
+initial_velocity_max = 0.4
+scale_amount_min = 0.4
+scale_amount_max = 1.1
+color_ramp = SubResource("Gradient_fire_ramp")
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.42)
+light_color = Color(1, 0.658824, 0.376471, 1)
+light_energy = 1.3
+omni_range = 4.5
+script = ExtResource("1_fireflicke")
+base_energy = 1.3
+flames = Array[NodePath]([NodePath("../Flame1"), NodePath("../Flame2"), NodePath("../Flame3")])
+
+[node name="Candle1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 1.27, -0.1)
+mesh = SubResource("CylinderMesh_fire_mesh14")
+material_override = SubResource("StandardMaterial3D_fire_mat10")
+
+[node name="CandleFlame1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58, 1.375, -0.1)
+mesh = SubResource("SphereMesh_fire_mesh15")
+material_override = SubResource("StandardMaterial3D_fire_mat8")
+
+[node name="Candle2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 1.245, -0.1)
+mesh = SubResource("CylinderMesh_fire_mesh16")
+material_override = SubResource("StandardMaterial3D_fire_mat10")
+
+[node name="CandleFlame2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 1.325, -0.1)
+mesh = SubResource("SphereMesh_fire_mesh15")
+material_override = SubResource("StandardMaterial3D_fire_mat8")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, 0.05, 1.37, -0.12)
+mesh = SubResource("BoxMesh_fire_mesh17")
+material_override = ExtResource("2_counterwoo")
+
+[node name="Print" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, 0.05, 1.375, -0.14)
+mesh = SubResource("BoxMesh_fire_mesh18")
+material_override = SubResource("StandardMaterial3D_fire_mat11")
+
+[node name="PrintHill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.990268, 0.139173, 0, -0.139173, 0.990268, 0.05, 1.28, -0.146)
+mesh = SubResource("BoxMesh_fire_mesh19")
+material_override = SubResource("StandardMaterial3D_fire_mat12")
+
+[node name="PlantPot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.235, -0.1)
+mesh = SubResource("CylinderMesh_fire_mesh20")
+material_override = SubResource("StandardMaterial3D_fire_mat13")
+
+[node name="PlantLeaf1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.36, -0.1)
+mesh = SubResource("SphereMesh_fire_mesh21")
+material_override = SubResource("StandardMaterial3D_fire_mat14")
+
+[node name="PlantLeaf2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.33, -0.1)
+mesh = SubResource("SphereMesh_fire_mesh21")
+material_override = SubResource("StandardMaterial3D_fire_mat14")
+
+[node name="PlantLeaf3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 1.335, -0.1)
+mesh = SubResource("SphereMesh_fire_mesh21")
+material_override = SubResource("StandardMaterial3D_fire_mat14")
+
+[node name="Garland1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 1.12, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Garland2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 1.08464, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Berry2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 1.06464, -0.28)
+mesh = SubResource("SphereMesh_fire_mesh23")
+material_override = SubResource("StandardMaterial3D_fire_mat16")
+
+[node name="Garland3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.07, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Garland4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 1.08464, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Berry4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 1.06464, -0.28)
+mesh = SubResource("SphereMesh_fire_mesh23")
+material_override = SubResource("StandardMaterial3D_fire_mat16")
+
+[node name="Garland5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 1.12, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Garland6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Berry6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 1.1, -0.28)
+mesh = SubResource("SphereMesh_fire_mesh23")
+material_override = SubResource("StandardMaterial3D_fire_mat16")
+
+[node name="Garland7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 1.08464, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Garland8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 1.07, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Berry8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.05, -0.28)
+mesh = SubResource("SphereMesh_fire_mesh23")
+material_override = SubResource("StandardMaterial3D_fire_mat16")
+
+[node name="Garland9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.08464, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Garland10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 1.12, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Berry10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 1.1, -0.28)
+mesh = SubResource("SphereMesh_fire_mesh23")
+material_override = SubResource("StandardMaterial3D_fire_mat16")
+
+[node name="Garland11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.12, -0.25)
+mesh = SubResource("SphereMesh_fire_mesh22")
+material_override = SubResource("StandardMaterial3D_fire_mat15")
+
+[node name="Basket" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -0.05)
+
+[node name="Weave" type="MeshInstance3D" parent="Basket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("CylinderMesh_fire_mesh24")
+material_override = SubResource("StandardMaterial3D_fire_mat17")
+
+[node name="Firewood1" type="MeshInstance3D" parent="Basket"]
+transform = Transform3D(0.173648, -0.984808, 0, 0.984808, 0.173648, 0, 0, 0, 1, -0.05, 0.24, 0)
+mesh = SubResource("CylinderMesh_fire_mesh25")
+material_override = SubResource("StandardMaterial3D_fire_mat4")
+
+[node name="Firewood2" type="MeshInstance3D" parent="Basket"]
+transform = Transform3D(0.0754791, -0.86273, 0.5, 0.996195, 0.0871557, 0, -0.0435779, 0.498097, 0.866025, 0.05, 0.24, 0.04)
+mesh = SubResource("CylinderMesh_fire_mesh25")
+material_override = SubResource("StandardMaterial3D_fire_mat4")
+
+[node name="Firewood3" type="MeshInstance3D" parent="Basket"]
+transform = Transform3D(0.106613, -0.758589, -0.642788, 0.990268, 0.139173, 0, 0.0894587, -0.636532, 0.766044, 0, 0.24, -0.05)
+mesh = SubResource("CylinderMesh_fire_mesh25")
+material_override = SubResource("StandardMaterial3D_fire_mat4")

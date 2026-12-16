@@ -6,8 +6,9 @@
 script = ExtResource("1_upgrade")
 id = &"matcha_frother"
 display_name = "Matcha Frother"
-description = "Whisks matcha silky smooth. Needed to unlock the Matcha Latte."
+description = "Whisks matcha silky smooth. Matcha Latte goes on the menu right away."
 category = 1
 price = 200
+xp_cost = 120
 swatch_color = Color(0.498, 0.651, 0.3137, 1)
 sort_order = 12

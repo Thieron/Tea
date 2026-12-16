@@ -43,6 +43,10 @@
 [ext_resource type="Script" path="res://scenes/brewing/oven_door.gd" id="41_ovendoor"]
 [ext_resource type="Script" path="res://scenes/brewing/counter_saver.gd" id="42_countersav"]
 [ext_resource type="PackedScene" path="res://scenes/shop/mini_fridge.tscn" id="44_minifridge"]
+[ext_resource type="PackedScene" path="res://scenes/shop/cafe_tables.tscn" id="45_cafetables"]
+[ext_resource type="PackedScene" path="res://scenes/shop/patio_tables.tscn" id="46_patiotable"]
+[ext_resource type="PackedScene" path="res://scenes/shop/cozy_lounge.tscn" id="47_cozylounge"]
+[ext_resource type="PackedScene" path="res://scenes/shop/fireplace.tscn" id="48_fireplace"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_window_glass"]
 transparency = 1
@@ -1682,7 +1686,7 @@ light_energy = 0.6
 omni_range = 4
 
 [node name="PlantA" type="CSGCombiner3D" parent="." groups=["navigation_geometry"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, 3.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 3.62)
 use_collision = true
 
 [node name="Pot" type="CSGCylinder3D" parent="PlantA"]
@@ -5709,22 +5713,22 @@ script = ExtResource("31_owneddecor")
 upgrade_id = &"syrup_station"
 
 [node name="Rack" type="MeshInstance3D" parent="BackCounter/SyrupStation"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 0.965, -3.72)
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.965, -3.72)
 mesh = SubResource("BoxMesh_k_mesh50")
 material_override = ExtResource("2_counterwoo")
 
 [node name="RackBack" type="MeshInstance3D" parent="BackCounter/SyrupStation"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.375, 1.08, -3.82)
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.08, -3.82)
 mesh = SubResource("BoxMesh_k_mesh51")
 material_override = ExtResource("2_counterwoo")
 
 [node name="VanillaSyrup" parent="BackCounter/SyrupStation" instance=ExtResource("21_dispenser")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.55, 0.98, -3.68)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.89, 0.98, -3.68)
 add_in_id = &"vanilla_syrup"
 look = 2
 
 [node name="CaramelSyrup" parent="BackCounter/SyrupStation" instance=ExtResource("21_dispenser")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.2, 0.98, -3.68)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.71, 0.98, -3.68)
 add_in_id = &"caramel_syrup"
 look = 2
 
@@ -6670,6 +6674,14 @@ transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 4.55, 2.93656, 2.2)
 mesh = SubResource("PrismMesh_k_mesh86")
 material_override = SubResource("StandardMaterial3D_k_mat2")
 
+[node name="CafeTables" parent="." instance=ExtResource("45_cafetables")]
+
+[node name="PatioTables" parent="." instance=ExtResource("46_patiotable")]
+
+[node name="CozyLounge" parent="." instance=ExtResource("47_cozylounge")]
+
+[node name="Fireplace" parent="." instance=ExtResource("48_fireplace")]
+
 [node name="CounterSaver" type="Node" parent="."]
 script = ExtResource("42_countersav")
 
@@ -6693,3 +6705,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 3.2)
 
 [node name="ExitPoint" type="Marker3D" parent="Customers"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, 6.8)
+
+[node name="OrderPoint" type="Marker3D" parent="Customers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -0.72)

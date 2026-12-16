@@ -6,9 +6,10 @@
 script = ExtResource("1_script")
 id = &"syrup_station"
 display_name = "Syrup Station"
-description = "Vanilla and caramel pumps for the coffee bar (unlock the syrups in the catalog)."
+description = "Vanilla and caramel pumps, ready to use straight away (with a few of each to start)."
 category = 1
 price = 90
+xp_cost = 60
 swatch_color = Color(0.780392, 0.513725, 0.227451, 1)
 sort_order = 32
 requires_upgrade_id = &"coffee_maker"

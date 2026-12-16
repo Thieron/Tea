@@ -124,6 +124,31 @@ Esc or Close shuts the computer.
 - The yellow "static function" warnings are gone, and customers' paths are worked out from
   collision shapes (no more navigation warning at startup).
 
+## Try in Step 8 (table service, lounge, fireplace)
+- Buying equipment now costs cash **and** XP, and everything that comes with it works straight
+  away: the Coffee Maker puts House Coffee on the menu, the Espresso Machine puts Espresso on the
+  menu (with cocoa), the Syrup Station's vanilla and caramel, the Display Fridge's plant milks and
+  Cheesecake, the Stove's croissants and the Matcha Frother's Matcha Latte. The card shows both
+  prices ("$120 + 40 XP"). Other espresso drinks and foods are still unlocked with XP in the
+  Menu Catalog. If you already own a machine, its add-ins are switched on when you load your save.
+- New **Seating** section on the computer:
+  - **Café Tables** ($150 + 30 XP): two tables with chairs on the rug.
+  - **Patio Tables** ($160 + 40 XP, after the café tables): two bistro tables with sun umbrellas
+    out front.
+  - **Window Lounge** ($240 + 60 XP, after the café tables): sofa under the window, armchair, coffee
+    table, side table, floor lamp, rug and a little book shelf.
+- Table, patio and lounge customers walk up to the counter (right of the last barstool), order,
+  say where they'll sit ("I'll be at Table 2") and go and sit down. Put their order on any coaster
+  at their table (the order list says which table). You can take it over before they've even sat
+  down; it waits for them. If someone's already ordering at the counter, the next one orders from
+  their table instead. Barstool customers work exactly as before.
+- **Fireplace** (Decorations, $200): in the front corner by the window, with a crackling fire,
+  flickering light, candles and a garland on the mantel, and a log basket.
+- People sit properly in chairs and on the sofa now (their knees bend), and bend their knees a
+  little when they walk.
+- The front-left plant moved next to the window to make room, and the syrups moved next to the mini
+  fridge so they no longer overlap the matcha frother.
+
 ## Adding content in the Inspector
 - New tea / coffee / food: right-click `data/teas/`, `data/coffee/` or `data/food/` > Create New >
   Resource > TeaRecipe, CoffeeRecipe or FoodRecipe. Give it a unique `id`. GameManager picks up
@@ -139,7 +164,13 @@ Esc or Close shuts the computer.
   as a child of the object, set its prompt text, and connect its `interacted` signal.
 - New shop item: right-click `data/upgrades/` > Create New > Resource > UpgradeItem. Pick a
   category: SUPPLIES (repeatable restock: set stock_item_id + stock_amount), EQUIPMENT (check it
-  in code with GameManager.has_upgrade(id)) or DECORATION.
+  in code with GameManager.has_upgrade(id); set xp_cost to charge XP too), DECORATION or SEATING.
+  Menu items and add-ins whose required_upgrade_id is an equipment id come with it (menu items
+  need unlocked_by_default ticked; add-ins get their starter_stock once).
+- New seat: add a Marker3D with `scenes/customers/customer_seat.gd` at hip height (about 0.42 m
+  for a chair), facing the way the customer should face, with a unique seat_index (10 and up) and
+  a place_name. Put a ServingSpot with the same seat_index on the table. Put both inside a node
+  with owned_decoration.gd so they only count once bought.
 - New decoration: build/import the model anywhere in tea_shop.tscn, add `scenes/shop/owned_decoration.gd`
   to its root node and set upgrade_id to your UpgradeItem's id. It stays hidden until bought.
 

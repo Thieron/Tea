@@ -411,17 +411,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.7, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
 mesh = SubResource("CapsuleMesh_caps_0")
 
-[node name="ShinPants" type="MeshInstance3D" parent="LeftLegPivot" groups=["pants"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+[node name="Knee" type="Node3D" parent="LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+
+[node name="ShinPants" type="MeshInstance3D" parent="LeftLegPivot/Knee" groups=["pants"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
 mesh = SubResource("CapsuleMesh_caps_1")
 
-[node name="ShinSkin" type="MeshInstance3D" parent="LeftLegPivot" groups=["skin"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+[node name="ShinSkin" type="MeshInstance3D" parent="LeftLegPivot/Knee" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
 mesh = SubResource("CapsuleMesh_caps_2")
 visible = false
 
-[node name="Shoe" type="MeshInstance3D" parent="LeftLegPivot" groups=["shoes"]]
-transform = Transform3D(1.15, 0, 0, 0, 0, -0.75, 0, 1, 0, 0, -0.635, -0.04)
+[node name="Shoe" type="MeshInstance3D" parent="LeftLegPivot/Knee" groups=["shoes"]]
+transform = Transform3D(1.15, 0, 0, 0, 0, -0.75, 0, 1, 0, 0, -0.315, -0.04)
 mesh = SubResource("CapsuleMesh_caps_3")
 
 [node name="RightLegPivot" type="Node3D" parent="."]
@@ -431,17 +434,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.7, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
 mesh = SubResource("CapsuleMesh_caps_0")
 
-[node name="ShinPants" type="MeshInstance3D" parent="RightLegPivot" groups=["pants"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+[node name="Knee" type="Node3D" parent="RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+
+[node name="ShinPants" type="MeshInstance3D" parent="RightLegPivot/Knee" groups=["pants"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
 mesh = SubResource("CapsuleMesh_caps_1")
 
-[node name="ShinSkin" type="MeshInstance3D" parent="RightLegPivot" groups=["skin"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+[node name="ShinSkin" type="MeshInstance3D" parent="RightLegPivot/Knee" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13, 0)
 mesh = SubResource("CapsuleMesh_caps_2")
 visible = false
 
-[node name="Shoe" type="MeshInstance3D" parent="RightLegPivot" groups=["shoes"]]
-transform = Transform3D(1.15, 0, 0, 0, 0, -0.75, 0, 1, 0, 0, -0.635, -0.04)
+[node name="Shoe" type="MeshInstance3D" parent="RightLegPivot/Knee" groups=["shoes"]]
+transform = Transform3D(1.15, 0, 0, 0, 0, -0.75, 0, 1, 0, 0, -0.315, -0.04)
 mesh = SubResource("CapsuleMesh_caps_3")
 
 [node name="Body" type="Node3D" parent="."]

@@ -146,7 +146,7 @@ func _on_order_added(order: ShopOrder) -> void:
 	if order.is_practice:
 		hud.show_toast("Practice order: %s" % order.get_text())
 	else:
-		hud.show_toast("Seat %d would like %s" % [order.seat_index + 1, order.get_text()], 3.5)
+		hud.show_toast("%s would like %s" % [CustomerSeat.place_name_for(order.seat_index), order.get_text()], 3.5)
 
 
 func _on_order_completed(_order: ShopOrder, cash: int, xp: int, mistakes: PackedStringArray) -> void:
@@ -157,7 +157,7 @@ func _on_order_completed(_order: ShopOrder, cash: int, xp: int, mistakes: Packed
 
 
 func _on_served_at_wrong_seat(_item: Holdable, order: ShopOrder) -> void:
-	hud.show_toast("Close! That one's for seat %d." % (order.seat_index + 1), 3.0)
+	hud.show_toast("Close! That one's for %s." % CustomerSeat.place_name_for(order.seat_index), 3.0)
 
 
 func _on_wrong_item_served(item: Holdable) -> void:

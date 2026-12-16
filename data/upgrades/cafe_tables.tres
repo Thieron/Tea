@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"cafe_tables"
+display_name = "Café Tables"
+description = "Two little tables with chairs on the rug. Customers order at the counter, then sit down and you bring it over."
+category = 3
+price = 150
+xp_cost = 30
+swatch_color = Color(0.831373, 0.592157, 0.247059, 1)
+sort_order = 40

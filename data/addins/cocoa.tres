@@ -12,4 +12,5 @@ color = Color(0.419608, 0.243137, 0.14902, 1)
 sort_order = 3
 unlocked_by_default = true
 xp_cost = 0
+starter_stock = 8
 required_upgrade_id = &"espresso_machine"

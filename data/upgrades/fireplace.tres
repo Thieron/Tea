@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"fireplace"
+display_name = "Fireplace"
+description = "A crackling fireplace in the front corner, with candles on the mantel."
+category = 2
+price = 200
+swatch_color = Color(0.878431, 0.482353, 0.223529, 1)
+sort_order = 29

@@ -1,0 +1,551 @@
+[gd_scene format=3]
+
+[ext_resource type="StandardMaterial3D" path="res://materials/stool_wood.tres" id="1_stoolwood"]
+[ext_resource type="StandardMaterial3D" path="res://materials/counter_wood.tres" id="2_counterwoo"]
+[ext_resource type="StandardMaterial3D" path="res://materials/panel_mint.tres" id="3_panelmint"]
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="4_owneddecor"]
+[ext_resource type="Script" path="res://scenes/customers/customer_seat.gd" id="5_customerse"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/serving_spot.tscn" id="6_servingspo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat0"]
+albedo_color = Color(0.709804, 0.396078, 0.290196, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat1"]
+albedo_color = Color(0.603922, 0.32549, 0.25098, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat2"]
+albedo_color = Color(0.85098, 0.643137, 0.254902, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat3"]
+albedo_color = Color(0.945098, 0.92549, 0.886275, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh0"]
+size = Vector3(3, 0.01, 1.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh1"]
+size = Vector3(2.7, 0.01, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat4"]
+albedo_color = Color(0.952941, 0.890196, 0.764706, 1)
+roughness = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh2"]
+size = Vector3(2.4, 0.01, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh3"]
+size = Vector3(2.3, 0.01, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh4"]
+size = Vector3(0.64, 0.11, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh5"]
+size = Vector3(0.62, 0.26, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh6"]
+size = Vector3(0.26, 0.24, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh7"]
+size = Vector3(0.24, 0.22, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh8"]
+size = Vector3(0.16, 0.02, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh9"]
+size = Vector3(0.02, 0.22, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh10"]
+size = Vector3(0.2, 0.03, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat5"]
+albedo_color = Color(0.435294, 0.560784, 0.819608, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh11"]
+size = Vector3(0.18, 0.03, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat6"]
+albedo_color = Color(0.85098, 0.643137, 0.254902, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh12"]
+size = Vector3(0.16, 0.025, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat7"]
+albedo_color = Color(0.658824, 0.282353, 0.164706, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lounge_mesh13"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.07
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh14"]
+size = Vector3(0.52, 0.11, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh15"]
+size = Vector3(0.28, 0.24, 0.08)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lounge_mesh16"]
+top_radius = 0.13
+bottom_radius = 0.15
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lounge_mesh17"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 1.4
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat8"]
+albedo_color = Color(0.788235, 0.635294, 0.419608, 1)
+roughness = 0.35
+metallic = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat9"]
+albedo_color = Color(0.964706, 0.890196, 0.705882, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(1, 0.811765, 0.478431, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lounge_mesh18"]
+top_radius = 0.13
+bottom_radius = 0.2
+height = 0.24
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh19"]
+size = Vector3(0.22, 0.03, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh20"]
+size = Vector3(0.16, 0.22, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh21"]
+size = Vector3(0.16, 0.2, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh22"]
+size = Vector3(0.16, 0.24, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat10"]
+albedo_color = Color(0.184314, 0.419608, 0.368627, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh23"]
+size = Vector3(0.16, 0.19, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh24"]
+size = Vector3(0.16, 0.21, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat11"]
+albedo_color = Color(0.709804, 0.396078, 0.290196, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lounge_mesh25"]
+top_radius = 0.06
+bottom_radius = 0.05
+height = 0.1
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_lounge_mesh26"]
+radius = 0.06
+height = 0.12
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lounge_mat12"]
+albedo_color = Color(0.498039, 0.639216, 0.419608, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_lounge_mesh27"]
+size = Vector3(0.02, 0.25, 0.05)
+
+[node name="CozyLounge" type="Node3D" groups=["navigation_geometry"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0, 2.9)
+script = ExtResource("4_owneddecor")
+upgrade_id = &"cozy_lounge"
+toggle_collision = true
+
+[node name="Rug" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.012, -0.05)
+mesh = SubResource("BoxMesh_lounge_mesh0")
+material_override = SubResource("StandardMaterial3D_lounge_mat2")
+
+[node name="RugInner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.014, -0.05)
+mesh = SubResource("BoxMesh_lounge_mesh1")
+material_override = SubResource("StandardMaterial3D_lounge_mat4")
+
+[node name="RugBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.016, -0.05)
+mesh = SubResource("BoxMesh_lounge_mesh2")
+material_override = SubResource("StandardMaterial3D_lounge_mat1")
+
+[node name="RugCentre" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.018, -0.05)
+mesh = SubResource("BoxMesh_lounge_mesh3")
+material_override = SubResource("StandardMaterial3D_lounge_mat4")
+
+[node name="Sofa" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.72)
+use_collision = true
+
+[node name="Base" type="CSGBox3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+size = Vector3(1.6, 0.18, 0.62)
+material = SubResource("StandardMaterial3D_lounge_mat0")
+
+[node name="Back" type="CSGBox3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0.23)
+size = Vector3(1.6, 0.38, 0.16)
+material = SubResource("StandardMaterial3D_lounge_mat0")
+
+[node name="ArmL" type="CSGBox3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 0.33, 0)
+size = Vector3(0.14, 0.26, 0.62)
+material = SubResource("StandardMaterial3D_lounge_mat0")
+
+[node name="ArmR" type="CSGBox3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73, 0.33, 0)
+size = Vector3(0.14, 0.26, 0.62)
+material = SubResource("StandardMaterial3D_lounge_mat0")
+
+[node name="Foot1" type="CSGCylinder3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.025, -0.24)
+radius = 0.03
+height = 0.05
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="Foot2" type="CSGCylinder3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.025, -0.24)
+radius = 0.03
+height = 0.05
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="Foot3" type="CSGCylinder3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.025, 0.24)
+radius = 0.03
+height = 0.05
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="Foot4" type="CSGCylinder3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.025, 0.24)
+radius = 0.03
+height = 0.05
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="SeatCushion1" type="MeshInstance3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.285, -0.05)
+mesh = SubResource("BoxMesh_lounge_mesh4")
+material_override = SubResource("StandardMaterial3D_lounge_mat0")
+
+[node name="BackCushion1" type="MeshInstance3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, -0.33, 0.47, 0.13)
+mesh = SubResource("BoxMesh_lounge_mesh5")
+material_override = SubResource("StandardMaterial3D_lounge_mat1")
+
+[node name="SeatCushion2" type="MeshInstance3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.285, -0.05)
+mesh = SubResource("BoxMesh_lounge_mesh4")
+material_override = SubResource("StandardMaterial3D_lounge_mat0")
+
+[node name="BackCushion2" type="MeshInstance3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, 0.33, 0.47, 0.13)
+mesh = SubResource("BoxMesh_lounge_mesh5")
+material_override = SubResource("StandardMaterial3D_lounge_mat1")
+
+[node name="PillowA" type="MeshInstance3D" parent="Sofa"]
+transform = Transform3D(0.918228, -0.21844, 0.330366, 0.134431, 0.956526, 0.258819, -0.37254, -0.193243, 0.907673, -0.56, 0.47, 0.06)
+mesh = SubResource("BoxMesh_lounge_mesh6")
+material_override = SubResource("StandardMaterial3D_lounge_mat2")
+
+[node name="PillowB" type="MeshInstance3D" parent="Sofa"]
+transform = Transform3D(0.937486, 0.178954, -0.298487, -0.100967, 0.960634, 0.258819, 0.333054, -0.212502, 0.91865, 0.57, 0.46, 0.06)
+mesh = SubResource("BoxMesh_lounge_mesh7")
+material_override = SubResource("StandardMaterial3D_lounge_mat3")
+
+[node name="Blanket" type="MeshInstance3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.73, 0.47, 0)
+mesh = SubResource("BoxMesh_lounge_mesh8")
+material_override = ExtResource("3_panelmint")
+
+[node name="BlanketDrape" type="MeshInstance3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0.36, 0)
+mesh = SubResource("BoxMesh_lounge_mesh9")
+material_override = ExtResource("3_panelmint")
+
+[node name="SofaSeat1" type="Marker3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.43, -0.02)
+script = ExtResource("5_customerse")
+seat_index = 30
+place_name = "Sofa"
+stand_offset = Vector3(0, 0, -0.68)
+
+[node name="SofaSeat2" type="Marker3D" parent="Sofa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.43, -0.02)
+script = ExtResource("5_customerse")
+seat_index = 31
+place_name = "Sofa"
+stand_offset = Vector3(0, 0, -0.68)
+
+[node name="CoffeeTable" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -0.65)
+use_collision = true
+
+[node name="Top" type="CSGBox3D" parent="CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+size = Vector3(0.8, 0.04, 0.42)
+material = ExtResource("1_stoolwood")
+
+[node name="Shelf" type="CSGBox3D" parent="CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+size = Vector3(0.7, 0.025, 0.34)
+material = ExtResource("1_stoolwood")
+
+[node name="Leg1" type="CSGBox3D" parent="CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.17, -0.17)
+size = Vector3(0.04, 0.34, 0.04)
+material = ExtResource("2_counterwoo")
+
+[node name="Leg2" type="CSGBox3D" parent="CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.17, -0.17)
+size = Vector3(0.04, 0.34, 0.04)
+material = ExtResource("2_counterwoo")
+
+[node name="Leg3" type="CSGBox3D" parent="CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.17, 0.17)
+size = Vector3(0.04, 0.34, 0.04)
+material = ExtResource("2_counterwoo")
+
+[node name="Leg4" type="CSGBox3D" parent="CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.17, 0.17)
+size = Vector3(0.04, 0.34, 0.04)
+material = ExtResource("2_counterwoo")
+
+[node name="Book1" type="MeshInstance3D" parent="CoffeeTable"]
+transform = Transform3D(0.990268, 0, -0.139173, 0, 1, 0, 0.139173, 0, 0.990268, -0.22, 0.127, 0)
+mesh = SubResource("BoxMesh_lounge_mesh10")
+material_override = SubResource("StandardMaterial3D_lounge_mat5")
+
+[node name="Book2" type="MeshInstance3D" parent="CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.157, 0)
+mesh = SubResource("BoxMesh_lounge_mesh11")
+material_override = SubResource("StandardMaterial3D_lounge_mat6")
+
+[node name="Book3" type="MeshInstance3D" parent="CoffeeTable"]
+transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, -0.2, 0.187, 0)
+mesh = SubResource("BoxMesh_lounge_mesh12")
+material_override = SubResource("StandardMaterial3D_lounge_mat7")
+
+[node name="Candle" type="MeshInstance3D" parent="CoffeeTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.415, -0.12)
+mesh = SubResource("CylinderMesh_lounge_mesh13")
+material_override = SubResource("StandardMaterial3D_lounge_mat3")
+
+[node name="SofaSpot1" parent="CoffeeTable" instance=ExtResource("6_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.38, 0.06)
+seat_index = 30
+accepts = 65
+coaster_color = Color(0.945098, 0.92549, 0.886275, 1)
+
+[node name="SofaSpot2" parent="CoffeeTable" instance=ExtResource("6_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.38, 0.06)
+seat_index = 31
+accepts = 65
+coaster_color = Color(0.945098, 0.92549, 0.886275, 1)
+
+[node name="Armchair" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.3, 0, -0.5)
+use_collision = true
+
+[node name="Base" type="CSGBox3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+size = Vector3(0.78, 0.18, 0.64)
+material = SubResource("StandardMaterial3D_lounge_mat2")
+
+[node name="Back" type="CSGBox3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.24)
+size = Vector3(0.78, 0.46, 0.16)
+material = SubResource("StandardMaterial3D_lounge_mat2")
+
+[node name="ArmL" type="CSGBox3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.34, 0)
+size = Vector3(0.13, 0.28, 0.64)
+material = SubResource("StandardMaterial3D_lounge_mat2")
+
+[node name="ArmR" type="CSGBox3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.34, 0)
+size = Vector3(0.13, 0.28, 0.64)
+material = SubResource("StandardMaterial3D_lounge_mat2")
+
+[node name="Foot1" type="CSGCylinder3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.025, -0.26)
+radius = 0.03
+height = 0.05
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="Foot2" type="CSGCylinder3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.025, -0.26)
+radius = 0.03
+height = 0.05
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="Foot3" type="CSGCylinder3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.025, 0.26)
+radius = 0.03
+height = 0.05
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="Foot4" type="CSGCylinder3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.025, 0.26)
+radius = 0.03
+height = 0.05
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="SeatCushion" type="MeshInstance3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285, -0.05)
+mesh = SubResource("BoxMesh_lounge_mesh14")
+material_override = SubResource("StandardMaterial3D_lounge_mat2")
+
+[node name="Pillow" type="MeshInstance3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, 0, 0.5, 0.11)
+mesh = SubResource("BoxMesh_lounge_mesh15")
+material_override = SubResource("StandardMaterial3D_lounge_mat0")
+
+[node name="ArmchairSeat" type="Marker3D" parent="Armchair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, -0.02)
+script = ExtResource("5_customerse")
+seat_index = 32
+place_name = "Armchair"
+stand_offset = Vector3(0, 0, 0.62)
+
+[node name="SideTable" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0, -0.18)
+use_collision = true
+
+[node name="Top" type="CSGCylinder3D" parent="SideTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+radius = 0.2
+height = 0.035
+sides = 20
+material = ExtResource("1_stoolwood")
+
+[node name="Stem" type="CSGCylinder3D" parent="SideTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+radius = 0.025
+height = 0.44
+sides = 8
+material = ExtResource("2_counterwoo")
+
+[node name="Foot" type="CSGCylinder3D" parent="SideTable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0125, 0)
+radius = 0.14
+height = 0.025
+sides = 16
+material = ExtResource("2_counterwoo")
+
+[node name="ArmchairSpot" parent="SideTable" instance=ExtResource("6_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4775, 0)
+seat_index = 32
+accepts = 65
+coaster_color = Color(0.945098, 0.92549, 0.886275, 1)
+
+[node name="FloorLamp" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.82, 0, 0.82)
+
+[node name="Base" type="MeshInstance3D" parent="FloorLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+mesh = SubResource("CylinderMesh_lounge_mesh16")
+material_override = ExtResource("2_counterwoo")
+
+[node name="Pole" type="MeshInstance3D" parent="FloorLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("CylinderMesh_lounge_mesh17")
+material_override = SubResource("StandardMaterial3D_lounge_mat8")
+
+[node name="Shade" type="MeshInstance3D" parent="FloorLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+mesh = SubResource("CylinderMesh_lounge_mesh18")
+material_override = SubResource("StandardMaterial3D_lounge_mat9")
+
+[node name="Glow" type="OmniLight3D" parent="FloorLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+light_color = Color(1, 0.788235, 0.541176, 1)
+light_energy = 0.7
+omni_range = 3.2
+
+[node name="WallShelf" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08, 1.5, -0.35)
+
+[node name="Board" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_lounge_mesh19")
+material_override = ExtResource("1_stoolwood")
+
+[node name="Book1" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -0.32)
+mesh = SubResource("BoxMesh_lounge_mesh20")
+material_override = SubResource("StandardMaterial3D_lounge_mat5")
+
+[node name="Book2" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, -0.27)
+mesh = SubResource("BoxMesh_lounge_mesh21")
+material_override = SubResource("StandardMaterial3D_lounge_mat7")
+
+[node name="Book3" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.135, -0.22)
+mesh = SubResource("BoxMesh_lounge_mesh22")
+material_override = SubResource("StandardMaterial3D_lounge_mat10")
+
+[node name="Book4" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -0.17)
+mesh = SubResource("BoxMesh_lounge_mesh23")
+material_override = SubResource("StandardMaterial3D_lounge_mat6")
+
+[node name="Book5" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, -0.12)
+mesh = SubResource("BoxMesh_lounge_mesh24")
+material_override = SubResource("StandardMaterial3D_lounge_mat11")
+
+[node name="Pot" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.2)
+mesh = SubResource("CylinderMesh_lounge_mesh25")
+material_override = SubResource("StandardMaterial3D_lounge_mat3")
+
+[node name="Leaves1" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.2)
+mesh = SubResource("SphereMesh_lounge_mesh26")
+material_override = SubResource("StandardMaterial3D_lounge_mat12")
+
+[node name="Leaves2" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.13, 0.26)
+mesh = SubResource("SphereMesh_lounge_mesh26")
+material_override = SubResource("StandardMaterial3D_lounge_mat12")
+
+[node name="Leaves3" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.12, 0.14)
+mesh = SubResource("SphereMesh_lounge_mesh26")
+material_override = SubResource("StandardMaterial3D_lounge_mat12")
+
+[node name="Trail" type="MeshInstance3D" parent="WallShelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, -0.06, 0.28)
+mesh = SubResource("BoxMesh_lounge_mesh27")
+material_override = SubResource("StandardMaterial3D_lounge_mat12")

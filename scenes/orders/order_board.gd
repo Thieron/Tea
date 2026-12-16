@@ -141,9 +141,14 @@ func try_serve(item: Holdable, spot: ServingSpot) -> bool:
 
 
 func _find_order_for(item: Holdable, spot: ServingSpot) -> ShopOrder:
-	# The customer sitting at this spot comes first, then orders that can go anywhere.
+	# The customer sitting at this spot comes first, then anyone else at the same table,
+	# then orders that can go anywhere.
 	for order: ShopOrder in orders:
 		if order.seat_index >= 0 and order.seat_index == spot.seat_index and order.matches(item):
+			return order
+	for order: ShopOrder in orders:
+		if order.seat_index >= 0 and spot.seat_index >= 0 and CustomerSeat.same_place(order.seat_index, spot.seat_index) \
+				and order.matches(item):
 			return order
 	for order: ShopOrder in orders:
 		if order.seat_index < 0 and order.matches(item):

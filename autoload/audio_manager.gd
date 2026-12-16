@@ -29,6 +29,7 @@ const LOOPS := {
 	&"car_engine": "res://audio/ambience/car_engine.ogg",
 	&"kettle_boil": "res://audio/ambience/kettle_boil.ogg",
 	&"cat_purr": "res://audio/ambience/cat_purr.ogg",
+	&"fire_crackle": "res://audio/ambience/fire_crackle.ogg",
 }
 const SFX_DIR := "res://audio/sfx/"
 const SFX_NAMES := [

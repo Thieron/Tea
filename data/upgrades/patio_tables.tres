@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"patio_tables"
+display_name = "Patio Tables"
+description = "Two bistro tables with sun umbrellas out front. Customers order inside, then head out to sit."
+category = 3
+price = 160
+xp_cost = 40
+swatch_color = Color(0.784314, 0.392157, 0.247059, 1)
+sort_order = 41
+requires_upgrade_id = &"cafe_tables"

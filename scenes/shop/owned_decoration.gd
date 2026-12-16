@@ -16,6 +16,8 @@ extends Node3D
 ## Optional looping sound from Audio.LOOPS (e.g. &"cat_purr"), heard only up close.
 @export var loop_sound: StringName = &""
 @export var loop_sound_volume_db: float = -10.0
+## How far away the loop can be heard (metres).
+@export var loop_sound_distance: float = 4.0
 
 var _breathing: Node3D
 var _sound: AudioStreamPlayer3D
@@ -28,8 +30,8 @@ func _ready() -> void:
 		_sound = AudioStreamPlayer3D.new()
 		_sound.stream = Audio.get_loop_stream(loop_sound)
 		_sound.bus = &"Effects"
-		_sound.unit_size = 0.8
-		_sound.max_distance = 4.0
+		_sound.unit_size = loop_sound_distance * 0.2
+		_sound.max_distance = loop_sound_distance
 		_sound.volume_db = loop_sound_volume_db
 		add_child(_sound)
 	GameManager.upgrade_acquired.connect(_on_upgrade_acquired)

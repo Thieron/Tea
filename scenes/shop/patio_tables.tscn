@@ -1,0 +1,538 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="1_owneddecor"]
+[ext_resource type="Script" path="res://scenes/customers/customer_seat.gd" id="2_customerse"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/serving_spot.tscn" id="3_servingspo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patio_mat0"]
+albedo_color = Color(0.184314, 0.364706, 0.313725, 1)
+roughness = 0.45
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patio_mat1"]
+albedo_color = Color(0.937255, 0.901961, 0.823529, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patio_mat2"]
+albedo_color = Color(0.784314, 0.392157, 0.247059, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patio_mat3"]
+albedo_color = Color(0.945098, 0.92549, 0.886275, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="TorusMesh_patio_mesh0"]
+inner_radius = 0.32
+outer_radius = 0.345
+rings = 24
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_patio_mesh1"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 1.6
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_patio_mesh2"]
+top_radius = 0.03
+bottom_radius = 0.95
+height = 0.3
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_patio_mesh3"]
+top_radius = 0.95
+bottom_radius = 0.95
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_patio_mesh4"]
+radius = 0.04
+height = 0.08
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patio_mat4"]
+albedo_color = Color(0.8, 0.92, 0.94, 0.45)
+roughness = 0.1
+transparency = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_patio_mesh5"]
+top_radius = 0.025
+bottom_radius = 0.03
+height = 0.09
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_patio_mesh6"]
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.12
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patio_mat5"]
+albedo_color = Color(0.435294, 0.607843, 0.352941, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_patio_mesh7"]
+radius = 0.028
+height = 0.056
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patio_mat6"]
+albedo_color = Color(0.909804, 0.541176, 0.627451, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_patio_mat7"]
+albedo_color = Color(0.619608, 0.772549, 0.909804, 1)
+roughness = 0.8
+
+[node name="PatioTables" type="Node3D" groups=["navigation_geometry"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0, 5.4)
+script = ExtResource("1_owneddecor")
+upgrade_id = &"patio_tables"
+toggle_collision = true
+
+[node name="Table1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="Table" type="CSGCombiner3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+use_collision = true
+
+[node name="Top" type="CSGCylinder3D" parent="Table1/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+radius = 0.33
+height = 0.04
+sides = 24
+material = SubResource("StandardMaterial3D_patio_mat1")
+
+[node name="Pedestal" type="CSGCylinder3D" parent="Table1/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+radius = 0.035
+height = 0.56
+sides = 10
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Foot" type="CSGCylinder3D" parent="Table1/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+radius = 0.22
+height = 0.03
+sides = 16
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Rim" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("TorusMesh_patio_mesh0")
+material_override = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Pole" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
+mesh = SubResource("CylinderMesh_patio_mesh1")
+material_override = SubResource("StandardMaterial3D_patio_mat3")
+
+[node name="Canopy" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0)
+mesh = SubResource("CylinderMesh_patio_mesh2")
+material_override = SubResource("StandardMaterial3D_patio_mat2")
+
+[node name="CanopyTrim" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("CylinderMesh_patio_mesh3")
+material_override = SubResource("StandardMaterial3D_patio_mat3")
+
+[node name="Finial" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+mesh = SubResource("SphereMesh_patio_mesh4")
+material_override = SubResource("StandardMaterial3D_patio_mat3")
+
+[node name="Vase" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.665, -0.16)
+mesh = SubResource("CylinderMesh_patio_mesh5")
+material_override = SubResource("StandardMaterial3D_patio_mat4")
+
+[node name="Stem" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.74, -0.16)
+mesh = SubResource("CylinderMesh_patio_mesh6")
+material_override = SubResource("StandardMaterial3D_patio_mat5")
+
+[node name="Bloom" type="MeshInstance3D" parent="Table1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.8, -0.16)
+mesh = SubResource("SphereMesh_patio_mesh7")
+material_override = SubResource("StandardMaterial3D_patio_mat6")
+
+[node name="ChairW" type="CSGCombiner3D" parent="Table1"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.55, 0, 0)
+use_collision = true
+
+[node name="Seat" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+size = Vector3(0.36, 0.035, 0.36)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg1" type="CSGCylinder3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, -0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg2" type="CSGCylinder3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, -0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg3" type="CSGCylinder3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg4" type="CSGCylinder3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, 0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="PostL" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="PostR" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat1" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat2" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat3" type="CSGBox3D" parent="Table1/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="SeatW" type="Marker3D" parent="Table1"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.5115, 0.42, 0)
+script = ExtResource("2_customerse")
+seat_index = 20
+place_name = "Patio Table 1"
+stand_offset = Vector3(0.62, 0, 0)
+outside = true
+
+[node name="SpotW" parent="Table1" instance=ExtResource("3_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.165, 0.62, 0.03)
+seat_index = 20
+accepts = 65
+coaster_color = Color(0.784314, 0.392157, 0.247059, 1)
+
+[node name="ChairE" type="CSGCombiner3D" parent="Table1"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.55, 0, 0)
+use_collision = true
+
+[node name="Seat" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+size = Vector3(0.36, 0.035, 0.36)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg1" type="CSGCylinder3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, -0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg2" type="CSGCylinder3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, -0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg3" type="CSGCylinder3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg4" type="CSGCylinder3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, 0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="PostL" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="PostR" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat1" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat2" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat3" type="CSGBox3D" parent="Table1/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="SeatE" type="Marker3D" parent="Table1"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.5115, 0.42, 0)
+script = ExtResource("2_customerse")
+seat_index = 21
+place_name = "Patio Table 1"
+stand_offset = Vector3(-0.62, 0, 0)
+outside = true
+
+[node name="SpotE" parent="Table1" instance=ExtResource("3_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, 0.62, 0.03)
+seat_index = 21
+accepts = 65
+coaster_color = Color(0.784314, 0.392157, 0.247059, 1)
+
+[node name="Table2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Table" type="CSGCombiner3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+use_collision = true
+
+[node name="Top" type="CSGCylinder3D" parent="Table2/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+radius = 0.33
+height = 0.04
+sides = 24
+material = SubResource("StandardMaterial3D_patio_mat1")
+
+[node name="Pedestal" type="CSGCylinder3D" parent="Table2/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+radius = 0.035
+height = 0.56
+sides = 10
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Foot" type="CSGCylinder3D" parent="Table2/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+radius = 0.22
+height = 0.03
+sides = 16
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Rim" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("TorusMesh_patio_mesh0")
+material_override = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Pole" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
+mesh = SubResource("CylinderMesh_patio_mesh1")
+material_override = SubResource("StandardMaterial3D_patio_mat3")
+
+[node name="Canopy" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0)
+mesh = SubResource("CylinderMesh_patio_mesh2")
+material_override = SubResource("StandardMaterial3D_patio_mat2")
+
+[node name="CanopyTrim" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+mesh = SubResource("CylinderMesh_patio_mesh3")
+material_override = SubResource("StandardMaterial3D_patio_mat3")
+
+[node name="Finial" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+mesh = SubResource("SphereMesh_patio_mesh4")
+material_override = SubResource("StandardMaterial3D_patio_mat3")
+
+[node name="Vase" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.665, -0.16)
+mesh = SubResource("CylinderMesh_patio_mesh5")
+material_override = SubResource("StandardMaterial3D_patio_mat4")
+
+[node name="Stem" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.74, -0.16)
+mesh = SubResource("CylinderMesh_patio_mesh6")
+material_override = SubResource("StandardMaterial3D_patio_mat5")
+
+[node name="Bloom" type="MeshInstance3D" parent="Table2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.8, -0.16)
+mesh = SubResource("SphereMesh_patio_mesh7")
+material_override = SubResource("StandardMaterial3D_patio_mat7")
+
+[node name="ChairW" type="CSGCombiner3D" parent="Table2"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.55, 0, 0)
+use_collision = true
+
+[node name="Seat" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+size = Vector3(0.36, 0.035, 0.36)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg1" type="CSGCylinder3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, -0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg2" type="CSGCylinder3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, -0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg3" type="CSGCylinder3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg4" type="CSGCylinder3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, 0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="PostL" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="PostR" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat1" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat2" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat3" type="CSGBox3D" parent="Table2/ChairW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="SeatW" type="Marker3D" parent="Table2"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.5115, 0.42, 0)
+script = ExtResource("2_customerse")
+seat_index = 22
+place_name = "Patio Table 2"
+stand_offset = Vector3(0.62, 0, 0)
+outside = true
+
+[node name="SpotW" parent="Table2" instance=ExtResource("3_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.165, 0.62, 0.03)
+seat_index = 22
+accepts = 65
+coaster_color = Color(0.784314, 0.392157, 0.247059, 1)
+
+[node name="ChairE" type="CSGCombiner3D" parent="Table2"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.55, 0, 0)
+use_collision = true
+
+[node name="Seat" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+size = Vector3(0.36, 0.035, 0.36)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg1" type="CSGCylinder3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, -0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg2" type="CSGCylinder3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, -0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg3" type="CSGCylinder3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.15, 0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Leg4" type="CSGCylinder3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.15, 0.15)
+radius = 0.014
+height = 0.3
+sides = 8
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="PostL" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="PostR" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.165)
+size = Vector3(0.03, 0.42, 0.03)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat1" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat2" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="Slat3" type="CSGBox3D" parent="Table2/ChairE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.165)
+size = Vector3(0.3, 0.025, 0.012)
+material = SubResource("StandardMaterial3D_patio_mat0")
+
+[node name="SeatE" type="Marker3D" parent="Table2"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.5115, 0.42, 0)
+script = ExtResource("2_customerse")
+seat_index = 23
+place_name = "Patio Table 2"
+stand_offset = Vector3(-0.62, 0, 0)
+outside = true
+
+[node name="SpotE" parent="Table2" instance=ExtResource("3_servingspo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, 0.62, 0.03)
+seat_index = 23
+accepts = 65
+coaster_color = Color(0.784314, 0.392157, 0.247059, 1)
