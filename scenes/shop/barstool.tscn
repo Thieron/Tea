@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="StandardMaterial3D" path="res://materials/stool_wood.tres" id="1_stoolwood"]
+
+[node name="Barstool" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Seat" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+radius = 0.2
+height = 0.06
+sides = 16
+material = ExtResource("1_stoolwood")
+
+[node name="Leg1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.36, -0.13)
+radius = 0.022
+height = 0.72
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.36, -0.13)
+radius = 0.022
+height = 0.72
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg3" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.36, 0.13)
+radius = 0.022
+height = 0.72
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Leg4" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.36, 0.13)
+radius = 0.022
+height = 0.72
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="FootRing" type="CSGTorus3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+inner_radius = 0.15
+outer_radius = 0.18
+sides = 16
+ring_sides = 6
+material = ExtResource("1_stoolwood")
+
+[node name="LeftBackPost" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.92, 0.17)
+radius = 0.015
+height = 0.32
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="RightBackPost" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14, 0.92, 0.17)
+radius = 0.015
+height = 0.32
+sides = 8
+material = ExtResource("1_stoolwood")
+
+[node name="Backrest" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.17)
+size = Vector3(0.34, 0.1, 0.03)
+material = ExtResource("1_stoolwood")
+
+[node name="SeatMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)

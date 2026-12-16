@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FoodRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/food_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"butter_croissant"
+display_name = "Butter Croissant"
+description = "Flaky and golden. Bake it in the oven."
+sort_order = 3
+unlocked_by_default = true
+xp_cost = 0
+required_upgrade_id = &"stove"
+base_price = 5
+max_tip = 3
+xp_reward = 10
+prep = 1
+shape = 2
+food_color = Color(0.85098, 0.603922, 0.305882, 1)
+accent_color = Color(0.85098, 0.603922, 0.305882, 1)
+raw_color = Color(0.952941, 0.886275, 0.760784, 1)
+ingredient_item_id = &"dough"
+cook_time = 8.0

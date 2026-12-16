@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FoodRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/food_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"fruit_tart"
+display_name = "Fruit Tart"
+description = "Buttery tart with berries. Ready in the fridge."
+sort_order = 1
+unlocked_by_default = false
+xp_cost = 70
+required_upgrade_id = &"fridge"
+base_price = 7
+max_tip = 3
+xp_reward = 12
+prep = 0
+shape = 6
+food_color = Color(0.878431, 0.698039, 0.352941, 1)
+accent_color = Color(0.658824, 0.282353, 0.164706, 1)
+raw_color = Color(0.878431, 0.698039, 0.352941, 1)
+ingredient_item_id = &"desserts"
+cook_time = 1.0

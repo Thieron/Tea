@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FoodRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/food_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"cinnamon_toast"
+display_name = "Cinnamon Toast"
+description = "Thick toast with cinnamon sugar. Toast it on the griddle."
+sort_order = 6
+unlocked_by_default = false
+xp_cost = 40
+required_upgrade_id = &"stove"
+base_price = 4
+max_tip = 2
+xp_reward = 9
+prep = 2
+shape = 4
+food_color = Color(0.85098, 0.627451, 0.352941, 1)
+accent_color = Color(0.627451, 0.321569, 0.176471, 1)
+raw_color = Color(0.945098, 0.890196, 0.776471, 1)
+ingredient_item_id = &"bread"
+cook_time = 6.0

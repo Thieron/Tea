@@ -1,0 +1,183 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main/main_menu.gd" id="1_mainmenu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/character_creator.tscn" id="2_characterc"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mainmenu")
+
+[node name="Background" type="ColorRect" parent="."]
+color = Color(0.831373, 0.592157, 0.247059, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Wainscot" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 0.74
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.65098, 0.827451, 0.847059, 1)
+
+[node name="CounterLine" type="ColorRect" parent="."]
+layout_mode = 1
+anchor_top = 0.72
+anchor_right = 1
+anchor_bottom = 0.75
+grow_horizontal = 2
+color = Color(0.658824, 0.282353, 0.164706, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Home" type="PanelContainer" parent="Center"]
+layout_mode = 2
+visible = true
+
+[node name="VBox" type="VBoxContainer" parent="Center/Home"]
+layout_mode = 2
+custom_minimum_size = Vector2(360, 0)
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Home/VBox"]
+layout_mode = 2
+text = "Cozy Tea Shop"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 44
+
+[node name="Subtitle" type="Label" parent="Center/Home/VBox"]
+layout_mode = 2
+text = "No timers. No rush. Just tea (and now coffee)."
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 17
+
+[node name="Spacer" type="Control" parent="Center/Home/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 6)
+
+[node name="ContinueButton" type="Button" parent="Center/Home/VBox"]
+layout_mode = 2
+text = "Continue"
+
+[node name="NewGameButton" type="Button" parent="Center/Home/VBox"]
+layout_mode = 2
+text = "New game"
+
+[node name="LoadButton" type="Button" parent="Center/Home/VBox"]
+layout_mode = 2
+text = "Load game"
+
+[node name="QuitButton" type="Button" parent="Center/Home/VBox"]
+layout_mode = 2
+text = "Quit"
+
+[node name="Slots" type="PanelContainer" parent="Center"]
+layout_mode = 2
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="Center/Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Slots/VBox"]
+layout_mode = 2
+text = "Load a shop"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+
+[node name="SlotList" type="VBoxContainer" parent="Center/Slots/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="Center/Slots/VBox"]
+layout_mode = 2
+text = "Back"
+
+[node name="Naming" type="PanelContainer" parent="Center"]
+layout_mode = 2
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="Center/Naming"]
+layout_mode = 2
+custom_minimum_size = Vector2(460, 0)
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Naming/VBox"]
+layout_mode = 2
+text = "Name your shop"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+
+[node name="Hint" type="Label" parent="Center/Naming/VBox"]
+layout_mode = 2
+text = "It goes on the sign above the window."
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+
+[node name="ShopName" type="LineEdit" parent="Center/Naming/VBox"]
+layout_mode = 2
+placeholder_text = "Cozy Tea Shop"
+alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Naming/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="Center/Naming/VBox/Buttons"]
+layout_mode = 2
+text = "Back"
+
+[node name="NextButton" type="Button" parent="Center/Naming/VBox/Buttons"]
+layout_mode = 2
+text = "Next: make your barista"
+
+[node name="Confirm" type="PanelContainer" parent="Center"]
+layout_mode = 2
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="Center/Confirm"]
+layout_mode = 2
+custom_minimum_size = Vector2(460, 0)
+theme_override_constants/separation = 12
+
+[node name="Question" type="Label" parent="Center/Confirm/VBox"]
+layout_mode = 2
+text = "Are you sure?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Confirm/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="NoButton" type="Button" parent="Center/Confirm/VBox/Buttons"]
+layout_mode = 2
+text = "No"
+
+[node name="YesButton" type="Button" parent="Center/Confirm/VBox/Buttons"]
+layout_mode = 2
+text = "Yes"
+
+[node name="CharacterCreator" parent="." instance=ExtResource("2_characterc")]
+visible = false

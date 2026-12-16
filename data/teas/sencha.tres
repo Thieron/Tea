@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"sencha"
+display_name = "Sencha"
+description = "Grassy, bright Japanese green tea."
+tin_color = Color(0.4314, 0.5451, 0.2392, 1)
+brewed_color = Color(0.7843, 0.7059, 0.3529, 1)
+sort_order = 1
+unlocked_by_default = true
+xp_cost = 0
+allowed_temperatures = 3
+required_extras = 0
+optional_extras = 6
+steep_time = 6.0
+base_price = 5
+max_tip = 3
+xp_reward = 10

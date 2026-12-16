@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"espresso_machine"
+display_name = "Espresso Machine"
+description = "Shots, a steam wand and a milk pitcher. Unlocks espresso drinks in the catalog. Comes with beans and cocoa."
+category = 1
+price = 320
+swatch_color = Color(0.717647, 0.701961, 0.666667, 1)
+sort_order = 31
+bonus_items = {&"coffee_beans": 12, &"cocoa": 8}
+requires_upgrade_id = &"coffee_maker"

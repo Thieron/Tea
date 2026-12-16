@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CoffeeRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/coffee_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"espresso"
+display_name = "Espresso"
+description = "A short, strong shot."
+sort_order = 1
+unlocked_by_default = false
+xp_cost = 60
+required_upgrade_id = &"espresso_machine"
+allowed_temperatures = 1
+required_extras = 0
+optional_extras = 4
+base_price = 4
+max_tip = 3
+xp_reward = 10
+base = 2
+needs_water = false
+milk_style = 0
+drink_color = Color(0.180392, 0.105882, 0.0627451, 1)

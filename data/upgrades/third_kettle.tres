@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"third_kettle"
+display_name = "Third Kettle"
+description = "One more kettle for busy days."
+category = 1
+price = 90
+swatch_color = Color(0.717647, 0.701961, 0.666667, 1)
+sort_order = 36
+requires_upgrade_id = &"extra_kettle"

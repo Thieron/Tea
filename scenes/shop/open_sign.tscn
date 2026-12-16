@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/open_sign.gd" id="1_opensign"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
+size = Vector3(0.58, 0.34, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_string"]
+albedo_color = Color(0.227451, 0.227451, 0.227451, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hook"]
+albedo_color = Color(0.717647, 0.701961, 0.666667, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(0.52, 0.22, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_string"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.276
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_hook"]
+radius = 0.01
+height = 0.02
+radial_segments = 8
+rings = 4
+
+[node name="OpenSign" type="Area3D"]
+script = ExtResource("1_opensign")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_reach")
+
+[node name="Board" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_board")
+
+[node name="FrontText" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.012)
+double_sided = false
+modulate = Color(1, 0.972549, 0.92549, 1)
+pixel_size = 0.0022
+font_size = 72
+outline_size = 0
+text = "CLOSED"
+
+[node name="BackText" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -0.012)
+double_sided = false
+modulate = Color(1, 0.972549, 0.92549, 1)
+pixel_size = 0.0022
+font_size = 72
+outline_size = 0
+text = "CLOSED"
+
+[node name="StringLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.688355, 0.725374, 0, -0.725374, 0.688355, 0, 0, 0, 1, -0.1, 0.205, 0)
+mesh = SubResource("CylinderMesh_string")
+material_override = SubResource("StandardMaterial3D_string")
+
+[node name="StringRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.688355, -0.725374, 0, 0.725374, 0.688355, 0, 0, 0, 1, 0.1, 0.205, 0)
+mesh = SubResource("CylinderMesh_string")
+material_override = SubResource("StandardMaterial3D_string")
+
+[node name="Hook" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("SphereMesh_hook")
+material_override = SubResource("StandardMaterial3D_hook")

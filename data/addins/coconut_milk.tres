@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AddIn" format=3]
+
+[ext_resource type="Script" path="res://resources/add_in.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"coconut_milk"
+display_name = "Coconut Milk"
+description = "Smooth and tropical. Some customers will ask for it instead of milk. Kept in the fridge."
+flag = 256
+color = Color(0.984314, 0.972549, 0.94902, 1)
+sort_order = 6
+unlocked_by_default = false
+xp_cost = 110
+required_upgrade_id = &"fridge"

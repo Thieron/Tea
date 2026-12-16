@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"masala_chai"
+display_name = "Masala Chai"
+description = "Spiced black tea, always with milk."
+tin_color = Color(0.7098, 0.3255, 0.1843, 1)
+brewed_color = Color(0.7255, 0.5216, 0.3216, 1)
+sort_order = 4
+unlocked_by_default = false
+xp_cost = 120
+allowed_temperatures = 3
+required_extras = 1
+optional_extras = 6
+steep_time = 10.0
+base_price = 8
+max_tip = 4
+xp_reward = 15

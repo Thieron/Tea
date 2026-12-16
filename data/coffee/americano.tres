@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CoffeeRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/coffee_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"americano"
+display_name = "Americano"
+description = "A shot topped up with hot water from the kettle."
+sort_order = 2
+unlocked_by_default = false
+xp_cost = 90
+required_upgrade_id = &"espresso_machine"
+allowed_temperatures = 3
+required_extras = 0
+optional_extras = 5
+base_price = 5
+max_tip = 3
+xp_reward = 12
+base = 2
+needs_water = true
+milk_style = 0
+drink_color = Color(0.290196, 0.172549, 0.101961, 1)

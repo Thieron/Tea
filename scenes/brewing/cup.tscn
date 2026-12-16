@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/brewing/cup.gd" id="1_cup"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_reach"]
+radius = 0.075
+height = 0.14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ceramic"]
+albedo_color = Color(0.968627, 0.945098, 0.901961, 1)
+roughness = 0.35
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_foam"]
+albedo_color = Color(0.984314, 0.952941, 0.894118, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ice"]
+transparency = 1
+albedo_color = Color(0.85, 0.94, 0.97, 0.7)
+roughness = 0.05
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_body"]
+top_radius = 0.05
+bottom_radius = 0.04
+height = 0.1
+radial_segments = 16
+rings = 1
+cap_top = false
+
+[sub_resource type="TorusMesh" id="TorusMesh_handle"]
+inner_radius = 0.014
+outer_radius = 0.022
+rings = 16
+ring_segments = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_liquid"]
+top_radius = 0.046
+bottom_radius = 0.039
+height = 0.08
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_foam"]
+top_radius = 0.047
+bottom_radius = 0.046
+height = 0.014
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_ice"]
+size = Vector3(0.022, 0.022, 0.022)
+
+[node name="Cup" type="Area3D"]
+script = ExtResource("1_cup")
+kind = 1
+item_name = "cup"
+hold_offset = Vector3(0, -0.02, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+shape = SubResource("CylinderShape3D_reach")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("CylinderMesh_body")
+material_override = SubResource("StandardMaterial3D_ceramic")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.056, 0.052, 0)
+mesh = SubResource("TorusMesh_handle")
+material_override = SubResource("StandardMaterial3D_ceramic")
+
+[node name="LiquidPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
+
+[node name="Liquid" type="MeshInstance3D" parent="LiquidPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("CylinderMesh_liquid")
+visible = false
+
+[node name="Foam" type="MeshInstance3D" parent="LiquidPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+mesh = SubResource("CylinderMesh_foam")
+material_override = SubResource("StandardMaterial3D_foam")
+visible = false
+
+[node name="Ice" type="Node3D" parent="."]
+visible = false
+
+[node name="Cube1" type="MeshInstance3D" parent="Ice"]
+transform = Transform3D(0.909716, -0.0391215, 0.413383, 0.136132, 0.968628, -0.207912, -0.392281, 0.245415, 0.886503, 0.014, 0.088, 0.01)
+mesh = SubResource("BoxMesh_ice")
+material_override = SubResource("StandardMaterial3D_ice")
+
+[node name="Cube2" type="MeshInstance3D" parent="Ice"]
+transform = Transform3D(0.484991, -0.193389, 0.852869, 0.0858317, 0.98106, 0.173648, -0.870297, -0.0110146, 0.492404, -0.016, 0.086, -0.006)
+mesh = SubResource("BoxMesh_ice")
+material_override = SubResource("StandardMaterial3D_ice")
+
+[node name="Cube3" type="MeshInstance3D" parent="Ice"]
+transform = Transform3D(0.951893, 0.252931, 0.172987, -0.241001, 0.966603, -0.0871557, -0.189255, 0.0412728, 0.98106, 0, 0.09, -0.018)
+mesh = SubResource("BoxMesh_ice")
+material_override = SubResource("StandardMaterial3D_ice")

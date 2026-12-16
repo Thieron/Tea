@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"decor_flower_boxes"
+display_name = "Flower Boxes"
+description = "Window boxes full of flowers outside the shop."
+category = 2
+price = 55
+swatch_color = Color(0.909804, 0.415686, 0.572549, 1)
+sort_order = 27

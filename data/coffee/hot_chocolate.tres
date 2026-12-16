@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CoffeeRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/coffee_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"hot_chocolate"
+display_name = "Hot Chocolate"
+description = "Steamed milk and chocolate, no coffee at all."
+sort_order = 6
+unlocked_by_default = false
+xp_cost = 100
+required_upgrade_id = &"espresso_machine"
+allowed_temperatures = 1
+required_extras = 33
+optional_extras = 24
+base_price = 5
+max_tip = 3
+xp_reward = 12
+base = 0
+needs_water = false
+milk_style = 1
+drink_color = Color(0.541176, 0.352941, 0.235294, 1)

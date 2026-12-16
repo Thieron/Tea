@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"restock_cups"
+display_name = "Cups"
+description = "A sleeve of 20 clean cups."
+category = 0
+price = 10
+swatch_color = Color(0.9686, 0.9451, 0.902, 1)
+sort_order = 0
+stock_item_id = &"cups"
+stock_amount = 20

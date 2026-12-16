@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"hibiscus"
+display_name = "Hibiscus"
+description = "Tart, ruby-red flower tea. Lovely iced."
+tin_color = Color(0.7608, 0.09412, 0.3569, 1)
+brewed_color = Color(0.6902, 0.1294, 0.2471, 1)
+sort_order = 3
+unlocked_by_default = false
+xp_cost = 80
+allowed_temperatures = 3
+required_extras = 0
+optional_extras = 6
+steep_time = 8.0
+base_price = 7
+max_tip = 4
+xp_reward = 14

@@ -1,0 +1,292 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Crosshair" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4
+offset_top = -4
+offset_right = 4
+offset_bottom = 4
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(4, 4)
+mouse_filter = 2
+
+[node name="Prompt" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340
+offset_top = 22
+offset_right = 340
+offset_bottom = 58
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+text = "[E]  Use"
+theme_override_colors/font_color = Color(1, 0.972549, 0.92549, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.11, 0.07, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+
+[node name="Wallet" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_left = 20
+offset_top = 20
+offset_right = 220
+offset_bottom = 60
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="Wallet"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="CashLabel" type="Label" parent="Wallet/HBox"]
+layout_mode = 2
+text = "$50"
+
+[node name="XPLabel" type="Label" parent="Wallet/HBox"]
+layout_mode = 2
+text = "0 XP"
+
+[node name="ClockPill" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200
+offset_top = 20
+offset_right = 200
+offset_bottom = 60
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="ClockLabel" type="Label" parent="ClockPill"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Day 1  ·  7:30 AM  ·  CLOSED"
+
+[node name="OrdersPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1
+anchor_right = 1
+offset_left = -440
+offset_top = 20
+offset_right = -20
+offset_bottom = 60
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="OrdersPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="OrdersPanel/VBox"]
+layout_mode = 2
+text = "Orders"
+theme_override_font_sizes/font_size = 15
+
+[node name="List" type="VBoxContainer" parent="OrdersPanel/VBox"]
+layout_mode = 2
+
+[node name="DaySummary" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280
+offset_top = 76
+offset_right = 280
+offset_bottom = 200
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="DaySummary"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="DaySummary/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "Day 1 is wrapping up"
+theme_override_font_sizes/font_size = 24
+
+[node name="Body" type="Label" parent="DaySummary/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="Toast" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -420
+offset_top = -160
+offset_right = 420
+offset_bottom = -120
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.972549, 0.92549, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.11, 0.07, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+
+[node name="ControlsHint" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1
+anchor_bottom = 1
+offset_left = 20
+offset_top = -44
+offset_right = 900
+offset_bottom = -16
+grow_vertical = 0
+text = "WASD move  |  Shift sprint  |  Space jump  |  E / Click use  |  Esc menu"
+theme_override_colors/font_color = Color(1, 0.972549, 0.92549, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.11, 0.07, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+
+[node name="HeldLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -620
+offset_top = -44
+offset_right = -20
+offset_bottom = -16
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+text = "Holding: cup"
+theme_override_colors/font_color = Color(1, 0.972549, 0.92549, 1)
+theme_override_colors/font_outline_color = Color(0.17, 0.11, 0.07, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 17
+
+[node name="PauseMenu" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="PauseMenu"]
+color = Color(0.1, 0.06, 0.03, 0.45)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseMenu/Center"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="PauseMenu/Center/Panel"]
+layout_mode = 2
+custom_minimum_size = Vector2(300, 0)
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+text = "Taking a tea break"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+
+[node name="Volumes" type="GridContainer" parent="PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 8
+
+[node name="MusicLabel" type="Label" parent="PauseMenu/Center/Panel/VBox/Volumes"]
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="PauseMenu/Center/Panel/VBox/Volumes"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 24)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1
+step = 0.05
+value = 0.6
+
+[node name="AmbienceLabel" type="Label" parent="PauseMenu/Center/Panel/VBox/Volumes"]
+layout_mode = 2
+text = "Ambience"
+
+[node name="AmbienceSlider" type="HSlider" parent="PauseMenu/Center/Panel/VBox/Volumes"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 24)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1
+step = 0.05
+value = 0.6
+
+[node name="EffectsLabel" type="Label" parent="PauseMenu/Center/Panel/VBox/Volumes"]
+layout_mode = 2
+text = "Effects"
+
+[node name="EffectsSlider" type="HSlider" parent="PauseMenu/Center/Panel/VBox/Volumes"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 24)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1
+step = 0.05
+value = 0.6
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+text = "Back to the shop"
+
+[node name="MainMenuButton" type="Button" parent="PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+text = "Save & quit to menu"
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Center/Panel/VBox"]
+layout_mode = 2
+text = "Save & quit game"

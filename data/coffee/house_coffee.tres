@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CoffeeRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/coffee_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"house_coffee"
+display_name = "House Coffee"
+description = "A good honest cup from the pot. Comes with the Coffee Maker."
+sort_order = 0
+unlocked_by_default = true
+xp_cost = 0
+required_upgrade_id = &"coffee_maker"
+allowed_temperatures = 3
+required_extras = 0
+optional_extras = 31
+base_price = 4
+max_tip = 2
+xp_reward = 8
+base = 1
+needs_water = false
+milk_style = 0
+drink_color = Color(0.290196, 0.172549, 0.101961, 1)

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/orders/practice_bell.gd" id="1_practicebe"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_reach"]
+radius = 0.09
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.478431, 0.258824, 0.156863, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(0.831373, 0.658824, 0.290196, 1)
+metallic = 0.9
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.015
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_dome"]
+radius = 0.045
+height = 0.09
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_button"]
+radius = 0.01
+height = 0.02
+radial_segments = 8
+rings = 4
+
+[node name="PracticeBell" type="Area3D"]
+script = ExtResource("1_practicebe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+shape = SubResource("SphereShape3D_reach")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 0)
+mesh = SubResource("CylinderMesh_base")
+material_override = SubResource("StandardMaterial3D_wood")
+
+[node name="Dome" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("SphereMesh_dome")
+material_override = SubResource("StandardMaterial3D_gold")
+
+[node name="Button" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072, 0)
+mesh = SubResource("SphereMesh_button")
+material_override = SubResource("StandardMaterial3D_gold")

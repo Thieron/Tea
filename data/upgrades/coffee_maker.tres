@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"coffee_maker"
+display_name = "Coffee Maker"
+description = "A drip coffee maker and its glass pot for the coffee bar. Puts House Coffee on the menu. Comes with 20 coffee beans."
+category = 1
+price = 120
+swatch_color = Color(0.290196, 0.172549, 0.101961, 1)
+sort_order = 30
+bonus_items = {&"coffee_beans": 20}

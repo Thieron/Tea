@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AddIn" format=3]
+
+[ext_resource type="Script" path="res://resources/add_in.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"sugar"
+display_name = "Sugar"
+description = "Sweet and simple."
+flag = 4
+color = Color(0.984314, 0.972549, 0.94902, 1)
+sort_order = 2
+unlocked_by_default = true
+xp_cost = 0

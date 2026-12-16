@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"extra_kettle"
+display_name = "Second Kettle"
+description = "Another kettle with its own base on the back counter, so two can boil at once."
+category = 1
+price = 60
+swatch_color = Color(0.717647, 0.701961, 0.666667, 1)
+sort_order = 35

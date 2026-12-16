@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"restock_honey"
+display_name = "Honey"
+description = "10 spoonfuls of local honey."
+category = 0
+price = 10
+swatch_color = Color(0.8784, 0.6431, 0.2275, 1)
+sort_order = 2
+stock_item_id = &"honey"
+stock_amount = 10

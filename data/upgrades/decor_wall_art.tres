@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"decor_wall_art"
+display_name = "Wall Art"
+description = "Three little canvases for the wall by the window."
+category = 2
+price = 60
+swatch_color = Color(0.851, 0.549, 0.549, 1)
+sort_order = 20

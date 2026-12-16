@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AddIn" format=3]
+
+[ext_resource type="Script" path="res://resources/add_in.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"vanilla_syrup"
+display_name = "Vanilla"
+description = "A pump of vanilla syrup. Customers may add it to coffee drinks."
+flag = 8
+color = Color(0.94902, 0.87451, 0.627451, 1)
+sort_order = 7
+unlocked_by_default = false
+xp_cost = 60
+required_upgrade_id = &"syrup_station"

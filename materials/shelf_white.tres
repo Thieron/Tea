@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "ShelfWhite"
+albedo_color = Color(0.9451, 0.9255, 0.8863, 1)
+roughness = 0.75

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/computer_desktop.gd" id="1_computerde"]
+
+[node name="ComputerDesktop" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_computerde")
+
+[node name="Dim" type="ColorRect" parent="."]
+color = Color(0.1, 0.06, 0.03, 0.45)
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+mouse_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Window" type="PanelContainer" parent="Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(940, 640)
+
+[node name="VBox" type="VBoxContainer" parent="Center/Window"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleBar" type="HBoxContainer" parent="Center/Window/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Window/VBox/TitleBar"]
+layout_mode = 2
+text = "TeaOS  ·  Shop Computer"
+theme_override_font_sizes/font_size = 22
+
+[node name="Spacer" type="Control" parent="Center/Window/VBox/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Wallet" type="Label" parent="Center/Window/VBox/TitleBar"]
+layout_mode = 2
+text = "$50   ·   0 XP"
+theme_override_font_sizes/font_size = 18
+
+[node name="CloseButton" type="Button" parent="Center/Window/VBox/TitleBar"]
+layout_mode = 2
+text = "Close"
+
+[node name="Tabs" type="TabContainer" parent="Center/Window/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Catalog" type="ScrollContainer" parent="Center/Window/VBox/Tabs"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Center/Window/VBox/Tabs/Catalog"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Supplies" type="ScrollContainer" parent="Center/Window/VBox/Tabs"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Center/Window/VBox/Tabs/Supplies"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Status" type="Label" parent="Center/Window/VBox"]
+layout_mode = 2
+horizontal_alignment = 1
+text = ""
+theme_override_colors/font_color = Color(0.184314, 0.419608, 0.368627, 1)
+theme_override_font_sizes/font_size = 16

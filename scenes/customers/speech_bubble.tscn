@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/customers/speech_bubble.gd" id="1_speechbubb"]
+
+[node name="SpeechBubble" type="Node3D"]
+script = ExtResource("1_speechbubb")
+
+[node name="Bubble" type="MeshInstance3D" parent="."]
+
+[node name="Text" type="Label3D" parent="."]
+billboard = 1
+render_priority = 1
+modulate = Color(0.231373, 0.164706, 0.12549, 1)
+pixel_size = 0.0016
+font_size = 34
+outline_size = 0
+horizontal_alignment = 1
+autowrap_mode = 3
+width = 420
+text = "Hello!"

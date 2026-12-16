@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CoffeeRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/coffee_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"latte"
+display_name = "Latte"
+description = "A shot with lots of steamed milk. Iced: cold milk and ice."
+sort_order = 3
+unlocked_by_default = false
+xp_cost = 140
+required_upgrade_id = &"espresso_machine"
+allowed_temperatures = 3
+required_extras = 1
+optional_extras = 30
+base_price = 6
+max_tip = 4
+xp_reward = 15
+base = 2
+needs_water = false
+milk_style = 1
+drink_color = Color(0.72549, 0.541176, 0.368627, 1)

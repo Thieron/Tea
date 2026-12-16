@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/brewing/espresso_machine.gd" id="1_espressoma"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/placement_spot.tscn" id="2_placements"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/milk_pitcher.tscn" id="3_milkpitche"]
+[ext_resource type="Script" path="res://scenes/brewing/progress_ring.gd" id="4_progressri"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
+size = Vector3(0.6, 0.26, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shell"]
+albedo_color = Color(0.65098, 0.827451, 0.847059, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
+albedo_color = Color(0.788235, 0.776471, 0.74902, 1)
+metallic = 0.85
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_black"]
+albedo_color = Color(0.168627, 0.168627, 0.168627, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cream"]
+albedo_color = Color(0.964706, 0.945098, 0.905882, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+size = Vector3(0.6, 0.06, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shell"]
+size = Vector3(0.6, 0.3, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_top"]
+size = Vector3(0.62, 0.03, 0.3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_warm_cup"]
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_warm_cup"]
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_warm_cup"]
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_warm_cup"]
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.06
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_group"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.05
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_basket"]
+top_radius = 0.04
+bottom_radius = 0.035
+height = 0.025
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_porta"]
+size = Vector3(0.025, 0.025, 0.14)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gauge"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.01
+radial_segments = 18
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_needle"]
+size = Vector3(0.004, 0.03, 0.004)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wand"]
+top_radius = 0.008
+bottom_radius = 0.008
+height = 0.2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_knob"]
+radius = 0.02
+height = 0.04
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_tray"]
+size = Vector3(0.2, 0.015, 0.14)
+
+[sub_resource type="SphereMesh" id="SphereMesh_Stream_drop"]
+radius = 0.008
+height = 0.016
+radial_segments = 6
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Stream_mat"]
+albedo_color = Color(0.180392, 0.105882, 0.0627451, 1)
+roughness = 0.2
+
+[sub_resource type="QuadMesh" id="QuadMesh_ShotRing_quad"]
+size = Vector2(0.13, 0.13)
+
+[node name="EspressoMachine" type="Area3D"]
+script = ExtResource("1_espressoma")
+prompt_text = "Espresso Machine"
+highlight_root = NodePath("Body")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.06)
+shape = SubResource("BoxShape3D_reach")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Base" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.02)
+mesh = SubResource("BoxMesh_base")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="Shell" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.05)
+mesh = SubResource("BoxMesh_shell")
+material_override = SubResource("StandardMaterial3D_shell")
+
+[node name="Top" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.465, 0.05)
+mesh = SubResource("BoxMesh_top")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="WarmingCup1" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.51, 0.06)
+mesh = SubResource("CylinderMesh_warm_cup")
+material_override = SubResource("StandardMaterial3D_cream")
+
+[node name="WarmingCup2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.51, 0.06)
+mesh = SubResource("CylinderMesh_warm_cup")
+material_override = SubResource("StandardMaterial3D_cream")
+
+[node name="WarmingCup3" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.51, 0.06)
+mesh = SubResource("CylinderMesh_warm_cup")
+material_override = SubResource("StandardMaterial3D_cream")
+
+[node name="WarmingCup4" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.51, 0.06)
+mesh = SubResource("CylinderMesh_warm_cup")
+material_override = SubResource("StandardMaterial3D_cream")
+
+[node name="GroupHead" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.25, -0.12)
+mesh = SubResource("CylinderMesh_group")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="Basket" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.215, -0.12)
+mesh = SubResource("CylinderMesh_basket")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="Portafilter" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -0.1, 0.215, -0.2)
+mesh = SubResource("BoxMesh_porta")
+material_override = SubResource("StandardMaterial3D_black")
+
+[node name="Gauge" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.05, 0.36, -0.092)
+mesh = SubResource("CylinderMesh_gauge")
+material_override = SubResource("StandardMaterial3D_cream")
+
+[node name="Needle" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0.05, 0.37, -0.1)
+mesh = SubResource("BoxMesh_needle")
+material_override = SubResource("StandardMaterial3D_black")
+
+[node name="Wand" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.990268, -0.139173, 0, 0.137059, 0.975224, -0.173648, 0.0241672, 0.171958, 0.984808, 0.2, 0.15, -0.12)
+mesh = SubResource("CylinderMesh_wand")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="Knob" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.36, -0.1)
+mesh = SubResource("SphereMesh_knob")
+material_override = SubResource("StandardMaterial3D_black")
+
+[node name="Tray" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.065, -0.1)
+mesh = SubResource("BoxMesh_tray")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="DripTray" parent="." instance=ExtResource("2_placements")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.075, -0.1)
+accepts = 1
+station = &"drip_tray"
+show_coaster = false
+place_suffix = "on the drip tray"
+
+[node name="SteamSpot" parent="." instance=ExtResource("2_placements")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.065, -0.12)
+accepts = 32
+station = &"steam_wand"
+coaster_color = Color(0.227451, 0.227451, 0.227451, 1)
+place_suffix = "under the steam wand"
+
+[node name="PitcherRest" parent="." instance=ExtResource("2_placements")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0, -0.05)
+accepts = 33
+coaster_color = Color(0.168627, 0.168627, 0.168627, 1)
+
+[node name="MilkPitcher" parent="PitcherRest" instance=ExtResource("3_milkpitche")]
+save_id = &"milk_pitcher"
+
+[node name="Stream" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.2, -0.12)
+emitting = false
+amount = 10
+lifetime = 0.2
+mesh = SubResource("SphereMesh_Stream_drop")
+material_override = SubResource("StandardMaterial3D_Stream_mat")
+direction = Vector3(0, -1, 0)
+spread = 4
+initial_velocity_min = 0.12
+initial_velocity_max = 0.15
+gravity = Vector3(0, -2, 0)
+
+[node name="ShotRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+visible = false
+mesh = SubResource("QuadMesh_ShotRing_quad")
+script = ExtResource("4_progressri")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+visibility_range_end = 4.5
+billboard = 1
+modulate = Color(1, 0.972549, 0.92549, 1)
+outline_modulate = Color(0.17, 0.11, 0.07, 1)
+pixel_size = 0.0012
+font_size = 40
+outline_size = 12
+text = ""

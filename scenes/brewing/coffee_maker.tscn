@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/brewing/coffee_maker.gd" id="1_coffeemake"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/placement_spot.tscn" id="2_placements"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/carafe.tscn" id="3_carafe"]
+[ext_resource type="Script" path="res://scenes/brewing/progress_ring.gd" id="4_progressri"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
+size = Vector3(0.3, 0.42, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.168627, 0.168627, 0.168627, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
+albedo_color = Color(0.658824, 0.282353, 0.164706, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plate"]
+albedo_color = Color(0.227451, 0.227451, 0.227451, 1)
+metallic = 0.4
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+size = Vector3(0.28, 0.03, 0.3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tower"]
+size = Vector3(0.28, 0.4, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hood"]
+size = Vector3(0.28, 0.08, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stripe"]
+size = Vector3(0.282, 0.02, 0.222)
+
+[sub_resource type="SphereMesh" id="SphereMesh_button"]
+radius = 0.012
+height = 0.024
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_plate"]
+top_radius = 0.085
+bottom_radius = 0.085
+height = 0.01
+radial_segments = 18
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_Drip_drop"]
+radius = 0.008
+height = 0.016
+radial_segments = 6
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_Drip_mat"]
+albedo_color = Color(0.290196, 0.172549, 0.101961, 1)
+roughness = 0.2
+
+[sub_resource type="QuadMesh" id="QuadMesh_BrewRing_quad"]
+size = Vector2(0.13, 0.13)
+
+[node name="CoffeeMaker" type="Area3D"]
+script = ExtResource("1_coffeemake")
+prompt_text = "Coffee Maker"
+highlight_root = NodePath("Body")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0.05)
+shape = SubResource("BoxShape3D_reach")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Base" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -0.01)
+mesh = SubResource("BoxMesh_base")
+material_override = SubResource("StandardMaterial3D_body")
+
+[node name="Tower" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.1)
+mesh = SubResource("BoxMesh_tower")
+material_override = SubResource("StandardMaterial3D_body")
+
+[node name="Hood" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.01)
+mesh = SubResource("BoxMesh_hood")
+material_override = SubResource("StandardMaterial3D_body")
+
+[node name="Stripe" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.01)
+mesh = SubResource("BoxMesh_stripe")
+material_override = SubResource("StandardMaterial3D_accent")
+
+[node name="Button" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.36, -0.1)
+mesh = SubResource("SphereMesh_button")
+material_override = SubResource("StandardMaterial3D_accent")
+
+[node name="Plate" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, -0.04)
+mesh = SubResource("CylinderMesh_plate")
+material_override = SubResource("StandardMaterial3D_plate")
+
+[node name="WarmingPlate" parent="." instance=ExtResource("2_placements")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.04)
+accepts = 16
+station = &"warming_plate"
+show_coaster = false
+place_suffix = "on the warming plate"
+
+[node name="CoffeePot" parent="WarmingPlate" instance=ExtResource("3_carafe")]
+save_id = &"coffee_pot"
+
+[node name="Drip" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -0.04)
+emitting = false
+amount = 8
+lifetime = 0.35
+mesh = SubResource("SphereMesh_Drip_drop")
+material_override = SubResource("StandardMaterial3D_Drip_mat")
+direction = Vector3(0, -1, 0)
+spread = 4
+initial_velocity_min = 0.16
+initial_velocity_max = 0.2
+gravity = Vector3(0, -2, 0)
+
+[node name="BrewRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+visible = false
+mesh = SubResource("QuadMesh_BrewRing_quad")
+script = ExtResource("4_progressri")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+visibility_range_end = 4.5
+billboard = 1
+modulate = Color(1, 0.972549, 0.92549, 1)
+outline_modulate = Color(0.17, 0.11, 0.07, 1)
+pixel_size = 0.0012
+font_size = 40
+outline_size = 12
+text = ""

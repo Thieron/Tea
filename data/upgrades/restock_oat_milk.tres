@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_oat_milk"
+display_name = "Oat Milk"
+description = "10 more oat milk."
+category = 0
+price = 10
+swatch_color = Color(0.913725, 0.862745, 0.752941, 1)
+sort_order = 14
+stock_item_id = &"oat_milk"
+stock_amount = 10
+requires_upgrade_id = &"fridge"

@@ -1,0 +1,1203 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/player/character_model.gd" id="1_characterm"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_0"]
+radius = 0.088
+height = 0.4
+radial_segments = 14
+rings = 5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_1"]
+radius = 0.08
+height = 0.42
+radial_segments = 14
+rings = 5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_2"]
+radius = 0.066
+height = 0.42
+radial_segments = 14
+rings = 5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_3"]
+radius = 0.07
+height = 0.26
+radial_segments = 14
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_4"]
+radius = 0.2
+height = 0.4
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_5"]
+radius = 0.205
+height = 0.62
+radial_segments = 14
+rings = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_6"]
+top_radius = 0.212
+bottom_radius = 0.212
+height = 0.06
+radial_segments = 20
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_torus_7"]
+inner_radius = 0.07
+outer_radius = 0.1
+rings = 24
+ring_segments = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_8"]
+radius = 0.15
+height = 0.3
+radial_segments = 16
+rings = 8
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_9"]
+size = Vector3(0.22, 0.11, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_10"]
+size = Vector3(0.012, 0.14, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_11"]
+size = Vector3(0.07, 0.035, 0.02)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_12"]
+radius = 0.012
+height = 0.024
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_13"]
+size = Vector3(0.26, 0.24, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_14"]
+size = Vector3(0.4, 0.44, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_15"]
+top_radius = 0.214
+bottom_radius = 0.214
+height = 0.035
+radial_segments = 20
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_16"]
+size = Vector3(0.025, 0.2, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_17"]
+size = Vector3(0.16, 0.08, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_18"]
+size = Vector3(0.4, 0.32, 0.02)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_19"]
+top_radius = 0.2
+bottom_radius = 0.3
+height = 0.34
+radial_segments = 20
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_20"]
+radius = 0.066
+height = 0.3
+radial_segments = 14
+rings = 5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_21"]
+radius = 0.06
+height = 0.3
+radial_segments = 14
+rings = 5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_22"]
+radius = 0.052
+height = 0.3
+radial_segments = 14
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_23"]
+radius = 0.062
+height = 0.124
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_24"]
+top_radius = 0.06
+bottom_radius = 0.065
+height = 0.1
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_25"]
+radius = 0.22
+height = 0.44
+radial_segments = 24
+rings = 12
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_26"]
+radius = 0.045
+height = 0.09
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_27"]
+radius = 0.024
+height = 0.048
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_28"]
+radius = 0.032
+height = 0.064
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_29"]
+radius = 0.009
+height = 0.018
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_30"]
+radius = 0.042
+height = 0.084
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_31"]
+radius = 0.025
+height = 0.05
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_32"]
+radius = 0.008
+height = 0.016
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_33"]
+size = Vector3(0.036, 0.01, 0.01)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_34"]
+radius = 0.03
+height = 0.06
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_35"]
+size = Vector3(0.06, 0.008, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_36"]
+size = Vector3(0.052, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_37"]
+size = Vector3(0.03, 0.009, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_38"]
+size = Vector3(0.022, 0.009, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_39"]
+size = Vector3(0.05, 0.01, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_40"]
+size = Vector3(0.036, 0.008, 0.01)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_41"]
+radius = 0.032
+height = 0.064
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_42"]
+radius = 0.006
+height = 0.012
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_43"]
+radius = 0.03
+height = 0.06
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_44"]
+radius = 0.2
+height = 0.4
+radial_segments = 20
+rings = 10
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_45"]
+radius = 0.035
+height = 0.07
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_46"]
+radius = 0.235
+height = 0.47
+radial_segments = 24
+rings = 12
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_47"]
+radius = 0.12
+height = 0.24
+radial_segments = 14
+rings = 7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_48"]
+radius = 0.09
+height = 0.32
+radial_segments = 14
+rings = 5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_49"]
+radius = 0.19
+height = 0.62
+radial_segments = 14
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_50"]
+radius = 0.04
+height = 0.08
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_caps_51"]
+radius = 0.06
+height = 0.36
+radial_segments = 14
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_52"]
+radius = 0.1
+height = 0.2
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_53"]
+radius = 0.08
+height = 0.16
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_54"]
+radius = 0.07
+height = 0.14
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_55"]
+radius = 0.08
+height = 0.16
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_56"]
+radius = 0.3
+height = 0.6
+radial_segments = 24
+rings = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_57"]
+top_radius = 0
+bottom_radius = 0.055
+height = 0.16
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_58"]
+radius = 0.226
+height = 0.452
+radial_segments = 24
+rings = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_torus_59"]
+inner_radius = 0.03
+outer_radius = 0.042
+rings = 24
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_60"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.004
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_61"]
+size = Vector3(0.05, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_62"]
+size = Vector3(0.012, 0.012, 0.21)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_63"]
+radius = 0.24
+height = 0.48
+radial_segments = 24
+rings = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_64"]
+top_radius = 0.247
+bottom_radius = 0.247
+height = 0.06
+radial_segments = 24
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_65"]
+radius = 0.06
+height = 0.12
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_66"]
+top_radius = 0.13
+bottom_radius = 0.13
+height = 0.015
+radial_segments = 20
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_67"]
+radius = 0.02
+height = 0.04
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_68"]
+radius = 0.025
+height = 0.05
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_69"]
+radius = 0.03
+height = 0.06
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_70"]
+radius = 0.05
+height = 0.1
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_sph_71"]
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_box_72"]
+size = Vector3(0.07, 0.025, 0.045)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cyl_73"]
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.045
+radial_segments = 16
+rings = 1
+
+[node name="CharacterModel" type="Node3D"]
+script = ExtResource("1_characterm")
+
+[node name="LeftLegPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.7, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="LeftLegPivot" groups=["pants"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("CapsuleMesh_caps_0")
+
+[node name="ShinPants" type="MeshInstance3D" parent="LeftLegPivot" groups=["pants"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("CapsuleMesh_caps_1")
+
+[node name="ShinSkin" type="MeshInstance3D" parent="LeftLegPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("CapsuleMesh_caps_2")
+visible = false
+
+[node name="Shoe" type="MeshInstance3D" parent="LeftLegPivot" groups=["shoes"]]
+transform = Transform3D(1.15, 0, 0, 0, 0, -0.75, 0, 1, 0, 0, -0.635, -0.04)
+mesh = SubResource("CapsuleMesh_caps_3")
+
+[node name="RightLegPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.7, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="RightLegPivot" groups=["pants"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("CapsuleMesh_caps_0")
+
+[node name="ShinPants" type="MeshInstance3D" parent="RightLegPivot" groups=["pants"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("CapsuleMesh_caps_1")
+
+[node name="ShinSkin" type="MeshInstance3D" parent="RightLegPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("CapsuleMesh_caps_2")
+visible = false
+
+[node name="Shoe" type="MeshInstance3D" parent="RightLegPivot" groups=["shoes"]]
+transform = Transform3D(1.15, 0, 0, 0, 0, -0.75, 0, 1, 0, 0, -0.635, -0.04)
+mesh = SubResource("CapsuleMesh_caps_3")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Hips" type="MeshInstance3D" parent="Body" groups=["pants"]]
+transform = Transform3D(1, 0, 0, 0, 0.62, 0, 0, 0, 0.86, 0, 0.74, 0)
+mesh = SubResource("SphereMesh_sph_4")
+
+[node name="Torso" type="MeshInstance3D" parent="Body" groups=["shirt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.82, 0, 1.02, 0)
+mesh = SubResource("CapsuleMesh_caps_5")
+
+[node name="Tops" type="Node3D" parent="Body"]
+
+[node name="Tee" type="Node3D" parent="Body/Tops"]
+
+[node name="Sweater" type="Node3D" parent="Body/Tops"]
+visible = false
+
+[node name="Hem" type="MeshInstance3D" parent="Body/Tops/Sweater" groups=["shirt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.84, 0, 0.76, 0)
+mesh = SubResource("CylinderMesh_cyl_6")
+
+[node name="Neck" type="MeshInstance3D" parent="Body/Tops/Sweater" groups=["shirt"]]
+transform = Transform3D(1, 0, 0, 0, 1.4, 0, 0, 0, 0.9, 0, 1.3, -0.005)
+mesh = SubResource("TorusMesh_torus_7")
+
+[node name="Hoodie" type="Node3D" parent="Body/Tops"]
+visible = false
+
+[node name="Hood" type="MeshInstance3D" parent="Body/Tops/Hoodie" groups=["shirt"]]
+transform = Transform3D(1.1, 0, 0, 0, 0.8, 0, 0, 0, 0.75, 0, 1.3, 0.13)
+mesh = SubResource("SphereMesh_sph_8")
+
+[node name="Pocket" type="MeshInstance3D" parent="Body/Tops/Hoodie" groups=["shirt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.172)
+mesh = SubResource("BoxMesh_box_9")
+
+[node name="LeftString" type="MeshInstance3D" parent="Body/Tops/Hoodie" groups=["collar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 1.18, -0.172)
+mesh = SubResource("BoxMesh_box_10")
+
+[node name="RightString" type="MeshInstance3D" parent="Body/Tops/Hoodie" groups=["collar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 1.18, -0.172)
+mesh = SubResource("BoxMesh_box_10")
+
+[node name="Collar" type="Node3D" parent="Body/Tops"]
+visible = false
+
+[node name="LeftPoint" type="MeshInstance3D" parent="Body/Tops/Collar" groups=["collar"]]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, -0.045, 1.29, -0.15)
+mesh = SubResource("BoxMesh_box_11")
+
+[node name="RightPoint" type="MeshInstance3D" parent="Body/Tops/Collar" groups=["collar"]]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0.045, 1.29, -0.15)
+mesh = SubResource("BoxMesh_box_11")
+
+[node name="Button1" type="MeshInstance3D" parent="Body/Tops/Collar" groups=["collar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.172)
+mesh = SubResource("SphereMesh_sph_12")
+
+[node name="Button2" type="MeshInstance3D" parent="Body/Tops/Collar" groups=["collar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, -0.172)
+mesh = SubResource("SphereMesh_sph_12")
+
+[node name="Button3" type="MeshInstance3D" parent="Body/Tops/Collar" groups=["collar"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, -0.172)
+mesh = SubResource("SphereMesh_sph_12")
+
+[node name="Aprons" type="Node3D" parent="Body"]
+
+[node name="Full" type="Node3D" parent="Body/Aprons"]
+
+[node name="Bib" type="MeshInstance3D" parent="Body/Aprons/Full" groups=["apron"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, -0.176)
+mesh = SubResource("BoxMesh_box_13")
+
+[node name="Skirt" type="MeshInstance3D" parent="Body/Aprons/Full" groups=["apron"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.186)
+mesh = SubResource("BoxMesh_box_14")
+
+[node name="Band" type="MeshInstance3D" parent="Body/Aprons/Full" groups=["apron"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.84, 0, 0.98, 0)
+mesh = SubResource("CylinderMesh_cyl_15")
+
+[node name="LeftStrap" type="MeshInstance3D" parent="Body/Aprons/Full" groups=["apron"]]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, -0.11, 1.28, -0.12)
+mesh = SubResource("BoxMesh_box_16")
+
+[node name="RightStrap" type="MeshInstance3D" parent="Body/Aprons/Full" groups=["apron"]]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0.11, 1.28, -0.12)
+mesh = SubResource("BoxMesh_box_16")
+
+[node name="Pocket" type="MeshInstance3D" parent="Body/Aprons/Full" groups=["apron"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, -0.198)
+mesh = SubResource("BoxMesh_box_17")
+
+[node name="Half" type="Node3D" parent="Body/Aprons"]
+visible = false
+
+[node name="Skirt" type="MeshInstance3D" parent="Body/Aprons/Half" groups=["apron"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, -0.186)
+mesh = SubResource("BoxMesh_box_18")
+
+[node name="Band" type="MeshInstance3D" parent="Body/Aprons/Half" groups=["apron"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.84, 0, 0.9, 0)
+mesh = SubResource("CylinderMesh_cyl_15")
+
+[node name="None" type="Node3D" parent="Body/Aprons"]
+visible = false
+
+[node name="Bottoms" type="Node3D" parent="Body"]
+
+[node name="Trousers" type="Node3D" parent="Body/Bottoms"]
+
+[node name="Shorts" type="Node3D" parent="Body/Bottoms"]
+visible = false
+
+[node name="Skirt" type="Node3D" parent="Body/Bottoms"]
+visible = false
+
+[node name="Skirt" type="MeshInstance3D" parent="Body/Bottoms/Skirt" groups=["pants"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9, 0, 0.6, 0)
+mesh = SubResource("CylinderMesh_cyl_19")
+
+[node name="LeftArmPivot" type="Node3D" parent="."]
+transform = Transform3D(0.994522, 0.104528, 0, -0.104528, 0.994522, 0, 0, 0, 1, -0.255, 1.25, 0)
+
+[node name="UpperArm" type="MeshInstance3D" parent="LeftArmPivot" groups=["shirt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("CapsuleMesh_caps_20")
+
+[node name="ForearmSleeve" type="MeshInstance3D" parent="LeftArmPivot" groups=["shirt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+mesh = SubResource("CapsuleMesh_caps_21")
+visible = false
+
+[node name="ForearmSkin" type="MeshInstance3D" parent="LeftArmPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+mesh = SubResource("CapsuleMesh_caps_22")
+
+[node name="Hand" type="MeshInstance3D" parent="LeftArmPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("SphereMesh_sph_23")
+
+[node name="RightArmPivot" type="Node3D" parent="."]
+transform = Transform3D(0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 0, 0, 1, 0.255, 1.25, 0)
+
+[node name="UpperArm" type="MeshInstance3D" parent="RightArmPivot" groups=["shirt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("CapsuleMesh_caps_20")
+
+[node name="ForearmSleeve" type="MeshInstance3D" parent="RightArmPivot" groups=["shirt"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+mesh = SubResource("CapsuleMesh_caps_21")
+visible = false
+
+[node name="ForearmSkin" type="MeshInstance3D" parent="RightArmPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, 0)
+mesh = SubResource("CapsuleMesh_caps_22")
+
+[node name="Hand" type="MeshInstance3D" parent="RightArmPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("SphereMesh_sph_23")
+
+[node name="HandAnchor" type="Marker3D" parent="RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.54, -0.04)
+
+[node name="HeadPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0)
+
+[node name="Neck" type="MeshInstance3D" parent="HeadPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_cyl_24")
+
+[node name="Head" type="MeshInstance3D" parent="HeadPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("SphereMesh_sph_25")
+
+[node name="LeftEar" type="MeshInstance3D" parent="HeadPivot" groups=["skin"]]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.212, 0.21, 0.01)
+mesh = SubResource("SphereMesh_sph_26")
+
+[node name="RightEar" type="MeshInstance3D" parent="HeadPivot" groups=["skin"]]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 0.8, 0.212, 0.21, 0.01)
+mesh = SubResource("SphereMesh_sph_26")
+
+[node name="Nose" type="MeshInstance3D" parent="HeadPivot" groups=["skin"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, -0.214)
+mesh = SubResource("SphereMesh_sph_27")
+
+[node name="Face" type="Node3D" parent="HeadPivot"]
+
+[node name="Eyes" type="Node3D" parent="HeadPivot/Face"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+
+[node name="Round" type="Node3D" parent="HeadPivot/Face/Eyes"]
+
+[node name="LeftEye" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Round" groups=["eyes"]]
+transform = Transform3D(0.85, 0, 0, 0, 1.15, 0, 0, 0, 0.6, -0.08, 0, -0.19)
+mesh = SubResource("SphereMesh_sph_28")
+
+[node name="RightEye" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Round" groups=["eyes"]]
+transform = Transform3D(0.85, 0, 0, 0, 1.15, 0, 0, 0, 0.6, 0.08, 0, -0.19)
+mesh = SubResource("SphereMesh_sph_28")
+
+[node name="LeftShine" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Round" groups=["eye_white"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.014, -0.207)
+mesh = SubResource("SphereMesh_sph_29")
+
+[node name="RightShine" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Round" groups=["eye_white"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.014, -0.207)
+mesh = SubResource("SphereMesh_sph_29")
+
+[node name="Wide" type="Node3D" parent="HeadPivot/Face/Eyes"]
+visible = false
+
+[node name="LeftWhite" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Wide" groups=["eye_white"]]
+transform = Transform3D(1, 0, 0, 0, 1.1, 0, 0, 0, 0.55, -0.08, 0, -0.184)
+mesh = SubResource("SphereMesh_sph_30")
+
+[node name="RightWhite" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Wide" groups=["eye_white"]]
+transform = Transform3D(1, 0, 0, 0, 1.1, 0, 0, 0, 0.55, 0.08, 0, -0.184)
+mesh = SubResource("SphereMesh_sph_30")
+
+[node name="LeftIris" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Wide" groups=["eyes"]]
+transform = Transform3D(1, 0, 0, 0, 1.1, 0, 0, 0, 0.6, -0.08, -0.004, -0.2)
+mesh = SubResource("SphereMesh_sph_31")
+
+[node name="RightIris" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Wide" groups=["eyes"]]
+transform = Transform3D(1, 0, 0, 0, 1.1, 0, 0, 0, 0.6, 0.08, -0.004, -0.2)
+mesh = SubResource("SphereMesh_sph_31")
+
+[node name="LeftShine" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Wide" groups=["eye_white"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.072, 0.009, -0.214)
+mesh = SubResource("SphereMesh_sph_32")
+
+[node name="RightShine" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Wide" groups=["eye_white"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 0.009, -0.214)
+mesh = SubResource("SphereMesh_sph_32")
+
+[node name="Happy" type="Node3D" parent="HeadPivot/Face/Eyes"]
+visible = false
+
+[node name="LeftArcA" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Happy" groups=["eyes"]]
+transform = Transform3D(0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0, 0, 1, -0.094, 0.004, -0.205)
+mesh = SubResource("BoxMesh_box_33")
+
+[node name="RightArcA" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Happy" groups=["eyes"]]
+transform = Transform3D(0.819152, -0.573576, 0, 0.573576, 0.819152, 0, 0, 0, 1, 0.094, 0.004, -0.205)
+mesh = SubResource("BoxMesh_box_33")
+
+[node name="LeftArcB" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Happy" groups=["eyes"]]
+transform = Transform3D(0.819152, -0.573576, 0, 0.573576, 0.819152, 0, 0, 0, 1, -0.066, 0.004, -0.207)
+mesh = SubResource("BoxMesh_box_33")
+
+[node name="RightArcB" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Happy" groups=["eyes"]]
+transform = Transform3D(0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0, 0, 1, 0.066, 0.004, -0.207)
+mesh = SubResource("BoxMesh_box_33")
+
+[node name="Sleepy" type="Node3D" parent="HeadPivot/Face/Eyes"]
+visible = false
+
+[node name="LeftEye" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Sleepy" groups=["eyes"]]
+transform = Transform3D(1, 0, 0, 0, 0.38, 0, 0, 0, 0.6, -0.08, -0.008, -0.192)
+mesh = SubResource("SphereMesh_sph_34")
+
+[node name="RightEye" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Sleepy" groups=["eyes"]]
+transform = Transform3D(1, 0, 0, 0, 0.38, 0, 0, 0, 0.6, 0.08, -0.008, -0.192)
+mesh = SubResource("SphereMesh_sph_34")
+
+[node name="LeftLid" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Sleepy" groups=["eyes"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.004, -0.205)
+mesh = SubResource("BoxMesh_box_35")
+
+[node name="RightLid" type="MeshInstance3D" parent="HeadPivot/Face/Eyes/Sleepy" groups=["eyes"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.004, -0.205)
+mesh = SubResource("BoxMesh_box_35")
+
+[node name="LeftBrow" type="MeshInstance3D" parent="HeadPivot/Face" groups=["hair"]]
+transform = Transform3D(0.990268, -0.139173, 0, 0.139173, 0.990268, 0, 0, 0, 1, -0.08, 0.285, -0.192)
+mesh = SubResource("BoxMesh_box_36")
+
+[node name="RightBrow" type="MeshInstance3D" parent="HeadPivot/Face" groups=["hair"]]
+transform = Transform3D(0.990268, 0.139173, 0, -0.139173, 0.990268, 0, 0, 0, 1, 0.08, 0.285, -0.192)
+mesh = SubResource("BoxMesh_box_36")
+
+[node name="Mouths" type="Node3D" parent="HeadPivot/Face"]
+
+[node name="Smile" type="Node3D" parent="HeadPivot/Face/Mouths"]
+
+[node name="Middle" type="MeshInstance3D" parent="HeadPivot/Face/Mouths/Smile" groups=["mouth"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, -0.2)
+mesh = SubResource("BoxMesh_box_37")
+
+[node name="LeftCorner" type="MeshInstance3D" parent="HeadPivot/Face/Mouths/Smile" groups=["mouth"]]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, -0.024, 0.124, -0.198)
+mesh = SubResource("BoxMesh_box_38")
+
+[node name="RightCorner" type="MeshInstance3D" parent="HeadPivot/Face/Mouths/Smile" groups=["mouth"]]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 0.024, 0.124, -0.198)
+mesh = SubResource("BoxMesh_box_38")
+
+[node name="Grin" type="Node3D" parent="HeadPivot/Face/Mouths"]
+visible = false
+
+[node name="Open" type="MeshInstance3D" parent="HeadPivot/Face/Mouths/Grin" groups=["mouth"]]
+transform = Transform3D(1.3, 0, 0, 0, 0.6, 0, 0, 0, 0.35, 0, 0.115, -0.195)
+mesh = SubResource("SphereMesh_sph_34")
+
+[node name="Teeth" type="MeshInstance3D" parent="HeadPivot/Face/Mouths/Grin" groups=["teeth"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.124, -0.203)
+mesh = SubResource("BoxMesh_box_39")
+
+[node name="Calm" type="Node3D" parent="HeadPivot/Face/Mouths"]
+visible = false
+
+[node name="Line" type="MeshInstance3D" parent="HeadPivot/Face/Mouths/Calm" groups=["mouth"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.118, -0.2)
+mesh = SubResource("BoxMesh_box_40")
+
+[node name="Cheeks" type="Node3D" parent="HeadPivot/Face"]
+
+[node name="Blush" type="Node3D" parent="HeadPivot/Face/Cheeks"]
+
+[node name="LeftBlush" type="MeshInstance3D" parent="HeadPivot/Face/Cheeks/Blush" groups=["blush"]]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 0.4, -0.135, 0.16, -0.16)
+mesh = SubResource("SphereMesh_sph_41")
+
+[node name="RightBlush" type="MeshInstance3D" parent="HeadPivot/Face/Cheeks/Blush" groups=["blush"]]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 0.4, 0.135, 0.16, -0.16)
+mesh = SubResource("SphereMesh_sph_41")
+
+[node name="Freckles" type="Node3D" parent="HeadPivot/Face/Cheeks"]
+visible = false
+
+[node name="LeftDot1" type="MeshInstance3D" parent="HeadPivot/Face/Cheeks/Freckles" groups=["freckles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.175, -0.183)
+mesh = SubResource("SphereMesh_sph_42")
+
+[node name="RightDot1" type="MeshInstance3D" parent="HeadPivot/Face/Cheeks/Freckles" groups=["freckles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.175, -0.183)
+mesh = SubResource("SphereMesh_sph_42")
+
+[node name="LeftDot2" type="MeshInstance3D" parent="HeadPivot/Face/Cheeks/Freckles" groups=["freckles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.137, 0.163, -0.168)
+mesh = SubResource("SphereMesh_sph_42")
+
+[node name="RightDot2" type="MeshInstance3D" parent="HeadPivot/Face/Cheeks/Freckles" groups=["freckles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.137, 0.163, -0.168)
+mesh = SubResource("SphereMesh_sph_42")
+
+[node name="LeftDot3" type="MeshInstance3D" parent="HeadPivot/Face/Cheeks/Freckles" groups=["freckles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.105, 0.163, -0.19)
+mesh = SubResource("SphereMesh_sph_42")
+
+[node name="RightDot3" type="MeshInstance3D" parent="HeadPivot/Face/Cheeks/Freckles" groups=["freckles"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105, 0.163, -0.19)
+mesh = SubResource("SphereMesh_sph_42")
+
+[node name="None" type="Node3D" parent="HeadPivot/Face/Cheeks"]
+visible = false
+
+[node name="FacialHair" type="Node3D" parent="HeadPivot"]
+
+[node name="None" type="Node3D" parent="HeadPivot/FacialHair"]
+
+[node name="Mustache" type="Node3D" parent="HeadPivot/FacialHair"]
+visible = false
+
+[node name="LeftHalf" type="MeshInstance3D" parent="HeadPivot/FacialHair/Mustache" groups=["hair"]]
+transform = Transform3D(1.27159, 0.103956, 0, -0.270285, 0.489074, 0, 0, 0, 0.5, -0.025, 0.148, -0.2)
+mesh = SubResource("SphereMesh_sph_43")
+
+[node name="RightHalf" type="MeshInstance3D" parent="HeadPivot/FacialHair/Mustache" groups=["hair"]]
+transform = Transform3D(1.27159, -0.103956, 0, 0.270285, 0.489074, 0, 0, 0, 0.5, 0.025, 0.148, -0.2)
+mesh = SubResource("SphereMesh_sph_43")
+
+[node name="Beard" type="Node3D" parent="HeadPivot/FacialHair"]
+visible = false
+
+[node name="Beard" type="MeshInstance3D" parent="HeadPivot/FacialHair/Beard" groups=["hair"]]
+transform = Transform3D(1.06, 0, 0, 0, 0.62, 0, 0, 0, 0.92, 0, 0.11, -0.035)
+mesh = SubResource("SphereMesh_sph_44")
+
+[node name="LeftHalf" type="MeshInstance3D" parent="HeadPivot/FacialHair/Beard" groups=["hair"]]
+transform = Transform3D(1.27159, 0.103956, 0, -0.270285, 0.489074, 0, 0, 0, 0.5, -0.025, 0.15, -0.205)
+mesh = SubResource("SphereMesh_sph_43")
+
+[node name="RightHalf" type="MeshInstance3D" parent="HeadPivot/FacialHair/Beard" groups=["hair"]]
+transform = Transform3D(1.27159, -0.103956, 0, 0.270285, 0.489074, 0, 0, 0, 0.5, 0.025, 0.15, -0.205)
+mesh = SubResource("SphereMesh_sph_43")
+
+[node name="Goatee" type="Node3D" parent="HeadPivot/FacialHair"]
+visible = false
+
+[node name="Tuft" type="MeshInstance3D" parent="HeadPivot/FacialHair/Goatee" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1.2, 0, 0, 0, 0.7, 0, 0.068, -0.19)
+mesh = SubResource("SphereMesh_sph_45")
+
+[node name="Hair" type="Node3D" parent="HeadPivot"]
+
+[node name="Short" type="Node3D" parent="HeadPivot/Hair"]
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/Short" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.045)
+mesh = SubResource("SphereMesh_sph_46")
+
+[node name="Fringe" type="MeshInstance3D" parent="HeadPivot/Hair/Short" groups=["hair"]]
+transform = Transform3D(1.47721, 0.0955065, 0, -0.260472, 0.541644, 0, 0, 0, 0.7, 0.05, 0.37, -0.13)
+mesh = SubResource("SphereMesh_sph_47")
+
+[node name="Bob" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/Bob" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.045)
+mesh = SubResource("SphereMesh_sph_46")
+
+[node name="Fringe" type="MeshInstance3D" parent="HeadPivot/Hair/Bob" groups=["hair"]]
+transform = Transform3D(1.47721, 0.0955065, 0, -0.260472, 0.541644, 0, 0, 0, 0.7, 0.05, 0.37, -0.13)
+mesh = SubResource("SphereMesh_sph_47")
+
+[node name="LeftSide" type="MeshInstance3D" parent="HeadPivot/Hair/Bob" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.17, 0.04)
+mesh = SubResource("CapsuleMesh_caps_48")
+
+[node name="RightSide" type="MeshInstance3D" parent="HeadPivot/Hair/Bob" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.17, 0.04)
+mesh = SubResource("CapsuleMesh_caps_48")
+
+[node name="Back" type="MeshInstance3D" parent="HeadPivot/Hair/Bob" groups=["hair"]]
+transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 0.7, 0, 0.16, 0.09)
+mesh = SubResource("SphereMesh_sph_4")
+
+[node name="Long" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/Long" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.045)
+mesh = SubResource("SphereMesh_sph_46")
+
+[node name="Fringe" type="MeshInstance3D" parent="HeadPivot/Hair/Long" groups=["hair"]]
+transform = Transform3D(1.47721, 0.0955065, 0, -0.260472, 0.541644, 0, 0, 0, 0.7, 0.05, 0.37, -0.13)
+mesh = SubResource("SphereMesh_sph_47")
+
+[node name="Back" type="MeshInstance3D" parent="HeadPivot/Hair/Long" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0.05, 0.11)
+mesh = SubResource("CapsuleMesh_caps_49")
+
+[node name="Ponytail" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/Ponytail" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.045)
+mesh = SubResource("SphereMesh_sph_46")
+
+[node name="Tie" type="MeshInstance3D" parent="HeadPivot/Hair/Ponytail" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.24)
+mesh = SubResource("SphereMesh_sph_50")
+
+[node name="Tail" type="MeshInstance3D" parent="HeadPivot/Hair/Ponytail" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0.1, 0.28)
+mesh = SubResource("CapsuleMesh_caps_51")
+
+[node name="Bun" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/Bun" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.045)
+mesh = SubResource("SphereMesh_sph_46")
+
+[node name="BunBall" type="MeshInstance3D" parent="HeadPivot/Hair/Bun" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0.08)
+mesh = SubResource("SphereMesh_sph_52")
+
+[node name="TwinBuns" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/TwinBuns" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.045)
+mesh = SubResource("SphereMesh_sph_46")
+
+[node name="Fringe" type="MeshInstance3D" parent="HeadPivot/Hair/TwinBuns" groups=["hair"]]
+transform = Transform3D(1.47721, 0.0955065, 0, -0.260472, 0.541644, 0, 0, 0, 0.7, 0.05, 0.37, -0.13)
+mesh = SubResource("SphereMesh_sph_47")
+
+[node name="LeftBun" type="MeshInstance3D" parent="HeadPivot/Hair/TwinBuns" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.42, 0.06)
+mesh = SubResource("SphereMesh_sph_53")
+
+[node name="RightBun" type="MeshInstance3D" parent="HeadPivot/Hair/TwinBuns" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.42, 0.06)
+mesh = SubResource("SphereMesh_sph_53")
+
+[node name="Curly" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.045)
+mesh = SubResource("SphereMesh_sph_46")
+
+[node name="Curl1" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.3, 0.045)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl2" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.173205, 0.3, 0.145)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl3" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.3, 0.218205)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl4" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.245)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl5" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.3, 0.218205)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl6" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.173205, 0.3, 0.145)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl7" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.3, 0.045)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl8" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.173205, 0.4, -0.055)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl9" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.4, -0.12)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl10" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.12)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl11" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.4, -0.12)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="Curl12" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.173205, 0.4, -0.055)
+mesh = SubResource("SphereMesh_sph_54")
+
+[node name="CurlTop" type="MeshInstance3D" parent="HeadPivot/Hair/Curly" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0.02)
+mesh = SubResource("SphereMesh_sph_55")
+
+[node name="Afro" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Puff" type="MeshInstance3D" parent="HeadPivot/Hair/Afro" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0.1)
+mesh = SubResource("SphereMesh_sph_56")
+
+[node name="Spiky" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/Spiky" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0.045)
+mesh = SubResource("SphereMesh_sph_46")
+
+[node name="Spike1" type="MeshInstance3D" parent="HeadPivot/Hair/Spiky" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.05)
+mesh = SubResource("CylinderMesh_cyl_57")
+
+[node name="Spike2" type="MeshInstance3D" parent="HeadPivot/Hair/Spiky" groups=["hair"]]
+transform = Transform3D(0.819152, -0.573576, 0, 0.573576, 0.819152, 0, 0, 0, 1, -0.12, 0.45, 0)
+mesh = SubResource("CylinderMesh_cyl_57")
+
+[node name="Spike3" type="MeshInstance3D" parent="HeadPivot/Hair/Spiky" groups=["hair"]]
+transform = Transform3D(0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0, 0, 1, 0.12, 0.45, 0)
+mesh = SubResource("CylinderMesh_cyl_57")
+
+[node name="Spike4" type="MeshInstance3D" parent="HeadPivot/Hair/Spiky" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 0.819152, -0.573576, 0, 0.573576, 0.819152, 0, 0.45, 0.17)
+mesh = SubResource("CylinderMesh_cyl_57")
+
+[node name="Spike5" type="MeshInstance3D" parent="HeadPivot/Hair/Spiky" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 0.46, -0.08)
+mesh = SubResource("CylinderMesh_cyl_57")
+
+[node name="Spike6" type="MeshInstance3D" parent="HeadPivot/Hair/Spiky" groups=["hair"]]
+transform = Transform3D(0.866025, -0.5, 0, 0.433013, 0.75, -0.5, 0.25, 0.433013, 0.866025, -0.1, 0.42, 0.15)
+mesh = SubResource("CylinderMesh_cyl_57")
+
+[node name="Spike7" type="MeshInstance3D" parent="HeadPivot/Hair/Spiky" groups=["hair"]]
+transform = Transform3D(0.866025, 0.5, 0, -0.433013, 0.75, -0.5, -0.25, 0.433013, 0.866025, 0.1, 0.42, 0.15)
+mesh = SubResource("CylinderMesh_cyl_57")
+
+[node name="Buzz" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Cap" type="MeshInstance3D" parent="HeadPivot/Hair/Buzz" groups=["hair"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, 0.012)
+mesh = SubResource("SphereMesh_sph_58")
+
+[node name="Bald" type="Node3D" parent="HeadPivot/Hair"]
+visible = false
+
+[node name="Accessories" type="Node3D" parent="HeadPivot"]
+
+[node name="None" type="Node3D" parent="HeadPivot/Accessories"]
+
+[node name="Glasses" type="Node3D" parent="HeadPivot/Accessories"]
+visible = false
+
+[node name="LeftRim" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.08, 0.23, -0.225)
+mesh = SubResource("TorusMesh_torus_59")
+
+[node name="RightRim" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.08, 0.23, -0.225)
+mesh = SubResource("TorusMesh_torus_59")
+
+[node name="LeftLens" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["lens"]]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.08, 0.23, -0.225)
+mesh = SubResource("CylinderMesh_cyl_60")
+
+[node name="RightLens" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["lens"]]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.08, 0.23, -0.225)
+mesh = SubResource("CylinderMesh_cyl_60")
+
+[node name="Bridge" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.235, -0.228)
+mesh = SubResource("BoxMesh_box_61")
+
+[node name="LeftHinge" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.142, 0.235, -0.222)
+mesh = SubResource("BoxMesh_box_61")
+
+[node name="RightHinge" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.142, 0.235, -0.222)
+mesh = SubResource("BoxMesh_box_61")
+
+[node name="LeftTemple" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.235, -0.115)
+mesh = SubResource("BoxMesh_box_62")
+
+[node name="RightTemple" type="MeshInstance3D" parent="HeadPivot/Accessories/Glasses" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.235, -0.115)
+mesh = SubResource("BoxMesh_box_62")
+
+[node name="Beanie" type="Node3D" parent="HeadPivot/Accessories"]
+visible = false
+
+[node name="Dome" type="MeshInstance3D" parent="HeadPivot/Accessories/Beanie" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.035)
+mesh = SubResource("SphereMesh_sph_63")
+
+[node name="Band" type="MeshInstance3D" parent="HeadPivot/Accessories/Beanie" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.335, 0.035)
+mesh = SubResource("CylinderMesh_cyl_64")
+
+[node name="PomPom" type="MeshInstance3D" parent="HeadPivot/Accessories/Beanie" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0.035)
+mesh = SubResource("SphereMesh_sph_65")
+
+[node name="Cap" type="Node3D" parent="HeadPivot/Accessories"]
+visible = false
+
+[node name="Dome" type="MeshInstance3D" parent="HeadPivot/Accessories/Cap" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 0.85, 0, 0, 0, 1, 0, 0.3, 0.03)
+mesh = SubResource("SphereMesh_sph_63")
+
+[node name="Brim" type="MeshInstance3D" parent="HeadPivot/Accessories/Cap" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.9, 0, 0.33, -0.2)
+mesh = SubResource("CylinderMesh_cyl_66")
+
+[node name="Button" type="MeshInstance3D" parent="HeadPivot/Accessories/Cap" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.505, 0.03)
+mesh = SubResource("SphereMesh_sph_67")
+
+[node name="Flower" type="Node3D" parent="HeadPivot/Accessories"]
+visible = false
+
+[node name="Center" type="MeshInstance3D" parent="HeadPivot/Accessories/Flower" groups=["flower_center"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0.34, -0.06)
+mesh = SubResource("SphereMesh_sph_68")
+
+[node name="Petal1" type="MeshInstance3D" parent="HeadPivot/Accessories/Flower" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.385, -0.06)
+mesh = SubResource("SphereMesh_sph_69")
+
+[node name="Petal2" type="MeshInstance3D" parent="HeadPivot/Accessories/Flower" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.353906, -0.0172025)
+mesh = SubResource("SphereMesh_sph_69")
+
+[node name="Petal3" type="MeshInstance3D" parent="HeadPivot/Accessories/Flower" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.303594, -0.0335497)
+mesh = SubResource("SphereMesh_sph_69")
+
+[node name="Petal4" type="MeshInstance3D" parent="HeadPivot/Accessories/Flower" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.303594, -0.0864503)
+mesh = SubResource("SphereMesh_sph_69")
+
+[node name="Petal5" type="MeshInstance3D" parent="HeadPivot/Accessories/Flower" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.215, 0.353906, -0.102798)
+mesh = SubResource("SphereMesh_sph_69")
+
+[node name="Bow" type="Node3D" parent="HeadPivot/Accessories"]
+visible = false
+
+[node name="LoopA" type="MeshInstance3D" parent="HeadPivot/Accessories/Bow" groups=["accessory"]]
+transform = Transform3D(0.939693, -0.239414, 0, 0.34202, 0.657785, 0, 0, 0, 0.4, 0.08, 0.45, 0.02)
+mesh = SubResource("SphereMesh_sph_70")
+
+[node name="LoopB" type="MeshInstance3D" parent="HeadPivot/Accessories/Bow" groups=["accessory"]]
+transform = Transform3D(0.939693, 0.239414, 0, -0.34202, 0.657785, 0, 0, 0, 0.4, 0.17, 0.45, 0.02)
+mesh = SubResource("SphereMesh_sph_70")
+
+[node name="Knot" type="MeshInstance3D" parent="HeadPivot/Accessories/Bow" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.45, 0.02)
+mesh = SubResource("SphereMesh_sph_71")
+
+[node name="Headphones" type="Node3D" parent="HeadPivot/Accessories"]
+visible = false
+
+[node name="Band1" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(0.258819, 0.965926, 0, -0.965926, 0.258819, 0, 0, 0, 1, 0.246311, 0.285999, 0.02)
+mesh = SubResource("BoxMesh_box_72")
+
+[node name="Band2" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0, 0, 1, 0.195341, 0.383911, 0.02)
+mesh = SubResource("BoxMesh_box_72")
+
+[node name="Band3" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0, 1, 0.107768, 0.451108, 0.02)
+mesh = SubResource("BoxMesh_box_72")
+
+[node name="Band4" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0.02)
+mesh = SubResource("BoxMesh_box_72")
+
+[node name="Band5" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, -0.107768, 0.451108, 0.02)
+mesh = SubResource("BoxMesh_box_72")
+
+[node name="Band6" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(0.642788, -0.766044, 0, 0.766044, 0.642788, 0, 0, 0, 1, -0.195341, 0.383911, 0.02)
+mesh = SubResource("BoxMesh_box_72")
+
+[node name="Band7" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(0.258819, -0.965926, 0, 0.965926, 0.258819, 0, 0, 0, 1, -0.246311, 0.285999, 0.02)
+mesh = SubResource("BoxMesh_box_72")
+
+[node name="LeftCup" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.235, 0.2, 0.01)
+mesh = SubResource("CylinderMesh_cyl_73")
+
+[node name="RightCup" type="MeshInstance3D" parent="HeadPivot/Accessories/Headphones" groups=["accessory"]]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.235, 0.2, 0.01)
+mesh = SubResource("CylinderMesh_cyl_73")

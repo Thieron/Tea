@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"decor_hanging_plants"
+display_name = "Hanging Plants"
+description = "Trailing pothos hanging over the bar."
+category = 2
+price = 80
+swatch_color = Color(0.5608, 0.6588, 0.4627, 1)
+sort_order = 21

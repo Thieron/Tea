@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"decor_tea_posters"
+display_name = "Tea Posters"
+description = "Two cheerful matcha and chai posters for the front wall."
+category = 2
+price = 45
+swatch_color = Color(0.560784, 0.658824, 0.462745, 1)
+sort_order = 24

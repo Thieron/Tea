@@ -1,0 +1,181 @@
+extends Node3D
+## The playable shop. Wires the pieces together: player <-> HUD, Esc menu, mirror ->
+## Character Creator, hours board -> Shop Hours panel, POS -> shop computer, orders -> toasts,
+## and the clock.
+##
+## Main runs even while the game is paused (process_mode = Always) so Esc still works;
+## the Player and TeaShop are set to Pausable in main.tscn.
+
+const MAIN_MENU_SCENE := "res://scenes/main/main_menu.tscn"
+
+@onready var player: Player = $Player
+@onready var hud: HUD = $UI/HUD
+@onready var creator: CharacterCreator = $UI/CharacterCreator
+@onready var hours_panel: ShopHoursPanel = $UI/ShopHoursPanel
+@onready var computer: ComputerDesktop = $UI/ComputerDesktop
+@onready var order_board: OrderBoard = $OrderBoard
+@onready var mirror: Mirror = $TeaShop/Mirror
+@onready var hours_board: HoursBoard = $TeaShop/Entrance/HoursBoard
+@onready var pos_interactable: Interactable = $TeaShop/FrontCounter/POSComputer/Interactable
+
+
+func _enter_tree() -> void:
+	# Normally the title screen has already loaded a save slot. Playing this scene straight from
+	# the editor (F6) loads the latest slot instead, before any shop node sets itself up.
+	GameManager.ensure_game_loaded()
+
+
+func _ready() -> void:
+	hud.player = player
+	hud.order_board = order_board
+	hud.resume_requested.connect(_resume)
+	hud.main_menu_requested.connect(_go_to_main_menu)
+	hud.quit_requested.connect(_quit)
+
+	mirror.customize_requested.connect(_open_creator)
+	creator.preview_changed.connect(player.character_model.apply_appearance)
+	creator.closed.connect(_on_creator_closed)
+	hours_board.hours_requested.connect(_open_hours_panel)
+	hours_panel.closed.connect(_on_hours_panel_closed)
+	pos_interactable.interacted.connect(_on_pos_used)
+	computer.closed.connect(_on_computer_closed)
+
+	order_board.order_added.connect(_on_order_added)
+	order_board.order_completed.connect(_on_order_completed)
+	order_board.wrong_item_served.connect(_on_wrong_item_served)
+	order_board.served_at_wrong_seat.connect(_on_served_at_wrong_seat)
+	order_board.needs_cooking.connect(_on_needs_cooking)
+
+	GameManager.cozy_gift_received.connect(_on_cozy_gift)
+	ShopClock.day_started.connect(_on_day_started)
+	ShopClock.shop_closed.connect(_on_shop_closed)
+	ShopClock.running = true
+	Audio.ambience_enabled = true
+
+	player.set_ui_mode(false)
+	if not ShopClock.opened_today:
+		hud.show_toast("Flip the sign on the door to OPEN to start Day %d." % ShopClock.day, 5.0)
+	else:
+		hud.show_toast("Welcome back to the shop!")
+
+
+func _exit_tree() -> void:
+	ShopClock.running = false
+	Audio.ambience_enabled = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("pause"):
+		return
+	get_viewport().set_input_as_handled()
+	if creator.visible:
+		creator.cancel()
+	elif hours_panel.visible:
+		hours_panel.close_panel()
+	elif computer.visible:
+		computer.close_panel()
+	elif hud.is_pause_menu_open():
+		_resume()
+	else:
+		_pause()
+
+
+# --- Menus ------------------------------------------------------------------
+
+func _pause() -> void:
+	get_tree().paused = true
+	player.set_ui_mode(true)
+	hud.show_pause_menu(true)
+
+
+func _resume() -> void:
+	get_tree().paused = false
+	hud.show_pause_menu(false)
+	player.set_ui_mode(false)
+
+
+func _open_creator() -> void:
+	player.set_ui_mode(true)
+	hud.set_gameplay_visible(false)
+	creator.open(false)  # No preview window: the real mirror is the preview.
+
+
+func _on_creator_closed(saved: bool) -> void:
+	hud.set_gameplay_visible(true)
+	player.set_ui_mode(false)
+	if saved:
+		hud.show_toast("Looking good!")
+
+
+func _open_hours_panel() -> void:
+	player.set_ui_mode(true)
+	hud.set_gameplay_visible(false)
+	hours_panel.open_panel()
+
+
+func _on_hours_panel_closed() -> void:
+	hud.set_gameplay_visible(true)
+	player.set_ui_mode(false)
+
+
+func _go_to_main_menu() -> void:
+	get_tree().paused = false
+	GameManager.save_game()
+	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+
+
+func _quit() -> void:
+	GameManager.save_game()
+	get_tree().quit()
+
+
+# --- Shop events ------------------------------------------------------------
+
+func _on_pos_used(_player: Player) -> void:
+	player.set_ui_mode(true)
+	hud.set_gameplay_visible(false)
+	computer.open_panel()
+
+
+func _on_computer_closed() -> void:
+	hud.set_gameplay_visible(true)
+	player.set_ui_mode(false)
+
+
+func _on_order_added(order: ShopOrder) -> void:
+	if order.is_practice:
+		hud.show_toast("Practice order: %s" % order.get_text())
+	else:
+		hud.show_toast("Seat %d would like %s" % [order.seat_index + 1, order.get_text()], 3.5)
+
+
+func _on_order_completed(_order: ShopOrder, cash: int, xp: int, mistakes: PackedStringArray) -> void:
+	if mistakes.is_empty():
+		hud.show_toast("Perfect!  +$%d  +%d XP" % [cash, xp])
+	else:
+		hud.show_toast("+$%d  +%d XP  (%s)" % [cash, xp, ", ".join(mistakes)], 3.5)
+
+
+func _on_served_at_wrong_seat(_item: Holdable, order: ShopOrder) -> void:
+	hud.show_toast("Close! That one's for seat %d." % (order.seat_index + 1), 3.0)
+
+
+func _on_wrong_item_served(item: Holdable) -> void:
+	hud.show_toast("Nobody ordered %s. Check the order list (top right)." % item.describe(), 3.5)
+
+
+func _on_needs_cooking(plate: Plate) -> void:
+	var where: String = FoodRecipe.prep_name(plate.food.prep).to_lower() if plate.food else "oven"
+	hud.show_toast("That needs cooking first: pop it in the %s." % where, 3.0)
+
+
+func _on_cozy_gift(item_id: StringName, amount: int) -> void:
+	hud.show_toast("A friendly neighbour dropped off %d %s!" % [amount, GameManager.item_display_name(item_id)], 3.5)
+
+
+func _on_day_started(day: int) -> void:
+	hud.show_toast("Good morning! Day %d begins. Open until %s." % [day, ShopClock.format_time(ShopClock.close_minute)], 4.0)
+
+
+func _on_shop_closed(day: int, summary: Dictionary) -> void:
+	hud.show_day_summary(day, summary)

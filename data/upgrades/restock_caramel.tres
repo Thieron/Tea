@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_caramel"
+display_name = "Caramel Syrup"
+description = "10 more caramel syrup."
+category = 0
+price = 8
+swatch_color = Color(0.780392, 0.513725, 0.227451, 1)
+sort_order = 13
+stock_item_id = &"caramel_syrup"
+stock_amount = 10
+requires_upgrade_id = &"syrup_station"

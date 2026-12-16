@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AddIn" format=3]
+
+[ext_resource type="Script" path="res://resources/add_in.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"cocoa"
+display_name = "Chocolate"
+description = "Rich cocoa for mochas and hot chocolate. Comes with the Espresso Machine."
+flag = 32
+color = Color(0.419608, 0.243137, 0.14902, 1)
+sort_order = 3
+unlocked_by_default = true
+xp_cost = 0
+required_upgrade_id = &"espresso_machine"

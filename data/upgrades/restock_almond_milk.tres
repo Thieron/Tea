@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_almond_milk"
+display_name = "Almond Milk"
+description = "10 more almond milk."
+category = 0
+price = 10
+swatch_color = Color(0.937255, 0.890196, 0.811765, 1)
+sort_order = 15
+stock_item_id = &"almond_milk"
+stock_amount = 10
+requires_upgrade_id = &"fridge"

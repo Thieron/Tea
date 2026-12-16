@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "building_window_dark"
+albedo_color = Color(0.231373, 0.290196, 0.333333, 1)
+roughness = 0.1
+metallic = 0.3

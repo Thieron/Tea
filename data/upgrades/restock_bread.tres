@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_bread"
+display_name = "Bread"
+description = "For toast and grilled cheese."
+category = 0
+price = 10
+swatch_color = Color(0.85098, 0.627451, 0.352941, 1)
+sort_order = 19
+stock_item_id = &"bread"
+stock_amount = 10
+requires_upgrade_id = &"stove"

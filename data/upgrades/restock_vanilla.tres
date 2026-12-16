@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_vanilla"
+display_name = "Vanilla Syrup"
+description = "10 more vanilla syrup."
+category = 0
+price = 8
+swatch_color = Color(0.94902, 0.87451, 0.627451, 1)
+sort_order = 12
+stock_item_id = &"vanilla_syrup"
+stock_amount = 10
+requires_upgrade_id = &"syrup_station"

@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/brewing/serving_spot.gd" id="1_servingspo"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
+size = Vector3(0.22, 0.08, 0.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_coaster"]
+top_radius = 0.085
+bottom_radius = 0.085
+height = 0.006
+radial_segments = 20
+rings = 1
+
+[node name="ServingSpot" type="Area3D"]
+script = ExtResource("1_servingspo")
+accepts = 1
+coaster_color = Color(0.65098, 0.827451, 0.847059, 1)
+place_suffix = "for the customer"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+shape = SubResource("BoxShape3D_reach")
+
+[node name="Coaster" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+mesh = SubResource("CylinderMesh_coaster")
+cast_shadow = 0

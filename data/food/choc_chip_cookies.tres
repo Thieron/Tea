@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FoodRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/food_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"choc_chip_cookies"
+display_name = "Choc Chip Cookies"
+description = "A little stack, warm from the oven."
+sort_order = 5
+unlocked_by_default = false
+xp_cost = 90
+required_upgrade_id = &"stove"
+base_price = 5
+max_tip = 3
+xp_reward = 12
+prep = 1
+shape = 3
+food_color = Color(0.788235, 0.541176, 0.290196, 1)
+accent_color = Color(0.290196, 0.172549, 0.101961, 1)
+raw_color = Color(0.937255, 0.85098, 0.690196, 1)
+ingredient_item_id = &"dough"
+cook_time = 7.0

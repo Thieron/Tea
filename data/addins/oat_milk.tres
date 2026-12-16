@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AddIn" format=3]
+
+[ext_resource type="Script" path="res://resources/add_in.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"oat_milk"
+display_name = "Oat Milk"
+description = "Creamy plant milk. Some customers will ask for it instead of milk. Kept in the fridge."
+flag = 64
+color = Color(0.913725, 0.862745, 0.752941, 1)
+sort_order = 4
+unlocked_by_default = false
+xp_cost = 50
+required_upgrade_id = &"fridge"

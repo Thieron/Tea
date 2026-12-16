@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"restock_sugar"
+display_name = "Sugar"
+description = "15 servings of sugar."
+category = 0
+price = 5
+swatch_color = Color(0.9843, 0.9725, 0.949, 1)
+sort_order = 3
+stock_item_id = &"sugar"
+stock_amount = 15

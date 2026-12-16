@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/hours_board.gd" id="1_hoursboard"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
+size = Vector3(0.75, 0.55, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
+albedo_color = Color(0.478431, 0.258824, 0.156863, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_slate"]
+albedo_color = Color(0.168627, 0.227451, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(0.72, 0.52, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_slate"]
+size = Vector3(0.66, 0.46, 0.012)
+
+[node name="HoursBoard" type="Area3D"]
+script = ExtResource("1_hoursboard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_reach")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_frame")
+material_override = SubResource("StandardMaterial3D_frame")
+
+[node name="Slate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.012)
+mesh = SubResource("BoxMesh_slate")
+material_override = SubResource("StandardMaterial3D_slate")
+
+[node name="Text" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+double_sided = false
+modulate = Color(0.945098, 0.92549, 0.886275, 1)
+pixel_size = 0.0011
+font_size = 44
+outline_size = 0
+text = "SHOP HOURS"

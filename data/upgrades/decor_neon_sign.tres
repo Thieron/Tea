@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"decor_neon_sign"
+display_name = "Neon Sign"
+description = "A soft pink 'tea time' sign that glows above the window."
+category = 2
+price = 110
+swatch_color = Color(1, 0.603922, 0.478431, 1)
+sort_order = 26

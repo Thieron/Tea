@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/brewing/ice_maker.gd" id="1_icemaker"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
+size = Vector3(0.6, 0.8, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
+albedo_color = Color(0.788235, 0.776471, 0.74902, 1)
+metallic = 0.8
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+albedo_color = Color(0.847059, 0.835294, 0.811765, 1)
+metallic = 0.7
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_charcoal"]
+albedo_color = Color(0.168627, 0.168627, 0.168627, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_inside"]
+albedo_color = Color(0.113725, 0.137255, 0.14902, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ice"]
+transparency = 1
+albedo_color = Color(0.85, 0.94, 0.97, 0.85)
+roughness = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_led"]
+albedo_color = Color(0.498039, 0.815686, 1, 1)
+emission_enabled = true
+emission = Color(0.498039, 0.815686, 1, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+size = Vector3(0.56, 0.74, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_opening"]
+size = Vector3(0.48, 0.38, 0.002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube"]
+size = Vector3(0.014, 0.014, 0.014)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+size = Vector3(0.5, 0.42, 0.018)
+
+[sub_resource type="BoxMesh" id="BoxMesh_handle"]
+size = Vector3(0.32, 0.025, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_grille"]
+size = Vector3(0.5, 0.12, 0.01)
+
+[sub_resource type="SphereMesh" id="SphereMesh_led"]
+radius = 0.008
+height = 0.016
+radial_segments = 8
+rings = 4
+
+[node name="IceMaker" type="Area3D"]
+script = ExtResource("1_icemaker")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.12)
+shape = SubResource("BoxShape3D_reach")
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0.01)
+mesh = SubResource("BoxMesh_panel")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="Opening" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0.021)
+mesh = SubResource("BoxMesh_opening")
+material_override = SubResource("StandardMaterial3D_inside")
+
+[node name="Ice1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -0.12, 0.4, 0.026)
+mesh = SubResource("BoxMesh_cube")
+material_override = SubResource("StandardMaterial3D_ice")
+
+[node name="Ice2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.87534, -0.0229402, 0.482963, 0.167731, 0.951251, -0.258819, -0.453482, 0.307563, 0.836516, -0.05, 0.39, 0.026)
+mesh = SubResource("BoxMesh_cube")
+material_override = SubResource("StandardMaterial3D_ice")
+
+[node name="Ice3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.567596, 0.33961, 0.75, 0.150384, 0.852869, -0.5, -0.809456, 0.396586, 0.433013, 0.03, 0.41, 0.026)
+mesh = SubResource("BoxMesh_cube")
+material_override = SubResource("StandardMaterial3D_ice")
+
+[node name="Ice4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.122788, 0.696364, 0.707107, 0.122788, 0.696364, -0.707107, -0.984808, 0.173648, 0, 0.1, 0.395, 0.026)
+mesh = SubResource("BoxMesh_cube")
+material_override = SubResource("StandardMaterial3D_ice")
+
+[node name="Ice5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.362168, 0.82543, 0.433013, 0.0868241, 0.492404, -0.866025, -0.92806, -0.276051, -0.25, -0.08, 0.42, 0.026)
+mesh = SubResource("BoxMesh_cube")
+material_override = SubResource("StandardMaterial3D_ice")
+
+[node name="Ice6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.769003, 0.626009, 0.12941, 0.0449435, 0.254887, -0.965926, -0.637663, -0.736984, -0.224144, 0.06, 0.43, 0.026)
+mesh = SubResource("BoxMesh_cube")
+material_override = SubResource("StandardMaterial3D_ice")
+
+[node name="DoorPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0.025)
+
+[node name="Door" type="MeshInstance3D" parent="DoorPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21, 0)
+mesh = SubResource("BoxMesh_door")
+material_override = SubResource("StandardMaterial3D_door")
+
+[node name="Handle" type="MeshInstance3D" parent="DoorPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, 0.02)
+mesh = SubResource("BoxMesh_handle")
+material_override = SubResource("StandardMaterial3D_charcoal")
+
+[node name="Grille" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0.022)
+mesh = SubResource("BoxMesh_grille")
+material_override = SubResource("StandardMaterial3D_charcoal")
+
+[node name="Led" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.7, 0.026)
+mesh = SubResource("SphereMesh_led")
+material_override = SubResource("StandardMaterial3D_led")
+
+[node name="Tag" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.7, 0.026)
+double_sided = false
+modulate = Color(0.227451, 0.227451, 0.227451, 1)
+pixel_size = 0.0008
+font_size = 32
+outline_size = 0
+text = "ICE"

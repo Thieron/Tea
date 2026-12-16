@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"matcha_frother"
+display_name = "Matcha Frother"
+description = "Whisks matcha silky smooth. Needed to unlock the Matcha Latte."
+category = 1
+price = 200
+swatch_color = Color(0.498, 0.651, 0.3137, 1)
+sort_order = 12

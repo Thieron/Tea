@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"tip_jar"
+display_name = "Tip Jar"
+description = "A little jar by the register. Every order leaves an extra $1."
+category = 1
+price = 70
+swatch_color = Color(0.945098, 0.92549, 0.886275, 1)
+sort_order = 38

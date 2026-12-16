@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_upgrade"]
+
+[resource]
+script = ExtResource("1_upgrade")
+id = &"decor_fairy_lights"
+display_name = "Fairy Lights"
+description = "A warm string of lights along the shelves."
+category = 2
+price = 120
+swatch_color = Color(1, 0.8314, 0.6039, 1)
+sort_order = 22

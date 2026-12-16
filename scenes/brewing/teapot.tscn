@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/brewing/teapot.gd" id="1_teapot"]
+[ext_resource type="PackedScene" path="res://scenes/brewing/steam.tscn" id="2_steam"]
+[ext_resource type="Script" path="res://scenes/brewing/progress_ring.gd" id="3_progressri"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_reach"]
+radius = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glaze"]
+albedo_color = Color(0.65098, 0.827451, 0.847059, 1)
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_knob"]
+albedo_color = Color(0.478431, 0.258824, 0.156863, 1)
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_body"]
+radius = 0.1
+height = 0.2
+radial_segments = 20
+rings = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lid"]
+top_radius = 0.035
+bottom_radius = 0.05
+height = 0.03
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_knob"]
+radius = 0.015
+height = 0.03
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spout"]
+top_radius = 0.011
+bottom_radius = 0.02
+height = 0.1
+radial_segments = 10
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_handle"]
+inner_radius = 0.03
+outer_radius = 0.04
+rings = 20
+ring_segments = 8
+
+[sub_resource type="QuadMesh" id="QuadMesh_SteepRing_quad"]
+size = Vector2(0.13, 0.13)
+
+[node name="Teapot" type="Area3D"]
+script = ExtResource("1_teapot")
+kind = 2
+item_name = "teapot"
+hold_offset = Vector3(0, -0.08, 0.02)
+hold_rotation_degrees = Vector3(0, -90, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("SphereShape3D_reach")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.85, 0, 0, 0, 1, 0, 0.085, 0)
+mesh = SubResource("SphereMesh_body")
+material_override = SubResource("StandardMaterial3D_glaze")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("CylinderMesh_lid")
+material_override = SubResource("StandardMaterial3D_glaze")
+
+[node name="Knob" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.192, 0)
+mesh = SubResource("SphereMesh_knob")
+material_override = SubResource("StandardMaterial3D_knob")
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1, -0.105, 0.11, 0)
+mesh = SubResource("CylinderMesh_spout")
+material_override = SubResource("StandardMaterial3D_glaze")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.1, 0.1, 0)
+mesh = SubResource("TorusMesh_handle")
+material_override = SubResource("StandardMaterial3D_glaze")
+
+[node name="SteepRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+visible = false
+mesh = SubResource("QuadMesh_SteepRing_quad")
+script = ExtResource("3_progressri")
+
+[node name="StatusLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+visibility_range_end = 4.5
+billboard = 1
+modulate = Color(1, 0.972549, 0.92549, 1)
+outline_modulate = Color(0.17, 0.11, 0.07, 1)
+pixel_size = 0.0012
+font_size = 40
+outline_size = 12
+text = ""
+
+[node name="Steam" parent="." instance=ExtResource("2_steam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 0.15, 0)

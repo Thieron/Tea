@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"chamomile"
+display_name = "Chamomile"
+description = "Gentle, apple-y flowers. Bedtime in a cup."
+tin_color = Color(0.9098, 0.7725, 0.2784, 1)
+brewed_color = Color(0.8902, 0.7608, 0.4196, 1)
+sort_order = 2
+unlocked_by_default = false
+xp_cost = 40
+allowed_temperatures = 1
+required_extras = 0
+optional_extras = 2
+steep_time = 10.0
+base_price = 6
+max_tip = 3
+xp_reward = 12

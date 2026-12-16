@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_coconut_milk"
+display_name = "Coconut Milk"
+description = "10 more coconut milk."
+category = 0
+price = 11
+swatch_color = Color(0.984314, 0.972549, 0.94902, 1)
+sort_order = 16
+stock_item_id = &"coconut_milk"
+stock_amount = 10
+requires_upgrade_id = &"fridge"

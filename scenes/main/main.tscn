@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scenes/shop/day_night_lighting.gd" id="2_daynightli"]
+[ext_resource type="StandardMaterial3D" path="res://materials/building_window_lit.tres" id="3_buildingwi"]
+[ext_resource type="StandardMaterial3D" path="res://materials/street_lamp_glow.tres" id="4_streetlamp"]
+[ext_resource type="Script" path="res://scenes/orders/order_board.gd" id="5_orderboard"]
+[ext_resource type="PackedScene" path="res://scenes/shop/tea_shop.tscn" id="6_teashop"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="7_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/character_creator.tscn" id="9_characterc"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_hours_panel.tscn" id="10_shophoursp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/computer_desktop.tscn" id="11_computerde"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_outside_sky"]
+sky_top_color = Color(0.498039, 0.690196, 0.862745, 1)
+sky_horizon_color = Color(0.847059, 0.905882, 0.933333, 1)
+ground_horizon_color = Color(0.721569, 0.643137, 0.54902, 1)
+ground_bottom_color = Color(0.352941, 0.290196, 0.235294, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_outside_sky")
+process_mode = 2
+radiance_size = 1
+
+[sub_resource type="Environment" id="Environment_cozy"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+reflected_light_source = 1
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.847059, 0.905882, 0.933333, 1)
+fog_density = 1
+fog_sun_scatter = 0
+fog_depth_begin = 26
+fog_depth_end = 56
+fog_depth_curve = 1.4
+fog_sky_affect = 0
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.862745, 0.705882, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 4
+tonemap_exposure = 1.05
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.012
+volumetric_fog_albedo = Color(1, 0.901961, 0.784314, 1)
+adjustment_enabled = true
+adjustment_saturation = 1.1
+
+[node name="Main" type="Node3D"]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cozy")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 6, 0)
+light_color = Color(1, 0.952941, 0.878431, 1)
+light_energy = 2
+light_angular_distance = 1
+shadow_enabled = true
+directional_shadow_max_distance = 30
+
+[node name="DayNightLighting" type="Node" parent="."]
+script = ExtResource("2_daynightli")
+sun_path = NodePath("../Sun")
+world_environment_path = NodePath("../WorldEnvironment")
+window_light_path = NodePath("../TeaShop/FillLights/WindowFill")
+lit_windows_material = ExtResource("3_buildingwi")
+street_lamp_material = ExtResource("4_streetlamp")
+
+[node name="OrderBoard" type="Node" parent="."]
+script = ExtResource("5_orderboard")
+
+[node name="TeaShop" parent="." instance=ExtResource("6_teashop")]
+process_mode = 1
+
+[node name="Player" parent="." instance=ExtResource("7_player")]
+process_mode = 1
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -2.85)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="UI" instance=ExtResource("8_hud")]
+
+[node name="CharacterCreator" parent="UI" instance=ExtResource("9_characterc")]
+visible = false
+
+[node name="ShopHoursPanel" parent="UI" instance=ExtResource("10_shophoursp")]
+visible = false
+
+[node name="ComputerDesktop" parent="UI" instance=ExtResource("11_computerde")]
+visible = false

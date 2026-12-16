@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"matcha_latte"
+display_name = "Matcha Latte"
+description = "Whisked matcha with milk. Needs the frother."
+tin_color = Color(0.498, 0.651, 0.3137, 1)
+brewed_color = Color(0.6157, 0.7451, 0.4157, 1)
+sort_order = 6
+unlocked_by_default = false
+xp_cost = 200
+required_upgrade_id = &"matcha_frother"
+allowed_temperatures = 3
+required_extras = 1
+optional_extras = 6
+steep_time = 5.0
+base_price = 12
+max_tip = 6
+xp_reward = 22

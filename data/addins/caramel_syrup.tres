@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AddIn" format=3]
+
+[ext_resource type="Script" path="res://resources/add_in.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"caramel_syrup"
+display_name = "Caramel"
+description = "A pump of caramel syrup. Customers may add it to coffee drinks."
+flag = 16
+color = Color(0.780392, 0.513725, 0.227451, 1)
+sort_order = 8
+unlocked_by_default = false
+xp_cost = 90
+required_upgrade_id = &"syrup_station"

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CoffeeRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/coffee_recipe.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"mocha"
+display_name = "Mocha"
+description = "A shot, chocolate and steamed milk. Iced: cold milk and ice."
+sort_order = 5
+unlocked_by_default = false
+xp_cost = 240
+required_upgrade_id = &"espresso_machine"
+allowed_temperatures = 3
+required_extras = 33
+optional_extras = 24
+base_price = 7
+max_tip = 5
+xp_reward = 20
+base = 2
+needs_water = false
+milk_style = 1
+drink_color = Color(0.478431, 0.290196, 0.188235, 1)

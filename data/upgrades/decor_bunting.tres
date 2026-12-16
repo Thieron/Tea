@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"decor_bunting"
+display_name = "Bunting"
+description = "Strings of little fabric flags across the ceiling."
+category = 2
+price = 40
+swatch_color = Color(0.94902, 0.788235, 0.298039, 1)
+sort_order = 28

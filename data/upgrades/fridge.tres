@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"fridge"
+display_name = "Display Fridge"
+description = "A glass-door fridge for cakes and plant milks. Puts Cheesecake on the menu. Comes with 8 desserts."
+category = 1
+price = 180
+swatch_color = Color(0.65098, 0.827451, 0.847059, 1)
+sort_order = 33
+bonus_items = {&"desserts": 8}

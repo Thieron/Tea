@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="TeaRecipe" format=3]
+
+[ext_resource type="Script" path="res://resources/tea_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"oolong"
+display_name = "Oolong"
+description = "Roasty, floral, somewhere between green and black."
+tin_color = Color(0.1843, 0.4196, 0.3686, 1)
+brewed_color = Color(0.7882, 0.5451, 0.2275, 1)
+sort_order = 5
+unlocked_by_default = false
+xp_cost = 160
+allowed_temperatures = 1
+required_extras = 0
+optional_extras = 2
+steep_time = 9.0
+base_price = 9
+max_tip = 5
+xp_reward = 16
