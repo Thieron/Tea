@@ -153,7 +153,7 @@ func get_today_summary() -> Dictionary:
 
 
 ## "8:30 AM" style.
-static func format_time(minutes: float) -> String:
+func format_time(minutes: float) -> String:
 	var total := posmod(int(minutes), 24 * 60)
 	var hour := int(total / 60.0)
 	var suffix := "AM" if hour < 12 else "PM"

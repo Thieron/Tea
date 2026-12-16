@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/brewing/dispenser.tscn" id="1_dispenser"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cream"]
+albedo_color = Color(0.945098, 0.92549, 0.886275, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mint"]
+albedo_color = Color(0.65098, 0.827451, 0.847059, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_steel"]
+albedo_color = Color(0.788235, 0.776471, 0.74902, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_milk_white"]
+albedo_color = Color(0.984314, 0.972549, 0.94902, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_carton_blue"]
+albedo_color = Color(0.435294, 0.560784, 0.819608, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+transparency = 1
+albedo_color = Color(0.85, 0.94, 0.97, 0.2)
+roughness = 0.05
+metallic_specular = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_glass"]
+size = Vector3(0.56, 0.44, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frametop"]
+size = Vector3(0.6, 0.03, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_framebottom"]
+size = Vector3(0.6, 0.03, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frameleft"]
+size = Vector3(0.03, 0.44, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frameright"]
+size = Vector3(0.03, 0.44, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_handle"]
+size = Vector3(0.02, 0.2, 0.025)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shelf"]
+size = Vector3(0.52, 0.01, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spare"]
+size = Vector3(0.08, 0.17, 0.08)
+
+[sub_resource type="PrismMesh" id="PrismMesh_roof"]
+size = Vector3(0.08, 0.04, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stripe"]
+size = Vector3(0.081, 0.04, 0.081)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bottle"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.11
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cap"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bottle"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.11
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cap"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bottle"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.11
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cap"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.02
+radial_segments = 10
+rings = 1
+
+[node name="MiniFridge" type="Node3D"]
+
+[node name="Body" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Shell" type="CSGBox3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0)
+size = Vector3(0.62, 0.52, 0.46)
+material = SubResource("StandardMaterial3D_cream")
+
+[node name="Inside" type="CSGBox3D" parent="Body"]
+operation = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0.04)
+size = Vector3(0.54, 0.42, 0.42)
+
+[node name="TopTrim" type="CSGBox3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(0.63, 0.05, 0.47)
+material = SubResource("StandardMaterial3D_mint")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0.236)
+mesh = SubResource("BoxMesh_glass")
+material_override = SubResource("StandardMaterial3D_glass")
+
+[node name="FrameTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0.24)
+mesh = SubResource("BoxMesh_frametop")
+material_override = SubResource("StandardMaterial3D_mint")
+
+[node name="FrameBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0.24)
+mesh = SubResource("BoxMesh_framebottom")
+material_override = SubResource("StandardMaterial3D_mint")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.285, 0.27, 0.24)
+mesh = SubResource("BoxMesh_frameleft")
+material_override = SubResource("StandardMaterial3D_mint")
+
+[node name="FrameRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285, 0.27, 0.24)
+mesh = SubResource("BoxMesh_frameright")
+material_override = SubResource("StandardMaterial3D_mint")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.29, 0.262)
+mesh = SubResource("BoxMesh_handle")
+material_override = SubResource("StandardMaterial3D_steel")
+
+[node name="Shelf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.02)
+mesh = SubResource("BoxMesh_shelf")
+material_override = SubResource("StandardMaterial3D_glass")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.05)
+light_color = Color(0.901961, 0.956863, 1, 1)
+light_energy = 0.35
+omni_range = 0.6
+
+[node name="Sign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.237)
+double_sided = false
+modulate = Color(0.184314, 0.419608, 0.368627, 1)
+pixel_size = 0.0012
+font_size = 40
+outline_size = 0
+text = "fresh milk"
+
+[node name="Milk" parent="." instance=ExtResource("1_dispenser")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.12, 0.06, 0.02)
+add_in_id = &"milk"
+look = 1
+
+[node name="SpareCarton" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.145, -0.04)
+mesh = SubResource("BoxMesh_spare")
+material_override = SubResource("StandardMaterial3D_milk_white")
+
+[node name="SpareRoof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.25, -0.04)
+mesh = SubResource("PrismMesh_roof")
+material_override = SubResource("StandardMaterial3D_carton_blue")
+
+[node name="SpareStripe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.17, -0.04)
+mesh = SubResource("BoxMesh_stripe")
+material_override = SubResource("StandardMaterial3D_carton_blue")
+
+[node name="Bottle1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.36, 0)
+mesh = SubResource("CylinderMesh_bottle")
+material_override = SubResource("StandardMaterial3D_milk_white")
+
+[node name="Cap1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.425, 0)
+mesh = SubResource("CylinderMesh_cap")
+material_override = SubResource("StandardMaterial3D_carton_blue")
+
+[node name="Bottle2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.36, 0)
+mesh = SubResource("CylinderMesh_bottle")
+material_override = SubResource("StandardMaterial3D_milk_white")
+
+[node name="Cap2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0.425, 0)
+mesh = SubResource("CylinderMesh_cap")
+material_override = SubResource("StandardMaterial3D_carton_blue")
+
+[node name="Bottle3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.36, 0)
+mesh = SubResource("CylinderMesh_bottle")
+material_override = SubResource("StandardMaterial3D_milk_white")
+
+[node name="Cap3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.425, 0)
+mesh = SubResource("CylinderMesh_cap")
+material_override = SubResource("StandardMaterial3D_carton_blue")

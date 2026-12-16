@@ -3,8 +3,10 @@ extends NavigationRegion3D
 ## Bakes the walkable floor (inside and out on the sidewalk) when the shop loads, so
 ## customers' NavigationAgent3D can find their way around counters and stools.
 ##
-## It bakes from every node in the "navigation_geometry" group (walls, counters, barstools,
-## plants, sidewalk, the invisible street boundary). The front door isn't in that group, so the
+## It bakes from the collision shapes of every node in the "navigation_geometry" group (walls,
+## counters, barstools, plants, sidewalk, the invisible street boundary). Collision shapes are
+## read on the CPU, so baking doesn't stall the graphics card the way reading meshes does.
+## Anything customers should walk around needs collision (CSG "Use Collision" or a StaticBody3D). The front door isn't in that group, so the
 ## doorway always counts as open. Nothing to bake by hand in the editor.
 ## If baking ever comes out empty, customers simply walk straight between waypoints instead.
 

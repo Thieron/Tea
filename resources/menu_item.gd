@@ -223,7 +223,7 @@ static func extra_display_name(flag: int) -> String:
 
 # --- Order text -------------------------------------------------------------
 
-## Short menu description, e.g. "Hot or iced · always with milk · may ask for honey or sugar".
+## Short menu description, e.g. "Hot or iced · always with milk · may ask for vanilla or caramel".
 func get_serving_summary() -> String:
 	var parts := PackedStringArray()
 	var can_hot := allows_temperature(Temperature.HOT)
@@ -232,10 +232,12 @@ func get_serving_summary() -> String:
 		parts.append("Hot or iced")
 	else:
 		parts.append("Iced" if can_iced else "Hot")
-	var always := _extra_names(required_extras)
+	# Only mention add-ins that are in the game (honey and sugar are switched off).
+	var in_game: int = GameManager.get_enabled_extras_mask()
+	var always := _extra_names(required_extras & in_game)
 	if not always.is_empty():
 		parts.append("always with " + join_with_and(always).to_lower())
-	var maybe := _extra_names(optional_extras)
+	var maybe := _extra_names(optional_extras & in_game)
 	if not maybe.is_empty():
 		parts.append("may ask for " + join_with_and(maybe).to_lower().replace(" and ", " or "))
 	return "  ·  ".join(parts)

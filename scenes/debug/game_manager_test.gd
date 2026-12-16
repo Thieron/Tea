@@ -28,11 +28,11 @@ func _ready() -> void:
 	for seconds: float in [4.0, 8.0, 12.0, 20.0, 40.0]:
 		print("  %5.1fs -> tip x%.2f" % [seconds, earl_grey.get_tip_multiplier(seconds)])
 
-	print("\n-- Serving 5 perfect Earl Greys with honey --")
+	print("\n-- Serving 5 perfect Earl Greys with milk --")
 	for _order in 5:
 		GameManager.try_consume_item(&"cups")
-		GameManager.try_consume_item(&"honey")
-		GameManager.serve_order(earl_grey, MenuItem.EXTRA_HONEY, 1.0)
+		GameManager.try_consume_item(&"milk")
+		GameManager.serve_order(earl_grey, MenuItem.EXTRA_MILK, 1.0)
 	_print_wallet()
 
 	var chamomile: MenuItem = GameManager.get_recipe(&"chamomile")

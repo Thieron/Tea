@@ -28,7 +28,7 @@ enum Category { SUPPLIES, EQUIPMENT, DECORATION }
 @export var sort_order: int = 0
 
 @export_group("Supplies")
-## Inventory item a SUPPLIES pack adds (cups, milk, honey, sugar).
+## Inventory item a SUPPLIES pack adds (cups, milk, coffee_beans...).
 @export var stock_item_id: StringName = &""
 @export_range(1, 1000) var stock_amount: int = 10
 

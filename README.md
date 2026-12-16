@@ -25,8 +25,8 @@ The chalkboard next to the door (the hours board) sets opening/closing times and
 
 Making a drink. Front counter (staff side, left to right): computer, bell, spare spots, kettle on
 its base, prep mat with the teapot, cup stack. Back counter (turn around): spare spots,
-milk/honey/sugar jars, ice maker in the cabinet below, sink. The add-ins live at the back so
-nothing gets added by accident while you serve.
+a mini fridge with the milk, ice maker in the cabinet below, sink. The add-ins live at the back
+so nothing gets added by accident while you serve.
 1. Ring the bell for a practice order (customers arrive in Step 4). It appears top right.
 2. Kettle: press E to boil.
 3. Grab a tin from the back shelf, look at the teapot, press E to scoop leaves. Put the tin back
@@ -35,8 +35,8 @@ nothing gets added by accident while you serve.
    the kettle. (The kettle only boils on its base; put it back there to reboil.)
    The ring fills while it steeps, turns gold when ready, and slowly goes orange if left too long
    (that only trims the tip a little).
-5. Take a cup from the stack. Turn around to add milk/honey/sugar at the jars and ice at the
-   ice maker (it never runs out).
+5. Take a cup from the stack. Turn around to add milk from the carton in the mini fridge and ice
+   at the ice maker (it never runs out).
 6. Put the cup on the prep mat, pick up the teapot, look at the cup, press E to pour.
    (Or hold the cup and use the teapot.)
 7. Pick up the cup and put it on any mint coaster on the customer side. Paid!
@@ -57,7 +57,7 @@ Tune arrival rates on the TeaShop/Customers node (min/max minutes between custom
 Use the computer on the left end of the front counter.
 - Tea Catalog: spend XP to unlock teas. The tin appears on the back shelf right away.
   Matcha Latte needs the Matcha Frother first.
-- Supplies & Upgrades: restock cups/milk/honey/sugar; buy the Faster Kettle, Big Teapot
+- Supplies & Upgrades: restock cups and milk; buy the Faster Kettle, Big Teapot
   (3 cups per brew) and Matcha Frother; buy decorations (wall art, hanging plants, fairy lights,
   a sleepy shop cat on the window sill, and from Step 6 tea posters, a gallery wall and a neon
   sign). Decorations pop into the shop when bought.
@@ -115,6 +115,14 @@ Esc or Close shuts the computer.
   plants, cookbooks, jars, a radio and ivy. The new coffee bar and kitchen corner are there from the
   start; the machines appear when you buy them. The mirror moved to the wall beside the door.
 - The computer's catalog is now the Menu Catalog: Teas, Coffee & Cocoa, Food and Add-ins.
+
+## Changes after Step 7
+- The milk now lives in a little glass-door mini fridge on the back counter (where the jars were).
+- Honey and sugar are out of the game: customers never ask for them and they're gone from the
+  computer. To bring one back, open `data/addins/honey.tres` (or `sugar.tres`), tick **Enabled**,
+  and put a Dispenser with that add_in_id somewhere in the shop.
+- The yellow "static function" warnings are gone, and customers' paths are worked out from
+  collision shapes (no more navigation warning at startup).
 
 ## Adding content in the Inspector
 - New tea / coffee / food: right-click `data/teas/`, `data/coffee/` or `data/food/` > Create New >

@@ -1,6 +1,6 @@
 class_name Dispenser
 extends Interactable
-## One add-in: a jar of milk, honey or sugar, a carton of plant milk in the fridge, a syrup
+## One add-in: a milk carton in the mini fridge, plant milk cartons in the display fridge, a syrup
 ## bottle, a tin of cocoa. Hold a cup and use it to add some (one from the inventory each time).
 ## Milk jars and cartons also fill the milk pitcher for the espresso machine's steam wand.
 ## Ice comes from the ice maker instead.

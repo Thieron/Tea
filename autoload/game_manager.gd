@@ -57,8 +57,6 @@ const STARTING_XP: int = 0
 const STARTING_INVENTORY := {
 	&"cups": 20,
 	&"milk": 10,
-	&"honey": 10,
-	&"sugar": 15,
 }
 
 ## Cozy promise: the shop can never get stuck. If one of these runs out while cash is below
@@ -99,6 +97,8 @@ var _addins_by_flag: Dictionary[int, AddIn] = {}
 var _upgrades_by_id: Dictionary[StringName, UpgradeItem] = {}
 ## Every inventory item the game knows about (old saves may hold ones that left the game).
 var _known_items: Dictionary[StringName, bool] = {}
+## Add-ins switched off in their .tres (enabled = false), like honey and sugar.
+var _disabled_items: Dictionary[StringName, bool] = {}
 var _save_queued: bool = false
 ## Extra save data owned by other systems, keyed by name (e.g. "clock" for ShopClock).
 var _sections: Dictionary = {}
@@ -202,7 +202,7 @@ func try_buy_stock(item_id: StringName, amount: int, price: int) -> bool:
 
 
 ## Friendly name for an inventory item id, e.g. "coffee_beans" -> "coffee beans".
-static func item_display_name(item_id: StringName) -> String:
+func item_display_name(item_id: StringName) -> String:
 	return String(item_id).replace("_", " ")
 
 
@@ -225,6 +225,14 @@ func is_addin_available(addin: AddIn) -> bool:
 
 func is_flag_available(flag: int) -> bool:
 	return is_addin_available(get_addin(flag))
+
+
+## Every add-in that's in the game at all (enabled), whether unlocked yet or not.
+func get_enabled_extras_mask() -> int:
+	var mask := 0
+	for addin: AddIn in all_addins:
+		mask |= addin.flag
+	return mask
 
 
 ## Bit mask of MenuItem.EXTRA_* flags that are available and in stock right now.
@@ -411,6 +419,8 @@ func get_upgrades_in(category: UpgradeItem.Category) -> Array[UpgradeItem]:
 func is_upgrade_listed(item: UpgradeItem) -> bool:
 	if item == null:
 		return false
+	if item.is_repeatable() and _disabled_items.has(item.stock_item_id):
+		return false  # Restocks for switched-off add-ins (honey, sugar).
 	if item.is_repeatable() and item.requires_upgrade_id != &"":
 		return has_upgrade(item.requires_upgrade_id)
 	return true
@@ -422,6 +432,8 @@ func get_purchase_blocker(item: UpgradeItem) -> String:
 		return "Unknown item."
 	if not item.is_repeatable() and has_upgrade(item.id):
 		return "Owned"
+	if item.is_repeatable() and _disabled_items.has(item.stock_item_id):
+		return "Not sold here any more"
 	if item.requires_upgrade_id != &"" and not has_upgrade(item.requires_upgrade_id):
 		return "Needs the %s first" % get_upgrade_name(item.requires_upgrade_id)
 	if item.is_repeatable():
@@ -784,10 +796,14 @@ func _load_menu() -> void:
 func _load_addins() -> void:
 	all_addins.clear()
 	_addins_by_flag.clear()
+	_disabled_items.clear()
 	for file_name: String in _list_resource_files(ADDIN_DIR):
 		var addin := load(ADDIN_DIR.path_join(file_name)) as AddIn
 		if addin == null or addin.id == &"":
 			push_warning("GameManager: %s isn't a usable AddIn, skipping it." % file_name)
+			continue
+		if not addin.enabled:
+			_disabled_items[addin.id] = true
 			continue
 		if _addins_by_flag.has(addin.flag):
 			push_error("AddIn %s: flag %d is already used by another add-in." % [file_name, addin.flag])
@@ -840,6 +856,9 @@ func _collect_known_items() -> void:
 		var food := recipe as FoodRecipe
 		if food:
 			_known_items[food.ingredient_item_id] = true
+	# Switched-off add-ins are dropped from old saves.
+	for item_id: StringName in _disabled_items:
+		_known_items.erase(item_id)
 
 
 func _sort_upgrades(a: UpgradeItem, b: UpgradeItem) -> bool:

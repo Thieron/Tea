@@ -6,6 +6,9 @@ extends Resource
 ##
 ## The flag ties it to MenuItem's add-in flags, which are fixed in code (MenuItem.EXTRA_*).
 
+## Untick to take it out of the game: customers never ask for it, its restock leaves the
+## computer and its stock disappears from saves. (Honey and sugar are switched off.)
+@export var enabled: bool = true
 @export var id: StringName = &""
 @export var display_name: String = "Add-in"
 @export_multiline var description: String = ""

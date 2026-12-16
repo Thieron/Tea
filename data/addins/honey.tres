@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_script")
+enabled = false
 id = &"honey"
 display_name = "Honey"
 description = "A golden spoonful."

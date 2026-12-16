@@ -42,6 +42,7 @@
 [ext_resource type="Script" path="res://scenes/brewing/food_shelf.gd" id="40_foodshelf"]
 [ext_resource type="Script" path="res://scenes/brewing/oven_door.gd" id="41_ovendoor"]
 [ext_resource type="Script" path="res://scenes/brewing/counter_saver.gd" id="42_countersav"]
+[ext_resource type="PackedScene" path="res://scenes/shop/mini_fridge.tscn" id="44_minifridge"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_window_glass"]
 transparency = 1
@@ -86,7 +87,7 @@ size = Vector3(0.9, 0.6, 0.5)
 size = Vector3(2.2, 2.4, 4.4)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_shop"]
-geometry_parsed_geometry_type = 2
+geometry_parsed_geometry_type = 1
 geometry_source_geometry_mode = 1
 geometry_source_group_name = &"navigation_geometry"
 cell_size = 0.1
@@ -1284,17 +1285,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.95, -3.62)
 [node name="BackSpot4" parent="BackCounter" instance=ExtResource("17_placements")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.95, -3.62)
 
-[node name="MilkDispenser" parent="BackCounter" instance=ExtResource("21_dispenser")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.75, 0.95, -3.66)
-add_in_id = &"milk"
-
-[node name="HoneyDispenser" parent="BackCounter" instance=ExtResource("21_dispenser")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.35, 0.95, -3.66)
-add_in_id = &"honey"
-
-[node name="SugarDispenser" parent="BackCounter" instance=ExtResource("21_dispenser")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.95, 0.95, -3.66)
-add_in_id = &"sugar"
+[node name="MiniFridge" parent="BackCounter" instance=ExtResource("44_minifridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.95, -3.7)
 
 [node name="IceMaker" parent="BackCounter" instance=ExtResource("24_icemaker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -3.425)
