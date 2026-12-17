@@ -16,6 +16,7 @@ const MAIN_MENU_SCENE := "res://scenes/main/main_menu.tscn"
 @onready var order_board: OrderBoard = $OrderBoard
 @onready var mirror: Mirror = $TeaShop/Mirror
 @onready var hours_board: HoursBoard = $TeaShop/Entrance/HoursBoard
+@onready var calendar: WallCalendar = $TeaShop/WallCalendar
 @onready var pos_interactable: Interactable = $TeaShop/FrontCounter/POSComputer/Interactable
 
 
@@ -36,6 +37,9 @@ func _ready() -> void:
 	creator.preview_changed.connect(player.character_model.apply_appearance)
 	creator.closed.connect(_on_creator_closed)
 	hours_board.hours_requested.connect(_open_hours_panel)
+	calendar.read_requested.connect(_on_calendar_read)
+	ShopClock.rush_started.connect(_on_rush_started)
+	ShopClock.rush_ended.connect(_on_rush_ended)
 	hours_panel.closed.connect(_on_hours_panel_closed)
 	pos_interactable.interacted.connect(_on_pos_used)
 	computer.closed.connect(_on_computer_closed)
@@ -76,6 +80,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key.keycode == KEY_F10:
 			ShopClock.debug_next_weather()
 			hud.show_toast("Test: the weather is now %s." % ShopClock.get_weather_name().to_lower(), 3.0)
+			return
+		if key.keycode == KEY_F11:
+			if ShopClock.is_open:
+				ShopClock.debug_start_rush()
+			else:
+				hud.show_toast("Test: open the shop first, then press F11 for a rush.", 3.0)
 			return
 	if not event.is_action_pressed("pause"):
 		return
@@ -195,12 +205,34 @@ func _on_season_changed(_season: int) -> void:
 
 func _on_day_started(_day: int) -> void:
 	var weather := _weather_line()
+	var rush := ""
+	if ShopClock.has_rush_today():
+		rush = " Busy day ahead: %s." % ShopClock.get_rush_text().to_lower()
 	if _new_season:
 		_new_season = false
-		hud.show_toast("%s is here! %s %s" % [ShopClock.get_season_name(), _seasonal_menu_line(), weather], 7.0)
+		hud.show_toast("%s is here! %s %s%s" % [ShopClock.get_season_name(), _seasonal_menu_line(), weather, rush], 7.0)
 		return
-	hud.show_toast("Good morning! %s. %s Open until %s." % [ShopClock.get_date_text(), weather,
-		ShopClock.format_time(ShopClock.close_minute)], 4.5)
+	hud.show_toast("Good morning! %s. %s%s Open until %s." % [ShopClock.get_date_text(), weather, rush,
+		ShopClock.format_time(ShopClock.close_minute)], 5.0)
+
+
+func _on_calendar_read(text: String) -> void:
+	hud.show_toast(text, 6.0)
+
+
+func _on_rush_started() -> void:
+	Audio.play(&"desk_bell", null, -2.0)
+	hud.show_toast("%s! Customers are pouring in. Every order pays $%d extra until it's over." % [
+		ShopClock.rush_name, GameManager.RUSH_BONUS], 5.0)
+
+
+func _on_rush_ended(served: int) -> void:
+	if not ShopClock.is_open:
+		return  # Closing time; the day summary says it all.
+	if served > 0:
+		hud.show_toast("Phew, the %s is over. You served %d during it!" % [ShopClock.rush_name.to_lower(), served], 4.5)
+	else:
+		hud.show_toast("The %s has died down." % ShopClock.rush_name.to_lower(), 3.5)
 
 
 func _weather_line() -> String:

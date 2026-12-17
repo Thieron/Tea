@@ -1,0 +1,945 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat0"]
+albedo_color = Color(0.560784, 0.768627, 0.796078, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat1"]
+albedo_color = Color(0.65098, 0.827451, 0.847059, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat2"]
+albedo_color = Color(0.788235, 0.635294, 0.419608, 1)
+roughness = 0.35
+metallic = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat3"]
+albedo_color = Color(0.356863, 0.227451, 0.14902, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat4"]
+albedo_color = Color(0.945098, 0.92549, 0.886275, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat5"]
+albedo_color = Color(0.168627, 0.2, 0.188235, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat6"]
+albedo_color = Color(0.984314, 0.972549, 0.94902, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat7"]
+albedo_color = Color(0.658824, 0.282353, 0.164706, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat8"]
+albedo_color = Color(0.8, 0.92, 0.94, 0.45)
+roughness = 0.1
+transparency = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh0"]
+size = Vector3(6.8, 0.1, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh1"]
+size = Vector3(0.9, 0.22, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh2"]
+size = Vector3(0.14, 0.018, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh3"]
+size = Vector3(0.44, 0.54, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh4"]
+size = Vector3(0.34, 0.42, 0.01)
+
+[sub_resource type="SphereMesh" id="SphereMesh_counter_mesh5"]
+radius = 0.016
+height = 0.032
+radial_segments = 8
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh6"]
+size = Vector3(0.9, 0.22, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh7"]
+size = Vector3(0.44, 0.54, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh8"]
+size = Vector3(0.34, 0.42, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh9"]
+size = Vector3(0.9, 0.22, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh10"]
+size = Vector3(0.44, 0.54, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh11"]
+size = Vector3(1, 0.22, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh12"]
+size = Vector3(0.49, 0.54, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh13"]
+size = Vector3(0.39, 0.42, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh14"]
+size = Vector3(0.49, 0.54, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh15"]
+size = Vector3(0.39, 0.42, 0.01)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh16"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.01
+radial_segments = 10
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh17"]
+size = Vector3(0.17, 0.28, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh18"]
+size = Vector3(0.171, 0.022, 0.013)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat9"]
+albedo_color = Color(0.184314, 0.419608, 0.368627, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh19"]
+top_radius = 0.045
+bottom_radius = 0.035
+height = 0.26
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh20"]
+top_radius = 0.047
+bottom_radius = 0.044
+height = 0.05
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh21"]
+top_radius = 0.045
+bottom_radius = 0.035
+height = 0.21
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh22"]
+top_radius = 0.045
+bottom_radius = 0.035
+height = 0.16
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh23"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.08
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat10"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh24"]
+size = Vector3(0.22, 0.1, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat11"]
+albedo_color = Color(0.788235, 0.635294, 0.419608, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh25"]
+size = Vector3(0.18, 0.04, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh26"]
+size = Vector3(0.12, 0.18, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh27"]
+size = Vector3(0.084, 0.063, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh28"]
+size = Vector3(0.1, 0.15, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat12"]
+albedo_color = Color(0.909804, 0.639216, 0.709804, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh29"]
+size = Vector3(0.07, 0.0525, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh30"]
+size = Vector3(0.12, 0.2, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat13"]
+albedo_color = Color(0.831373, 0.592157, 0.247059, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh31"]
+size = Vector3(0.084, 0.07, 0.003)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh32"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.17
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh33"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.1
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat14"]
+albedo_color = Color(0.419608, 0.478431, 0.227451, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh34"]
+top_radius = 0.058
+bottom_radius = 0.058
+height = 0.02
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh35"]
+size = Vector3(0.18, 0.03, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat15"]
+albedo_color = Color(0.94902, 0.788235, 0.298039, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh36"]
+top_radius = 0.07
+bottom_radius = 0.055
+height = 0.012
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh37"]
+top_radius = 0.036
+bottom_radius = 0.048
+height = 0.06
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat16"]
+albedo_color = Color(0.909804, 0.415686, 0.572549, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_counter_mesh38"]
+radius = 0.08
+height = 0.13
+radial_segments = 14
+rings = 7
+
+[sub_resource type="SphereMesh" id="SphereMesh_counter_mesh39"]
+radius = 0.025
+height = 0.05
+radial_segments = 8
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh40"]
+top_radius = 0.012
+bottom_radius = 0.018
+height = 0.08
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh41"]
+size = Vector3(6.8, 0.12, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh42"]
+size = Vector3(6.8, 0.04, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh43"]
+size = Vector3(0.897143, 0.68, 0.012)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh44"]
+size = Vector3(0.757143, 0.52, 0.008)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh45"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 6.55
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh46"]
+size = Vector3(0.03, 0.03, 0.13)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh47"]
+size = Vector3(0.6, 0.36, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh48"]
+size = Vector3(0.54, 0.3, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh49"]
+size = Vector3(0.72, 0.025, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh50"]
+size = Vector3(0.02, 0.1, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh51"]
+size = Vector3(0.09, 0.14, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh52"]
+size = Vector3(0.063, 0.042, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh53"]
+size = Vector3(0.09, 0.12, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh54"]
+size = Vector3(0.063, 0.036, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh55"]
+size = Vector3(0.09, 0.15, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh56"]
+size = Vector3(0.063, 0.045, 0.003)
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh57"]
+size = Vector3(0.09, 0.13, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat17"]
+albedo_color = Color(0.435294, 0.560784, 0.819608, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh58"]
+size = Vector3(0.063, 0.039, 0.003)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_counter_mesh59"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.11
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_counter_mat18"]
+albedo_color = Color(0.247059, 0.560784, 0.431373, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_counter_mesh60"]
+size = Vector3(0.2, 0.045, 0.004)
+
+[node name="CounterDetails" type="Node3D"]
+
+[node name="StaffSide" type="Node3D" parent="."]
+
+[node name="KickPlate" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.05, -2.11)
+mesh = SubResource("BoxMesh_counter_mesh0")
+material_override = SubResource("StandardMaterial3D_counter_mat3")
+
+[node name="Drawer1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0.8, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh1")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="DrawerPull1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0.8, -2.132)
+mesh = SubResource("BoxMesh_counter_mesh2")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Door1_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.93, 0.38, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh3")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Inset1_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.93, 0.38, -2.124)
+mesh = SubResource("BoxMesh_counter_mesh4")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Knob1_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.76, 0.52, -2.14)
+mesh = SubResource("SphereMesh_counter_mesh5")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Door1_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.47, 0.38, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh3")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Inset1_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.47, 0.38, -2.124)
+mesh = SubResource("BoxMesh_counter_mesh4")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Knob1_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.64, 0.52, -2.14)
+mesh = SubResource("SphereMesh_counter_mesh5")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Drawer2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.8, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh6")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="DrawerPull2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.8, -2.132)
+mesh = SubResource("BoxMesh_counter_mesh2")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Door2_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.03, 0.38, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh7")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Inset2_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.03, 0.38, -2.124)
+mesh = SubResource("BoxMesh_counter_mesh8")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Knob2_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.86, 0.52, -2.14)
+mesh = SubResource("SphereMesh_counter_mesh5")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Door2_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, 0.38, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh7")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Inset2_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, 0.38, -2.124)
+mesh = SubResource("BoxMesh_counter_mesh8")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Knob2_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 0.52, -2.14)
+mesh = SubResource("SphereMesh_counter_mesh5")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Drawer3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.8, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh9")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="DrawerPull3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.8, -2.132)
+mesh = SubResource("BoxMesh_counter_mesh2")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Door3_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.38, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh10")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Inset3_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.38, -2.124)
+mesh = SubResource("BoxMesh_counter_mesh8")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Knob3_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.52, -2.14)
+mesh = SubResource("SphereMesh_counter_mesh5")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Door3_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.38, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh10")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Inset3_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.38, -2.124)
+mesh = SubResource("BoxMesh_counter_mesh8")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Knob3_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.52, -2.14)
+mesh = SubResource("SphereMesh_counter_mesh5")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Drawer4" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.8, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh11")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="DrawerPull4" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05, 0.8, -2.132)
+mesh = SubResource("BoxMesh_counter_mesh2")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Door4_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.795, 0.38, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh12")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Inset4_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.795, 0.38, -2.124)
+mesh = SubResource("BoxMesh_counter_mesh13")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Knob4_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.99, 0.52, -2.14)
+mesh = SubResource("SphereMesh_counter_mesh5")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Door4_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.305, 0.38, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh14")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Inset4_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.305, 0.38, -2.124)
+mesh = SubResource("BoxMesh_counter_mesh15")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Knob4_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.11, 0.52, -2.14)
+mesh = SubResource("SphereMesh_counter_mesh5")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="TillLock" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -3.48, 0.8, -2.13)
+mesh = SubResource("CylinderMesh_counter_mesh16")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="Towel" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.4, -2.148)
+mesh = SubResource("BoxMesh_counter_mesh17")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="TowelStripe1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.32, -2.148)
+mesh = SubResource("BoxMesh_counter_mesh18")
+material_override = SubResource("StandardMaterial3D_counter_mat9")
+
+[node name="TowelStripe2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.385, -2.148)
+mesh = SubResource("BoxMesh_counter_mesh18")
+material_override = SubResource("StandardMaterial3D_counter_mat9")
+
+[node name="TowelStripe3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.45, -2.148)
+mesh = SubResource("BoxMesh_counter_mesh18")
+material_override = SubResource("StandardMaterial3D_counter_mat9")
+
+[node name="CubbyDrawer1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0.8, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh1")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="CubbyDrawerPull1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 0.8, -2.132)
+mesh = SubResource("BoxMesh_counter_mesh2")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="CubbyDrawer2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.8, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh9")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="CubbyDrawerPull2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0.8, -2.132)
+mesh = SubResource("BoxMesh_counter_mesh2")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="CubbyDrawer3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.8, -2.111)
+mesh = SubResource("BoxMesh_counter_mesh9")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="CubbyDrawerPull3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.8, -2.132)
+mesh = SubResource("BoxMesh_counter_mesh2")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="ToGoStack1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0.25, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh19")
+material_override = SubResource("StandardMaterial3D_counter_mat6")
+
+[node name="ToGoSleeve1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, 0.34, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh20")
+material_override = SubResource("StandardMaterial3D_counter_mat7")
+
+[node name="ToGoStack2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.92, 0.225, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh21")
+material_override = SubResource("StandardMaterial3D_counter_mat6")
+
+[node name="ToGoSleeve2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.92, 0.29, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh20")
+material_override = SubResource("StandardMaterial3D_counter_mat7")
+
+[node name="ToGoStack3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.79, 0.2, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh22")
+material_override = SubResource("StandardMaterial3D_counter_mat6")
+
+[node name="ToGoSleeve3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.79, 0.24, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh20")
+material_override = SubResource("StandardMaterial3D_counter_mat7")
+
+[node name="LidStack" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.63, 0.16, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh23")
+material_override = SubResource("StandardMaterial3D_counter_mat10")
+
+[node name="NapkinBasket" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.17, -1.94)
+mesh = SubResource("BoxMesh_counter_mesh24")
+material_override = SubResource("StandardMaterial3D_counter_mat11")
+
+[node name="Napkins" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45, 0.23, -1.94)
+mesh = SubResource("BoxMesh_counter_mesh25")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="TeaBox1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.21, -1.94)
+mesh = SubResource("BoxMesh_counter_mesh26")
+material_override = SubResource("StandardMaterial3D_counter_mat9")
+
+[node name="TeaBoxLabel1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.219, -2.011)
+mesh = SubResource("BoxMesh_counter_mesh27")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="TeaBox2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.06, 0.195, -1.94)
+mesh = SubResource("BoxMesh_counter_mesh28")
+material_override = SubResource("StandardMaterial3D_counter_mat12")
+
+[node name="TeaBoxLabel2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.06, 0.2025, -2.011)
+mesh = SubResource("BoxMesh_counter_mesh29")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="TeaBox3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 0.22, -1.94)
+mesh = SubResource("BoxMesh_counter_mesh30")
+material_override = SubResource("StandardMaterial3D_counter_mat13")
+
+[node name="TeaBoxLabel3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 0.23, -2.011)
+mesh = SubResource("BoxMesh_counter_mesh31")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="LooseTeaJar" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 0.205, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh32")
+material_override = SubResource("StandardMaterial3D_counter_mat8")
+
+[node name="LooseTea" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 0.17, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh33")
+material_override = SubResource("StandardMaterial3D_counter_mat14")
+
+[node name="LooseTeaLid" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73, 0.3, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh34")
+material_override = SubResource("StandardMaterial3D_counter_mat3")
+
+[node name="Cloth1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.135, -1.94)
+mesh = SubResource("BoxMesh_counter_mesh35")
+material_override = SubResource("StandardMaterial3D_counter_mat15")
+
+[node name="Cloth2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.167, -1.94)
+mesh = SubResource("BoxMesh_counter_mesh35")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="Cloth3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53, 0.199, -1.94)
+mesh = SubResource("BoxMesh_counter_mesh35")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="Saucer1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.126, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh36")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="Saucer2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.14, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh36")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="Saucer3" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.154, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh36")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="Saucer4" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.168, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh36")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="Saucer5" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.182, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh36")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="Teacup1_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.15, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh37")
+material_override = SubResource("StandardMaterial3D_counter_mat16")
+
+[node name="Teacup1_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.215, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh37")
+material_override = SubResource("StandardMaterial3D_counter_mat16")
+
+[node name="Teacup2_1" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0.15, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh37")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Teacup2_2" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 0.215, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh37")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="SpareTeapot" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32, 0.185, -1.94)
+mesh = SubResource("SphereMesh_counter_mesh38")
+material_override = SubResource("StandardMaterial3D_counter_mat15")
+
+[node name="SpareTeapotLid" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32, 0.26, -1.94)
+mesh = SubResource("SphereMesh_counter_mesh39")
+material_override = SubResource("StandardMaterial3D_counter_mat15")
+
+[node name="SpareTeapotSpout" type="MeshInstance3D" parent="StaffSide"]
+transform = Transform3D(0.573576, 0.819152, 0, -0.819152, 0.573576, 0, 0, 0, 1, 1.41, 0.2, -1.94)
+mesh = SubResource("CylinderMesh_counter_mesh40")
+material_override = SubResource("StandardMaterial3D_counter_mat15")
+
+[node name="CustomerSide" type="Node3D" parent="."]
+
+[node name="KickPlate" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.06, -1.49)
+mesh = SubResource("BoxMesh_counter_mesh41")
+material_override = SubResource("StandardMaterial3D_counter_mat3")
+
+[node name="TopTrim" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.93, -1.49)
+mesh = SubResource("BoxMesh_counter_mesh42")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="Panel1" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.67143, 0.5, -1.494)
+mesh = SubResource("BoxMesh_counter_mesh43")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="PanelInset1" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.67143, 0.5, -1.486)
+mesh = SubResource("BoxMesh_counter_mesh44")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Panel2" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.71429, 0.5, -1.494)
+mesh = SubResource("BoxMesh_counter_mesh43")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="PanelInset2" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.71429, 0.5, -1.486)
+mesh = SubResource("BoxMesh_counter_mesh44")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Panel3" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75714, 0.5, -1.494)
+mesh = SubResource("BoxMesh_counter_mesh43")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="PanelInset3" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75714, 0.5, -1.486)
+mesh = SubResource("BoxMesh_counter_mesh44")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Panel4" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.5, -1.494)
+mesh = SubResource("BoxMesh_counter_mesh43")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="PanelInset4" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.5, -1.486)
+mesh = SubResource("BoxMesh_counter_mesh44")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Panel5" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.157143, 0.5, -1.494)
+mesh = SubResource("BoxMesh_counter_mesh43")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="PanelInset5" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.157143, 0.5, -1.486)
+mesh = SubResource("BoxMesh_counter_mesh44")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Panel6" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.11429, 0.5, -1.494)
+mesh = SubResource("BoxMesh_counter_mesh43")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="PanelInset6" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.11429, 0.5, -1.486)
+mesh = SubResource("BoxMesh_counter_mesh44")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="Panel7" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.07143, 0.5, -1.494)
+mesh = SubResource("BoxMesh_counter_mesh43")
+material_override = SubResource("StandardMaterial3D_counter_mat1")
+
+[node name="PanelInset7" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.07143, 0.5, -1.486)
+mesh = SubResource("BoxMesh_counter_mesh44")
+material_override = SubResource("StandardMaterial3D_counter_mat0")
+
+[node name="FootRail" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.8, 0.24, -1.37)
+mesh = SubResource("CylinderMesh_counter_mesh45")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="RailBracket1" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0.24, -1.435)
+mesh = SubResource("BoxMesh_counter_mesh46")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="RailBracket2" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.24, -1.435)
+mesh = SubResource("BoxMesh_counter_mesh46")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="RailBracket3" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.24, -1.435)
+mesh = SubResource("BoxMesh_counter_mesh46")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="RailBracket4" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.24, -1.435)
+mesh = SubResource("BoxMesh_counter_mesh46")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="RailBracket5" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.24, -1.435)
+mesh = SubResource("BoxMesh_counter_mesh46")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="RailBracket6" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.24, -1.435)
+mesh = SubResource("BoxMesh_counter_mesh46")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="RailBracket7" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0.24, -1.435)
+mesh = SubResource("BoxMesh_counter_mesh46")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="OrderSignFrame" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18, 0.6, -1.47)
+mesh = SubResource("BoxMesh_counter_mesh47")
+material_override = SubResource("StandardMaterial3D_counter_mat3")
+
+[node name="OrderSignSlate" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18, 0.6, -1.458)
+mesh = SubResource("BoxMesh_counter_mesh48")
+material_override = SubResource("StandardMaterial3D_counter_mat5")
+
+[node name="OrderSignText" type="Label3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18, 0.63, -1.452)
+pixel_size = 0.0012
+font_size = 48
+modulate = Color(0.964706, 0.945098, 0.905882, 1)
+text = "ORDER HERE"
+outline_size = 0
+double_sided = false
+
+[node name="OrderSignSub" type="Label3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18, 0.53, -1.452)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.94902, 0.788235, 0.298039, 1)
+text = "then grab a seat!"
+outline_size = 0
+double_sided = false
+
+[node name="RetailShelf" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72, 0.58, -1.42)
+mesh = SubResource("BoxMesh_counter_mesh49")
+material_override = SubResource("StandardMaterial3D_counter_mat3")
+
+[node name="RetailBracket1" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.02, 0.52, -1.43)
+mesh = SubResource("BoxMesh_counter_mesh50")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="RetailBracket2" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.42, 0.52, -1.43)
+mesh = SubResource("BoxMesh_counter_mesh50")
+material_override = SubResource("StandardMaterial3D_counter_mat2")
+
+[node name="TakeHomeTea1" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.98, 0.6625, -1.42)
+mesh = SubResource("BoxMesh_counter_mesh51")
+material_override = SubResource("StandardMaterial3D_counter_mat9")
+
+[node name="TakeHomeLabel1" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.98, 0.6695, -1.384)
+mesh = SubResource("BoxMesh_counter_mesh52")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="TakeHomeTea2" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.87, 0.6525, -1.42)
+mesh = SubResource("BoxMesh_counter_mesh53")
+material_override = SubResource("StandardMaterial3D_counter_mat12")
+
+[node name="TakeHomeLabel2" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.87, 0.6585, -1.384)
+mesh = SubResource("BoxMesh_counter_mesh54")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="TakeHomeTea3" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.76, 0.6675, -1.42)
+mesh = SubResource("BoxMesh_counter_mesh55")
+material_override = SubResource("StandardMaterial3D_counter_mat13")
+
+[node name="TakeHomeLabel3" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.76, 0.675, -1.384)
+mesh = SubResource("BoxMesh_counter_mesh56")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="TakeHomeTea4" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 0.6575, -1.42)
+mesh = SubResource("BoxMesh_counter_mesh57")
+material_override = SubResource("StandardMaterial3D_counter_mat17")
+
+[node name="TakeHomeLabel4" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65, 0.664, -1.384)
+mesh = SubResource("BoxMesh_counter_mesh58")
+material_override = SubResource("StandardMaterial3D_counter_mat4")
+
+[node name="TakeHomeTin1" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.54, 0.6475, -1.42)
+mesh = SubResource("CylinderMesh_counter_mesh59")
+material_override = SubResource("StandardMaterial3D_counter_mat7")
+
+[node name="TakeHomeTin2" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 0.6475, -1.42)
+mesh = SubResource("CylinderMesh_counter_mesh59")
+material_override = SubResource("StandardMaterial3D_counter_mat18")
+
+[node name="TakeHomeTag" type="Label3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72, 0.53, -1.345)
+pixel_size = 0.0008
+font_size = 28
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "Take some home!"
+outline_size = 0
+double_sided = false
+
+[node name="TakeHomeTagCard" type="MeshInstance3D" parent="CustomerSide"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.72, 0.53, -1.348)
+mesh = SubResource("BoxMesh_counter_mesh60")
+material_override = SubResource("StandardMaterial3D_counter_mat4")

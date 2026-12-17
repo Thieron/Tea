@@ -5,6 +5,9 @@ extends Node
 ## Seasons: 21 days each, spring -> summer -> autumn -> winter (see Seasons). Each new day rolls
 ## its weather from the season's odds; it stays the same all day and is saved with the clock.
 ##
+## Rushes: some days (not every day) have a busy spell (a morning, lunch, afternoon or dinner
+## rush) when customers pour in. It's rolled each morning, saved, and shown on the wall calendar.
+##
 ## How a day works:
 ##  - Flip the sign by the door to OPEN to start the day. The clock jumps to opening time.
 ##  - Customers (Step 4) only come while the sign says OPEN and it's within opening hours:
@@ -28,6 +31,10 @@ signal shop_closed(day: int, summary: Dictionary)
 signal season_changed(season: int)
 ## Today's weather (also sent after loading).
 signal weather_changed(weather: int)
+## A rush began (customers pour in until it ends).
+signal rush_started
+## The rush is over. served = orders served during it.
+signal rush_ended(served: int)
 
 enum DaySpeed { RELAXED, NORMAL, BRISK }
 
@@ -47,6 +54,16 @@ const MIN_OPEN_LENGTH: int = 2 * 60
 const HOURS_STEP: int = 30
 ## Closing early still lets you reopen the same day if at least this much time is left.
 const REOPEN_GRACE: int = 15
+## Possible rushes: name, start (minutes after midnight), length in minutes. A rush only happens if
+## it fits inside today's opening hours; it can start up to half an hour earlier or later.
+const RUSH_WINDOWS := [
+	["Morning rush", 8 * 60, 75],
+	["Lunch rush", 12 * 60, 90],
+	["Afternoon rush", 15 * 60 + 30, 75],
+	["Dinner rush", 18 * 60, 60],
+]
+## No rushes on the first days, while you're finding your feet.
+const FIRST_RUSH_DAY: int = 3
 
 ## Set by Main while the shop scene is on screen. The main menu doesn't move time.
 var running: bool = false
@@ -62,8 +79,16 @@ var speed: DaySpeed = DaySpeed.NORMAL
 ## Today's weather, a Seasons.Weather value.
 var weather: int = Seasons.Weather.SUNNY
 
+## Today's rush, if there is one: when it starts and ends (minutes after midnight) and its name.
+## rush_start is -1 on quiet days.
+var rush_start: int = -1
+var rush_end: int = -1
+var rush_name: String = ""
+
 ## Each save has its own weather pattern.
 var _weather_seed: int = 0
+var _in_rush: bool = false
+var _rush_served: int = 0
 
 var _today: Dictionary = {"drinks": 0, "cash": 0, "xp": 0}
 
@@ -88,6 +113,7 @@ func _process(delta: float) -> void:
 	minute = minf(minute + rate * delta, night_hold)
 	if is_open and minute >= close_minute:
 		close_shop()
+	_check_rush()
 	if int(minute) != previous:
 		minute_ticked.emit(int(minute))
 		if int(minute) % 60 == 0:
@@ -126,6 +152,7 @@ func start_next_day() -> void:
 	minute = float(open_minute)
 	_today = {"drinks": 0, "cash": 0, "xp": 0}
 	_roll_weather()
+	_roll_rush()
 	if get_season() != old_season:
 		season_changed.emit(get_season())
 		GameManager.on_season_changed()
@@ -135,6 +162,11 @@ func start_next_day() -> void:
 
 
 func close_shop() -> void:
+	_close_for_the_day()
+	_check_rush()
+
+
+func _close_for_the_day() -> void:
 	if not is_open:
 		return
 	is_open = false
@@ -224,6 +256,74 @@ func debug_next_weather() -> void:
 	GameManager.request_save()
 
 
+## Testing helper (F11): start a rush right now, for the next hour.
+func debug_start_rush() -> void:
+	if not is_open:
+		return
+	rush_start = int(minute)
+	rush_end = mini(int(minute) + 60, close_minute)
+	rush_name = "Surprise rush"
+	_check_rush()
+	GameManager.request_save()
+
+
+# --- Rushes -----------------------------------------------------------------
+
+## Customers are pouring in right now.
+func is_rush_hour() -> bool:
+	return is_open and rush_start >= 0 and minute >= rush_start and minute < rush_end
+
+
+func has_rush_today() -> bool:
+	return rush_start >= 0
+
+
+## "Lunch rush around 12:15 PM", or "" on a quiet day.
+func get_rush_text() -> String:
+	if rush_start < 0:
+		return ""
+	return "%s around %s" % [rush_name, format_time(rush_start)]
+
+
+func _check_rush() -> void:
+	var rushing := is_rush_hour()
+	if rushing == _in_rush:
+		return
+	_in_rush = rushing
+	if rushing:
+		_rush_served = 0
+		rush_started.emit()
+	else:
+		rush_ended.emit(_rush_served)
+	state_changed.emit()
+
+
+func _roll_rush() -> void:
+	rush_start = -1
+	rush_end = -1
+	rush_name = ""
+	if day < FIRST_RUSH_DAY:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([_weather_seed, day, "rush"])
+	if rng.randf() >= Seasons.rush_chance(get_season(), weather):
+		return
+	var options: Array = []
+	for window: Array in RUSH_WINDOWS:
+		var start := int(window[1])
+		if start >= open_minute + 30 and start + int(window[2]) <= close_minute:
+			options.append(window)
+	if options.is_empty():
+		return
+	var pick: Array = options[rng.randi_range(0, options.size() - 1)]
+	var length := int(pick[2])
+	var start_at := int(pick[1]) + rng.randi_range(-2, 2) * 15
+	start_at = clampi(start_at, open_minute + 15, close_minute - length)
+	rush_start = start_at
+	rush_end = start_at + length
+	rush_name = str(pick[0])
+
+
 func _roll_weather() -> void:
 	if day <= 1:
 		weather = Seasons.Weather.SUNNY  # A sunny first day.
@@ -285,6 +385,9 @@ func _write_section() -> void:
 		"today": _today,
 		"weather": weather,
 		"weather_seed": _weather_seed,
+		"rush_start": rush_start,
+		"rush_end": rush_end,
+		"rush_name": rush_name,
 	})
 
 
@@ -305,6 +408,13 @@ func _read_section() -> void:
 		_roll_weather()
 	else:
 		weather = saved_weather
+	if data.has("rush_start"):
+		rush_start = int(data.get("rush_start", -1))
+		rush_end = int(data.get("rush_end", -1))
+		rush_name = str(data.get("rush_name", ""))
+	else:
+		_roll_rush()
+	_in_rush = false
 	_today = {"drinks": 0, "cash": 0, "xp": 0}
 	var saved_today: Variant = data.get("today", {})
 	if saved_today is Dictionary:
@@ -318,6 +428,8 @@ func _read_section() -> void:
 
 
 func _on_order_served(_recipe: MenuItem, cash_earned: int, xp_earned: int) -> void:
+	if _in_rush:
+		_rush_served += 1
 	_today["drinks"] = int(_today["drinks"]) + 1
 	_today["cash"] = int(_today["cash"]) + cash_earned
 	_today["xp"] = int(_today["xp"]) + xp_earned

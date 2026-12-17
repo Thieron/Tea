@@ -1,0 +1,790 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/wall_calendar.gd" id="1_wallcalend"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_calendar_mat0"]
+albedo_color = Color(0.984314, 0.972549, 0.94902, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_calendar_mat1"]
+albedo_color = Color(0.541176, 0.478431, 0.4, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_calendar_mat2"]
+albedo_color = Color(0.937255, 0.913725, 0.866667, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_calendar_mat3"]
+albedo_color = Color(0.752941, 0.223529, 0.168627, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_calendar_mat4"]
+albedo_color = Color(0.752941, 0.223529, 0.168627, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_calendar_mat5"]
+albedo_color = Color(0.603922, 0.603922, 0.603922, 1)
+roughness = 0.35
+metallic = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_calendar_reach"]
+size = Vector3(0.54, 0.72, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_calendar_mesh0"]
+size = Vector3(0.52, 0.7, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_calendar_mesh1"]
+size = Vector3(0.5, 0.68, 0.006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_calendar_mesh2"]
+size = Vector3(0.5, 0.17, 0.004)
+
+[sub_resource type="TorusMesh" id="TorusMesh_calendar_mesh3"]
+inner_radius = 0.008
+outer_radius = 0.012
+rings = 10
+ring_segments = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_calendar_mesh4"]
+radius = 0.008
+height = 0.016
+radial_segments = 8
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_calendar_mesh5"]
+size = Vector3(0.05, 0.005, 0.002)
+
+[sub_resource type="BoxMesh" id="BoxMesh_calendar_mesh6"]
+size = Vector3(0.058, 0.072, 0.002)
+
+[sub_resource type="TorusMesh" id="TorusMesh_calendar_mesh7"]
+inner_radius = 0.026
+outer_radius = 0.031
+rings = 24
+ring_segments = 4
+
+[node name="WallCalendar" type="Area3D"]
+script = ExtResource("1_wallcalend")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02)
+shape = SubResource("BoxShape3D_calendar_reach")
+
+[node name="Backing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.004)
+mesh = SubResource("BoxMesh_calendar_mesh0")
+material_override = SubResource("StandardMaterial3D_calendar_mat1")
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_calendar_mesh1")
+material_override = SubResource("StandardMaterial3D_calendar_mat0")
+
+[node name="HeaderBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.255, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh2")
+material_override = SubResource("StandardMaterial3D_calendar_mat0")
+
+[node name="Ring1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.2, 0.34, 0)
+mesh = SubResource("TorusMesh_calendar_mesh3")
+material_override = SubResource("StandardMaterial3D_calendar_mat5")
+
+[node name="Ring2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.12, 0.34, 0)
+mesh = SubResource("TorusMesh_calendar_mesh3")
+material_override = SubResource("StandardMaterial3D_calendar_mat5")
+
+[node name="Ring3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -0.04, 0.34, 0)
+mesh = SubResource("TorusMesh_calendar_mesh3")
+material_override = SubResource("StandardMaterial3D_calendar_mat5")
+
+[node name="Ring4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.04, 0.34, 0)
+mesh = SubResource("TorusMesh_calendar_mesh3")
+material_override = SubResource("StandardMaterial3D_calendar_mat5")
+
+[node name="Ring5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.12, 0.34, 0)
+mesh = SubResource("TorusMesh_calendar_mesh3")
+material_override = SubResource("StandardMaterial3D_calendar_mat5")
+
+[node name="Ring6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.2, 0.34, 0)
+mesh = SubResource("TorusMesh_calendar_mesh3")
+material_override = SubResource("StandardMaterial3D_calendar_mat5")
+
+[node name="Nail" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0.004)
+mesh = SubResource("SphereMesh_calendar_mesh4")
+material_override = SubResource("StandardMaterial3D_calendar_mat5")
+
+[node name="Season" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0.008)
+pixel_size = 0.0012
+font_size = 64
+modulate = Color(1, 1, 1, 1)
+text = "SPRING"
+outline_size = 0
+double_sided = false
+
+[node name="Year" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.205, 0.008)
+pixel_size = 0.0009
+font_size = 28
+modulate = Color(1, 1, 1, 1)
+text = "Year 1"
+outline_size = 0
+double_sided = false
+
+[node name="Days" type="Node3D" parent="."]
+
+[node name="Day01" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195, 0.105, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "1"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day01"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day01/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day01/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day02" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.105, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "2"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day02"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day02/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day02/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day03" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.065, 0.105, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "3"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day03"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day03/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day03/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day04" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day04"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "4"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day04"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day04/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day04/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day05" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, 0.105, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day05"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day05"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "5"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day05"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day05/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day05/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day06" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.105, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day06"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day06"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "6"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day06"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day06/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day06/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day07" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195, 0.105, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day07"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day07"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "7"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day07"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day07/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day07/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day08" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195, 0.025, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day08"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day08"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "8"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day08"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day08/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day08/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day09" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 0.025, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day09"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day09"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "9"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day09"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day09/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day09/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day10" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.065, 0.025, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "10"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day10"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day10/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day10/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day11" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "11"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day11"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day11/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day11/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day12" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, 0.025, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "12"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day12"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day12/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day12/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day13" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.025, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "13"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day13"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day13/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day13/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day14" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195, 0.025, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "14"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day14"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day14/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day14/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day15" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195, -0.055, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "15"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day15"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day15/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day15/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day16" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, -0.055, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "16"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day16"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day16/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day16/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day17" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.065, -0.055, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "17"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day17"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day17/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day17/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day18" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.055, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "18"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day18"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day18/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day18/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day19" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065, -0.055, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "19"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day19"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day19/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day19/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day20" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, -0.055, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "20"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day20"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day20/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day20/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Day21" type="Node3D" parent="Days"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195, -0.055, 0)
+
+[node name="Cell" type="MeshInstance3D" parent="Days/Day21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+mesh = SubResource("BoxMesh_calendar_mesh6")
+material_override = SubResource("StandardMaterial3D_calendar_mat2")
+
+[node name="Number" type="Label3D" parent="Days/Day21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.007)
+pixel_size = 0.0009
+font_size = 32
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "21"
+outline_size = 0
+double_sided = false
+
+[node name="Cross" type="Node3D" parent="Days/Day21"]
+visible = false
+
+[node name="Stroke1" type="MeshInstance3D" parent="Days/Day21/Cross"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="Stroke2" type="MeshInstance3D" parent="Days/Day21/Cross"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0, 0, 0.009)
+mesh = SubResource("BoxMesh_calendar_mesh5")
+material_override = SubResource("StandardMaterial3D_calendar_mat3")
+
+[node name="TodayRing" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.195, 0.105, 0.01)
+
+[node name="Ring" type="MeshInstance3D" parent="TodayRing"]
+transform = Transform3D(1, 0, 0, 0, 0, -1.15, 0, 1, 0, 0, 0, 0)
+mesh = SubResource("TorusMesh_calendar_mesh7")
+material_override = SubResource("StandardMaterial3D_calendar_mat4")
+
+[node name="Footer" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.235, 0.008)
+pixel_size = 0.0009
+font_size = 30
+modulate = Color(0.227451, 0.2, 0.188235, 1)
+text = "Today: Sunny"
+width = 520
+autowrap_mode = 3
+outline_size = 0
+double_sided = false

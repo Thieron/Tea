@@ -56,6 +56,8 @@ const COFFEE_BEANS := &"coffee_beans"
 ## Bought at the computer: every served order leaves an extra $1.
 const TIP_JAR_UPGRADE := &"tip_jar"
 const TIP_JAR_BONUS: int = 1
+## Extra cash for every order served during a rush.
+const RUSH_BONUS: int = 2
 
 const STARTING_CASH: int = 50
 const STARTING_XP: int = 0
@@ -578,6 +580,8 @@ func serve_order(recipe: MenuItem, extras: int, tip_multiplier: float) -> int:
 	var cash_earned := recipe.get_payout(extras, tip_multiplier)
 	if has_upgrade(TIP_JAR_UPGRADE):
 		cash_earned += TIP_JAR_BONUS
+	if ShopClock.is_rush_hour():
+		cash_earned += RUSH_BONUS
 	var xp_earned := recipe.xp_reward
 	drinks_served += 1
 	add_cash(cash_earned)

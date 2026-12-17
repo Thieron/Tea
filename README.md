@@ -177,12 +177,40 @@ Esc or Close shuts the computer.
   Harvest and Winter Lights. Buy them any time; each comes out only in its season (counter
   centrepiece, window garland, planters or pumpkins by the door, and in winter a little tree, a
   wreath, window lights and stockings on the fireplace).
-- **Sugar and honey are back**: a sugar jar and a honey pot sit on top of the mini fridge, from
-  the start. One sweetener per drink: customers ask for sugar or honey, never both, and a cup
+- **Sugar and honey are back**: a sugar jar and a honey pot (on a tray next to the mini fridge
+  since Step 10), from the start. One sweetener per drink: customers ask for sugar or honey, never both, and a cup
   that has one won't take the other.
 - The matcha frother moved a little to the right to make room for the third syrup pump.
 - Testing (only when you play from the editor): **F9** jumps to the first day of the next season,
-  **F10** switches to the next kind of weather. Both are saved, so use a spare save slot.
+  **F10** switches to the next kind of weather, **F11** starts a rush. They're saved, so use a
+  spare save slot.
+
+## Try in Step 10 (rushes, calendar, tidier counter)
+- **Rushes**: some days (not every day, and none on your first two) have a busy spell: a morning,
+  lunch, afternoon or dinner rush, about an hour to an hour and a half long. Sunny days are more
+  likely to be busy; rainy, snowy and foggy days less. During a rush customers pour in (often in
+  pairs), the top bar says RUSH HOUR, and every order pays $2 extra. You get a heads-up in the
+  morning message and on the calendar, and a message when it starts and ends. Buying more seats
+  (tables, patio, lounge) means more people can come in during a rush.
+- **Wall calendar**: on the left wall behind the counter, beside the menu board. It shows the
+  season, all 21 days with today circled and the past days crossed off, today's weather and any
+  rush. Use it to hear the details (date, weather, rush, days until next season). The date is no
+  longer in the top bar, which now shows the weather, time and OPEN/CLOSED.
+- The sugar jar and honey pot moved off the mini fridge onto their own little tray on the back
+  counter, just left of it.
+- The tea tins now start at the other end of the shelf (the right-hand end, by the kettle,
+  teapot and sink). Existing saves move them there on load.
+- Testing (from the editor): **F11** starts a rush right now (with the shop open).
+
+## Try in Step 11 (main counter)
+- No barstool in front of the register any more: the five stools (and their coasters) are spread
+  along the rest of the counter, and customers order a little further right.
+- The main counter is livelier on both sides:
+  - Customer side: panelled front with a kick plate and trim, a brass foot rail, an "ORDER HERE"
+    chalkboard at the ordering end, and a little take-home tea shelf by the register.
+  - Your side: drawers and cabinet doors with brass pulls and knobs, a tea towel, and three open
+    cubbies with to-go cups and lids, napkins, tea gift boxes and loose tea, saucers, teacups and
+    a spare teapot.
 
 ## Adding content in the Inspector
 - New tea / coffee / food: right-click `data/teas/`, `data/coffee/` or `data/food/` > Create New >

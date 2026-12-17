@@ -3,7 +3,7 @@ extends Node3D
 ## Sends customers in while ShopClock says the shop is accepting them (sign OPEN, within hours).
 ## Times are in in-game minutes, so faster day speeds bring customers faster too.
 ## Fewer people are out in rain, snow and fog (Seasons.TRAFFIC), and nobody sits on the patio
-## when it's wet.
+## when it's wet. During a rush (ShopClock.is_rush_hour()) they pour in, often two at a time.
 ## Each customer gets a free seat: a barstool, or (once bought) a table, the patio or the lounge.
 ## Nobody comes in when every seat is taken. When a new day starts, anyone still around has
 ## quietly gone home.
@@ -26,6 +26,11 @@ const CUSTOMER_SCENE: PackedScene = preload("res://scenes/customers/customer.tsc
 @export var first_arrival_max: float = 10.0
 ## How far behind the stool customers stand before sitting down (metres).
 @export var stand_offset: float = 0.65
+## Time between customers during a rush, in in-game minutes.
+@export var rush_min_minutes: float = 3.0
+@export var rush_max_minutes: float = 8.0
+## Chance that a rush customer brings a friend (if there's another free seat).
+@export var rush_pair_chance: float = 0.4
 
 @onready var _spawn_point: Marker3D = $SpawnPoint
 @onready var _door_outside: Marker3D = $DoorOutside
@@ -54,6 +59,7 @@ func _ready() -> void:
 		push_warning("CustomerSpawner: no barstools found under %s." % barstools_path)
 	ShopClock.shop_opened.connect(_on_shop_opened)
 	ShopClock.day_started.connect(_on_day_started)
+	ShopClock.rush_started.connect(_on_rush_started)
 
 
 func _process(_delta: float) -> void:
@@ -63,12 +69,20 @@ func _process(_delta: float) -> void:
 		_schedule(first_arrival_min, first_arrival_max)
 	if ShopClock.minute < _next_arrival:
 		return
+	var rush: bool = ShopClock.is_rush_hour()
 	var free_seat := _pick_free_seat()
 	if free_seat.is_empty():
-		_next_arrival = ShopClock.minute + 5.0  # Full house. Check again soon.
+		_next_arrival = ShopClock.minute + (2.0 if rush else 5.0)  # Full house. Check again soon.
 		return
 	_spawn_customer(free_seat)
-	_schedule(min_minutes_between, max_minutes_between)
+	if rush:
+		if _rng.randf() < rush_pair_chance:
+			var friend_seat := _pick_free_seat()
+			if not friend_seat.is_empty():
+				_spawn_customer(friend_seat)
+		_schedule(rush_min_minutes, rush_max_minutes)
+	else:
+		_schedule(min_minutes_between, max_minutes_between)
 
 
 func get_customer_count() -> int:
@@ -77,6 +91,10 @@ func get_customer_count() -> int:
 
 func _on_shop_opened(_day: int) -> void:
 	_schedule(first_arrival_min, first_arrival_max)
+
+
+func _on_rush_started() -> void:
+	_schedule(0.5, 2.0)  # Here they come.
 
 
 func _on_day_started(_day: int) -> void:

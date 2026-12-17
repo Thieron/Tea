@@ -26,6 +26,10 @@ const WEATHER_ODDS := [
 const ICED_CHANCE := [0.4, 0.7, 0.3, 0.15]
 ## Time between customers is multiplied by this (above 1 = fewer people out and about).
 const TRAFFIC := [0.9, 1.0, 1.2, 1.25, 1.1]
+## Chance that a day has a rush (a busy spell), per season, before the weather's say.
+const RUSH_CHANCE := [0.4, 0.45, 0.4, 0.35]
+## Added to the rush chance per weather (SUNNY, CLOUDY, RAINY, SNOWY, FOGGY).
+const RUSH_WEATHER := [0.1, 0.0, -0.15, -0.15, -0.1]
 
 
 static func season_for_day(day: int) -> int:
@@ -91,3 +95,9 @@ static func iced_chance(season: int, weather: int) -> float:
 
 static func traffic(weather: int) -> float:
 	return float(TRAFFIC[clampi(weather, 0, TRAFFIC.size() - 1)])
+
+
+static func rush_chance(season: int, weather: int) -> float:
+	var chance := float(RUSH_CHANCE[posmod(season, 4)])
+	chance += float(RUSH_WEATHER[clampi(weather, 0, RUSH_WEATHER.size() - 1)])
+	return clampf(chance, 0.0, 1.0)

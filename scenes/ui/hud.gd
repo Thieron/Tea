@@ -162,10 +162,13 @@ func _on_weather_changed(_weather: int) -> void:
 	_update_clock()
 
 
+## The date lives on the wall calendar; up here it's the weather, the time and the sign.
 func _update_clock() -> void:
 	var state := "OPEN" if ShopClock.is_open else "CLOSED"
-	_clock_label.text = "%s  ·  %s  ·  %s  ·  %s" % [ShopClock.get_date_text(), ShopClock.get_weather_name(),
-		ShopClock.format_time(ShopClock.minute), state]
+	var text := "%s  ·  %s  ·  %s" % [ShopClock.get_weather_name(), ShopClock.format_time(ShopClock.minute), state]
+	if ShopClock.is_rush_hour():
+		text += "  ·  RUSH HOUR"
+	_clock_label.text = text
 
 
 # --- Orders -----------------------------------------------------------------

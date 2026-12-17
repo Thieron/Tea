@@ -23,8 +23,7 @@ func _on_interact(_player: Player) -> void:
 
 
 func _refresh() -> void:
-	_text.text = "SHOP HOURS\n%s - %s\nDay %d" % [
+	_text.text = "SHOP HOURS\n%s - %s" % [
 		ShopClock.format_time(ShopClock.open_minute),
 		ShopClock.format_time(ShopClock.close_minute),
-		ShopClock.day,
 	]

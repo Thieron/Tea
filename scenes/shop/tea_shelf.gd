@@ -1,10 +1,14 @@
 extends Node3D
 ## Keeps one TeaTin for every tea on the menu, starting on the back shelf in catalog order.
-## Each PlacementSpot child is a tin slot (add more for more teas). Tins you carry off and
+## They fill up from the right-hand end of the shelf (the last slot), by the kettle, teapot and
+## sink. Each PlacementSpot child is a tin slot (add more for more teas). Tins you carry off and
 ## put down elsewhere stay where you left them; newly unlocked teas appear in a free slot.
 ## Seasonal teas appear when their season starts and are put away when it ends.
 
 const TIN_SCENE: PackedScene = preload("res://scenes/brewing/tea_tin.tscn")
+
+## Fill the slots from the last one backwards (the end nearest the brewing station).
+@export var fill_from_last_slot: bool = true
 
 ## recipe id -> its tin (wherever it is now).
 var _tins: Dictionary = {}
@@ -70,7 +74,10 @@ func _add_missing_tins() -> void:
 
 
 func _find_free_slot() -> PlacementSpot:
-	for child: Node in get_children():
+	var slots := get_children()
+	if fill_from_last_slot:
+		slots.reverse()
+	for child: Node in slots:
 		var slot := child as PlacementSpot
 		if slot and slot.item == null:
 			return slot
