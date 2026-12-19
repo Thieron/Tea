@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dnia02q46vsfy"
+path="res://.godot/imported/acc_sun_hat.obj-e888ad7191f0f58825a33a8159aba0ba.mesh"
+
+[deps]
+
+files=["res://.godot/imported/acc_sun_hat.obj-e888ad7191f0f58825a33a8159aba0ba.mesh"]
+
+source_file="res://models/characters/acc_sun_hat.obj"
+dest_files=["res://.godot/imported/acc_sun_hat.obj-e888ad7191f0f58825a33a8159aba0ba.mesh", "res://.godot/imported/acc_sun_hat.obj-e888ad7191f0f58825a33a8159aba0ba.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

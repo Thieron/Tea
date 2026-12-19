@@ -44,6 +44,8 @@ var _segment_time_left: float = 0.0
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 var _drink: Cup = null
 var _food: Plate = null
+## Take-home goods (a mug, a bag of tea...) set down beside them until they leave.
+var _goods: Array[Holdable] = []
 var _rng := RandomNumberGenerator.new()
 var _step_distance: float = 0.0
 var _wait_time: float = 0.0
@@ -69,7 +71,7 @@ var _waiting_items: Array[Array] = []
 func _ready() -> void:
 	_rng.randomize()
 	var look := CharacterAppearance.new()
-	look.randomize_look(_rng, false)
+	look.randomize_look(_rng, false, ShopClock.get_season(), ShopClock.is_wet())  # Dressed for the weather.
 	model.apply_appearance(look)
 
 
@@ -328,6 +330,7 @@ func receive_item(item: Holdable, order: ShopOrder, cash: int) -> void:
 		return
 	_take_item(item, side)
 	if not orders.is_empty():
+		model.show_mood(&"pleased", 2.0)
 		bubble.show_text("Thank you! And the %s when you're ready." % get_order_text())
 		return
 	_all_served("Thank you!")
@@ -346,6 +349,12 @@ func _take_item(item: Holdable, side: Vector3) -> void:
 		plate.reparent(self, true)
 		var slide := plate.create_tween()
 		slide.tween_property(plate, "global_position", plate.global_position + side * 0.24, 0.3)
+	else:
+		# Take-home goods slide to the other side and go with them when they leave.
+		_goods.append(item)
+		item.reparent(self, true)
+		var tuck := item.create_tween()
+		tuck.tween_property(item, "global_position", item.global_position - side * 0.22, 0.3)
 
 
 func _all_served(line: String) -> void:
@@ -375,6 +384,7 @@ func _enjoy() -> void:
 
 
 func _celebrate() -> void:
+	model.show_mood(&"happy", 2.6)
 	sparkles.restart()
 	Audio.play(&"sparkle", self, -5.0)
 	bubble.show_text(str(HAPPY_LINES[_rng.randi_range(0, HAPPY_LINES.size() - 1)]))
@@ -395,6 +405,10 @@ func leave() -> void:
 	if is_instance_valid(_food):
 		_food.queue_free()
 	_food = null
+	for good: Holdable in _goods:
+		if is_instance_valid(good):
+			good.queue_free()
+	_goods.clear()
 	model.set_arm_raise(0.0)
 	model.set_sitting(false)
 	bubble.hide_bubble()

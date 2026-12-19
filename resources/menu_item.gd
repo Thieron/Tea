@@ -8,7 +8,8 @@ extends Resource
 ## "Iced Latte with Oat Milk and Vanilla".
 
 enum Temperature { HOT, ICED }
-enum Category { TEA, COFFEE, FOOD }
+## RETAIL: take-home goods from the Accessory Shelf (RetailItem). Never on the menu board.
+enum Category { TEA, COFFEE, FOOD, RETAIL }
 
 # Add-ins are bit flags. Milk, sweeteners, syrups and chocolate can be ticked on a recipe
 # (required / optional); the three plant milks are never ticked: they stand in for "Milk" when a
@@ -38,6 +39,14 @@ const SWEETENER_MASK: int = EXTRA_HONEY | EXTRA_SUGAR
 const ALL_EXTRAS_MASK: int = (1 << 13) - 1
 ## How often a customer who wants milk picks plain milk when plant milks are available.
 const PLAIN_MILK_CHANCE: float = 0.55
+
+# Prices on top of the base price (the menu board's add-ons line shows these).
+## Milk, sugar and honey are free, like in a real café.
+const FREE_EXTRAS_MASK: int = EXTRA_MILK | EXTRA_HONEY | EXTRA_SUGAR
+## Each paid add-in: a plant milk, a pump of syrup, or chocolate the drink doesn't come with.
+const ADD_ON_PRICE: int = 1
+## Iced instead of hot. Iced-only drinks (Peach Iced Tea) have the ice in their price.
+const ICED_PRICE: int = 1
 
 const _TEMPERATURE_HOT_FLAG: int = 1 << Temperature.HOT
 
@@ -79,10 +88,9 @@ const _TEMPERATURE_HOT_FLAG: int = 1 << Temperature.HOT
 @export_range(0.1, 10.0, 0.1) var popularity: float = 1.0
 
 @export_group("Rewards")
-## Cash always paid, no matter how it was made.
+## The menu price, always paid no matter how it was made. Iced and paid add-ins cost extra
+## (ICED_PRICE and ADD_ON_PRICE above), then the tip goes on top.
 @export_range(0, 1000) var base_price: int = 5
-## Extra cash per optional add-in the customer asked for.
-@export_range(0, 100) var price_per_extra: int = 1
 ## Tip for a perfect one. Shrinks (never to zero) when over-steeped or over-cooked.
 @export_range(0, 1000) var max_tip: int = 3
 ## Share of the tip still paid at worst. Cozy rule: never 0.
@@ -107,7 +115,8 @@ func matches_item(_item: Holdable, _temperature: Temperature) -> bool:
 
 
 func is_drink() -> bool:
-	return get_category() != Category.FOOD
+	var category := get_category()
+	return category == Category.TEA or category == Category.COFFEE
 
 
 func is_seasonal() -> bool:
@@ -120,6 +129,8 @@ static func category_name(category: Category) -> String:
 			return "Coffee & Cocoa"
 		Category.FOOD:
 			return "Food"
+		Category.RETAIL:
+			return "Take-home"
 	return "Teas"
 
 
@@ -327,17 +338,40 @@ static func join_with_and(words: PackedStringArray) -> String:
 
 # --- Payout -----------------------------------------------------------------
 
-## Total cash for a served order: base price + paid add-ons + tip.
-func get_payout(extras: int, tip_multiplier: float) -> int:
-	var paid_extras := 0
+## Does iced cost extra on this drink? Not for food, and not when it only comes iced.
+func charges_for_ice() -> bool:
+	return is_drink() and allows_temperature(Temperature.HOT) and allows_temperature(Temperature.ICED)
+
+
+## What one add-in adds to the price: nothing for milk, sugar, honey or anything the drink always
+## comes with (a lavender latte's lavender), ADD_ON_PRICE for the rest. A plant milk in a latte
+## is a paid swap.
+func add_on_price(flag: int) -> int:
+	if (required_extras & flag) != 0 or (FREE_EXTRAS_MASK & flag) != 0:
+		return 0
+	return ADD_ON_PRICE
+
+
+## The price of an order before the tip: base price + iced + paid add-ins.
+## e.g. Iced Earl Grey with Oat Milk and Honey = $5 + $1 + $1 + $0 = $7.
+func get_price(temperature: Temperature, extras: int) -> int:
+	var price := base_price
+	if temperature == Temperature.ICED and charges_for_ice():
+		price += ICED_PRICE
 	for flag: int in ALL_EXTRAS:
-		if (extras & flag) == 0:
-			continue
-		var required := (required_extras & flag) != 0 or (is_milk(flag) and (required_extras & EXTRA_MILK) != 0)
-		if not required:
-			paid_extras += 1
-	var tip := roundi(max_tip * clampf(tip_multiplier, 0.0, 1.0))
-	return base_price + paid_extras * price_per_extra + tip
+		if (extras & flag) != 0:
+			price += add_on_price(flag)
+	return price
+
+
+## The tip for how well it was made (tip_multiplier 1.0 = perfect).
+func get_tip(tip_multiplier: float) -> int:
+	return roundi(max_tip * clampf(tip_multiplier, 0.0, 1.0))
+
+
+## Total cash for a served order: the price + the tip.
+func get_payout(temperature: Temperature, extras: int, tip_multiplier: float) -> int:
+	return get_price(temperature, extras) + get_tip(tip_multiplier)
 
 
 # --- Validation -------------------------------------------------------------

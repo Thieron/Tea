@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_gift_mugs"
+display_name = "Shop Mugs"
+description = "Six glazed shop mugs for the Accessory Shelf."
+category = 0
+price = 36
+swatch_color = Color(0.784314, 0.392157, 0.247059, 1)
+sort_order = 20
+stock_item_id = &"gift_mugs"
+stock_amount = 6
+requires_upgrade_id = &"accessory_shelf"

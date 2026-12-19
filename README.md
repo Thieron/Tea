@@ -5,6 +5,8 @@ Open with: Godot Project Manager > Import > select `project.godot`. Press F5 to 
 ## Controls (first-person)
 WASD / arrows move · Shift sprint · Space jump · E or Left-Click use · Esc pause menu.
 Whatever you carry shows in your hand; look at an empty coaster or shelf slot and press E to put it down.
+R or Right-Click swaps: holding something and looking at an item on a counter spot that takes it,
+you put yours down there and pick the other one up.
 Default keys are added at startup by `scenes/player/player_input.gd`. To rebind, add an action
 with the same name (move_forward, interact, ...) in Project Settings > Input Map; yours wins.
 
@@ -24,10 +26,11 @@ Closed early by mistake? Flip it back before closing time to reopen the same day
 The chalkboard next to the door (the hours board) sets opening/closing times and day speed.
 
 Making a drink. Front counter (staff side, left to right): computer, bell, spare spots, kettle on
-its base, prep mat with the teapot, cup stack. Back counter (turn around): spare spots,
+its base, the green prep mat with the teapot (teapots only), two cup spots, cup stack. Back counter (turn around): spare spots,
 a mini fridge with the milk, ice maker in the cabinet below, sink. The add-ins live at the back
 so nothing gets added by accident while you serve.
-1. Ring the bell for a practice order (customers arrive in Step 4). It appears top right.
+1. Ring the bell for a practice order. It appears top right. The bell is a tutorial: you get 2
+   practice orders per game, then it just dings and it's real customers from then on.
 2. Kettle: press E to boil.
 3. Grab a tin from the back shelf, look at the teapot, press E to scoop leaves. Put the tin back
    (or on any spot).
@@ -37,10 +40,10 @@ so nothing gets added by accident while you serve.
    (that only trims the tip a little).
 5. Take a cup from the stack. Turn around to add milk from the carton in the mini fridge and ice
    at the ice maker (it never runs out).
-6. Put the cup on the prep mat, pick up the teapot, look at the cup, press E to pour.
+6. Put the cup on a cup spot next to the prep mat, pick up the teapot, look at the cup, press E to pour.
    (Or hold the cup and use the teapot.)
 7. Pick up the cup and put it on any mint coaster on the customer side. Paid!
-Wrong add-ins only reduce the tip. A drink nobody ordered stays put; pour it out at the sink
+Wrong add-ins only reduce the tip (and customers only pay for the add-ins they asked for and got). A drink nobody ordered stays put; pour it out at the sink
 (back counter), which also rinses the teapot.
 
 ## Try in Step 4 (customers)
@@ -109,7 +112,7 @@ Esc or Close shuts the computer.
     only trims the tip.
   - Customers often order a drink and something to eat. Serve both on their coaster, one after the
     other; they eat and drink together.
-- More equipment: Second and Third Kettle, Second Teapot (back counter), Tip Jar (+$1 an order).
+- More equipment: Second and Third Kettle, Second Teapot (on the prep mat, next to the first), Tip Jar (+$1 an order).
   New decorations: Flower Boxes and Bunting.
 - The cabinets have doors, open cubbies with baskets and bowls, a tea towel, and the shelves have
   plants, cookbooks, jars, a radio and ivy. The new coffee bar and kitchen corner are there from the
@@ -186,15 +189,15 @@ Esc or Close shuts the computer.
   spare save slot.
 
 ## Try in Step 10 (rushes, calendar, tidier counter)
-- **Rushes**: some days (not every day, and none on your first two) have a busy spell: a morning,
-  lunch, afternoon or dinner rush, about an hour to an hour and a half long. Sunny days are more
-  likely to be busy; rainy, snowy and foggy days less. During a rush customers pour in (often in
-  pairs), the top bar says RUSH HOUR, and every order pays $2 extra. You get a heads-up in the
-  morning message and on the calendar, and a message when it starts and ends. Buying more seats
-  (tables, patio, lounge) means more people can come in during a rush.
+- **Rushes** (changed in Step 13: they're now a surprise): some days (not every day, and none on
+  your first two) a busy spell of 40 to 90 minutes starts at a random time while you're open.
+  Nothing announces it: no message, no calendar note, nothing in the top bar. Customers just
+  start pouring in (often in pairs), and busy customers tip a little more ($2, counted in the tip).
+  Sunny days are more likely to be busy; rainy, snowy and foggy days less. More seats (tables,
+  patio, lounge) means more people can come in during one.
 - **Wall calendar**: on the left wall behind the counter, beside the menu board. It shows the
-  season, all 21 days with today circled and the past days crossed off, today's weather and any
-  rush. Use it to hear the details (date, weather, rush, days until next season). The date is no
+  season, all 21 days with today circled and the past days crossed off, and today's weather. Use
+  it to hear the details (date, weather, days until next season). The date is no
   longer in the top bar, which now shows the weather, time and OPEN/CLOSED.
 - The sugar jar and honey pot moved off the mini fridge onto their own little tray on the back
   counter, just left of it.
@@ -212,6 +215,62 @@ Esc or Close shuts the computer.
     cubbies with to-go cups and lids, napkins, tea gift boxes and loose tea, saucers, teacups and
     a spare teapot.
 
+## Changes after Step 11
+- The green prep mat only takes teapots. The Second Teapot now pops in on the mat right next to the
+  first one; the two cup spots sit just past the mat, before the cup stack. (Old saves are fine:
+  anything saved on a spot that can't take it goes back to its home spot.)
+- Wall art no longer matches the walls: the ochre canvas on the left wall is now rose, the mustard
+  piece in the gallery wall is plum with a gold circle, and the chai poster is navy with cream text.
+- Prices add up the way the menu says. A customer pays the menu price, plus $1 for iced (on drinks
+  that come hot or iced; iced-only drinks already include it) and $1 for each paid add-on: a plant
+  milk, a pump of syrup, or chocolate the drink doesn't come with. Milk, sugar and honey are free.
+  The tip and the tip jar go on top.
+  - The menu board is taller, with an add-ons line at the bottom that lists only what you can make.
+  - The order list (top right) shows each order's price, e.g. "Iced Latte with Oat Milk  ($8)".
+  - The "+$" message after serving breaks it down, e.g. "+$12 ($8 + $4 tip)".
+  - The specials board shows the seasonal syrup's price too.
+- The "patio's closed" weather message only shows once you own the Patio Tables.
+- No more light coming from nowhere: the fill light over the customer side now shines down from a
+  drum light on the ceiling, and the back-counter and kitchen fill lights hang in small can lights
+  clipped under the duct.
+
+## Try in Step 12 (take-home shop, swapping, rearranging)
+- **Accessory Shelf** ($160 + 50 XP, Equipment): a wooden shelf by the left wall with shop mugs ($12),
+  gift teapots ($24), bags of coffee beans ($11) and loose-leaf bags ($9). It comes with a starter
+  stock; restock each in Supplies. About 1 in 4 customers also wants something to take home, and
+  they only ask for what you can sell right now: loose-leaf for the teas on today's menu, coffee
+  beans only once coffee is on the menu, nothing that's out of stock.
+  - With empty hands, look at a section of the shelf and press E to take one.
+  - Loose-leaf bags come empty: hold one, look at that tea's tin on the back shelf, press E to fill it
+    (or hold the tin and use the bag).
+  - Put it on the customer's coaster like a drink. They tuck it beside them and take it home.
+- **Swap (R or Right-Click)**: holding something and looking at an item on a counter spot that takes
+  it, you put yours down there and pick the other one up (not on customers' coasters).
+- **Rearrange decor**: with empty hands, look at a bought wall piece and press E to move it. Wall Art,
+  the Gallery Wall and the Tea Posters trade places between the left, right and front walls (the
+  gallery is too wide for the front wall). The shop cat moves between the window sill and the warm
+  hearth. Where you leave them is saved.
+- Strawberry shortcake (a square stack of sponge, cream and strawberries) and cheesecake (a tall
+  wedge on a biscuit crust with berry sauce) now look different.
+
+## Try in Step 13 (new characters, finishing touches)
+- **New character models** for you, customers and people outside: sculpted, smooth parts instead
+  of plain shapes (rounder heads and bodies, mitten hands, sneakers with soles and laces, socks
+  with shorts and skirts), painted-on faces with shiny eyes, curved brows and proper mouths, and
+  new hair for every style. Aprons now follow the body, with straps over the shoulders and a bow
+  at the back; the skirt is pleated; the hoodie has a hood, pocket and strings; the collared shirt
+  has buttons. Your saved look carries over.
+- **New styles** (also in the Character Creator): a long **Coat** (top), a **Scarf** and a floppy
+  **Sun Hat** (accessories). Under a beanie, cap or sun hat, hair is tucked in.
+- **Dressed for the weather**: customers and passersby pick outfits for the season: coats,
+  sweaters, scarves and beanies in winter; tees, shorts, skirts and sun hats in summer; more
+  coats and hoods on rainy and snowy days.
+- **Expressions**: customers beam (closed-eye grin) when they finish and give a pleased smile when
+  part of their order arrives. People breathe and glance around when they're standing or sitting.
+- **Rushes are a surprise** now (see Step 10 above): random start time, no warnings.
+- The parts are `models/characters/*.obj`, built by a script from smooth shapes; Godot imports
+  them the first time the editor opens the project (a few seconds).
+
 ## Adding content in the Inspector
 - New tea / coffee / food: right-click `data/teas/`, `data/coffee/` or `data/food/` > Create New >
   Resource > TeaRecipe, CoffeeRecipe or FoodRecipe. Give it a unique `id`. GameManager picks up
@@ -226,6 +285,7 @@ Esc or Close shuts the computer.
 - New swatch colour: add a hex code to a palette in `resources/character_appearance.gd`.
 - New hair style / accessory: add it to the enum in `character_appearance.gd`, then add a child
   node with the same name under HeadPivot/Hair or HeadPivot/Accessories in `character_model.tscn`.
+  A hairstyle folder holds two meshes, `Hair` and `UnderHat` (the same hair tucked under a hat).
 - Anything usable: add an Area3D with `scenes/interaction/interactable.gd` + a CollisionShape3D
   as a child of the object, set its prompt text, and connect its `interacted` signal.
 - New shop item: right-click `data/upgrades/` > Create New > Resource > UpgradeItem. Pick a

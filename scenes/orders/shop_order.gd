@@ -15,6 +15,11 @@ var is_practice: bool = false
 var customer: Customer = null
 
 
+## The menu price before the tip, e.g. $7 for an Iced Earl Grey with Oat Milk.
+func get_price() -> int:
+	return recipe.get_price(temperature, extras) if recipe else 0
+
+
 func get_text() -> String:
 	if recipe == null:
 		return "?"
@@ -23,6 +28,11 @@ func get_text() -> String:
 
 func is_food() -> bool:
 	return recipe != null and recipe.get_category() == MenuItem.Category.FOOD
+
+
+## Something from the Accessory Shelf to take home.
+func is_retail() -> bool:
+	return recipe != null and recipe.get_category() == MenuItem.Category.RETAIL
 
 
 ## Is this cup or plate the thing that was ordered? (Add-ins and temperature only trim the tip.)

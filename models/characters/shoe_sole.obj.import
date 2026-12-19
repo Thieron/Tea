@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://y1hvqrovnnsc"
+path="res://.godot/imported/shoe_sole.obj-0238ef85acaa2d19bbd0d824696f1cea.mesh"
+
+[deps]
+
+files=["res://.godot/imported/shoe_sole.obj-0238ef85acaa2d19bbd0d824696f1cea.mesh"]
+
+source_file="res://models/characters/shoe_sole.obj"
+dest_files=["res://.godot/imported/shoe_sole.obj-0238ef85acaa2d19bbd0d824696f1cea.mesh", "res://.godot/imported/shoe_sole.obj-0238ef85acaa2d19bbd0d824696f1cea.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

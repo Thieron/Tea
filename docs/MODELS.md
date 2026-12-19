@@ -109,6 +109,11 @@ until bought and pops in when you buy it. Optional extras on the same script: `b
 
 ## 6. Characters (player, customers, people outside)
 
+The character is a set of rigid parts on a simple rig (hips, knees, shoulders, neck), so it
+animates without bones. The parts are `models/characters/*.obj` (sculpted, smooth meshes; the
+face is painted-on shapes laid on the head). To replace one, drop your own .obj or .glb mesh in and
+point that MeshInstance3D's `mesh` at it; keep the node name and its colour group.
+
 Styles are child nodes named after their enum value (e.g. `TwinBuns`) in `HeadPivot/Hair`,
 `HeadPivot/Face/Eyes`, `HeadPivot/Face/Mouths`, `HeadPivot/Face/Cheeks`, `HeadPivot/FacialHair`,
 `HeadPivot/Accessories`, `Body/Tops`, `Body/Aprons` and `Body/Bottoms`, so you can replace one

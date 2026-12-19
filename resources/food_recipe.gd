@@ -9,7 +9,7 @@ extends MenuItem
 ## To add food: right-click "data/food/" > Create New > Resource > FoodRecipe.
 
 enum Prep { READY, OVEN, GRIDDLE }
-enum Shape { SLICE, MUFFIN, CROISSANT, COOKIES, TOAST, SANDWICH, TART, MOCHI }
+enum Shape { SLICE, MUFFIN, CROISSANT, COOKIES, TOAST, SANDWICH, TART, MOCHI, SHORTCAKE, CHEESECAKE }
 
 @export_group("Food")
 @export var prep: Prep = Prep.READY

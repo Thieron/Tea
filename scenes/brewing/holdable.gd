@@ -15,12 +15,14 @@ const KIND_KETTLE: int = 8
 const KIND_CARAFE: int = 16
 const KIND_PITCHER: int = 32
 const KIND_PLATE: int = 64
-const ALL_KINDS: int = 127
+## Take-home goods from the Accessory Shelf (mugs, gift teapots, bags of tea and coffee).
+const KIND_GOODS: int = 128
+const ALL_KINDS: int = 255
 ## Every Holdable joins this group so CounterSaver can find them.
 const GROUP := &"holdables"
 
 ## What kind of item this is. PlacementSpots use it to decide what they accept.
-@export_flags("Cup", "Teapot", "Tin", "Kettle", "Coffee Pot", "Milk Pitcher", "Plate") var kind: int = KIND_CUP
+@export_flags("Cup", "Teapot", "Tin", "Kettle", "Coffee Pot", "Milk Pitcher", "Plate", "Goods") var kind: int = KIND_CUP
 @export var item_name: String = "item"
 ## Where the item sits in your hand, relative to the player's HoldPoint.
 @export var hold_offset: Vector3 = Vector3.ZERO

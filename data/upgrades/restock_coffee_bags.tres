@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_coffee_bags"
+display_name = "Coffee Bean Bags"
+description = "Six bags of house-roasted beans to sell."
+category = 0
+price = 30
+swatch_color = Color(0.290196, 0.184314, 0.133333, 1)
+sort_order = 23
+stock_item_id = &"coffee_bags"
+stock_amount = 6
+requires_upgrade_id = &"accessory_shelf"

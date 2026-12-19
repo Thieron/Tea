@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"extra_teapot"
 display_name = "Second Teapot"
-description = "Brew two teas at once. It sits on the back counter."
+description = "Brew two teas at once. It sits next to the first one on the green prep mat."
 category = 1
 price = 80
 swatch_color = Color(0.65098, 0.827451, 0.847059, 1)

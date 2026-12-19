@@ -56,10 +56,12 @@ const COFFEE_BEANS := &"coffee_beans"
 ## Bought at the computer: every served order leaves an extra $1.
 const TIP_JAR_UPGRADE := &"tip_jar"
 const TIP_JAR_BONUS: int = 1
-## Extra cash for every order served during a rush.
+## Customers tip this much more during a rush (it's folded into the tip; rushes aren't announced).
 const RUSH_BONUS: int = 2
 
 const STARTING_CASH: int = 50
+## The counter bell is a tutorial: this many practice orders per game, then it's real customers.
+const TUTORIAL_PRACTICE_ORDERS: int = 2
 const STARTING_XP: int = 0
 const STARTING_INVENTORY := {
 	&"cups": 20,
@@ -86,6 +88,8 @@ var xp: int = STARTING_XP
 ## Every XP ever earned, never goes down.
 var lifetime_xp: int = 0
 var drinks_served: int = 0
+## Practice orders rung on the counter bell. It's a tutorial: only TUTORIAL_PRACTICE_ORDERS per game.
+var practice_orders_rung: int = 0
 var inventory: Dictionary[StringName, int] = {}
 ## Used as sets: the keys matter, the values are always true.
 var unlocked_recipe_ids: Dictionary[StringName, bool] = {}
@@ -431,6 +435,36 @@ func get_orderable_recipes(category: int = -1) -> Array[MenuItem]:
 	return result
 
 
+## Take-home goods a customer could ask for right now. Empty without the Accessory Shelf.
+## Mugs and gift teapots while in stock, loose-leaf for each tea on today's menu (while there are
+## bags), and coffee beans only once coffee is on the menu.
+func get_available_retail() -> Array[RetailItem]:
+	var result: Array[RetailItem] = []
+	if not has_upgrade(RetailItem.SHELF_UPGRADE):
+		return result
+	var weights: Dictionary = RetailItem.WEIGHTS
+	if has_item(RetailItem.stock_id(RetailItem.Kind.MUG)):
+		result.append(RetailItem.with_weight(RetailItem.make(RetailItem.Kind.MUG), weights[RetailItem.Kind.MUG]))
+	if has_item(RetailItem.stock_id(RetailItem.Kind.TEAPOT)):
+		result.append(RetailItem.with_weight(RetailItem.make(RetailItem.Kind.TEAPOT), weights[RetailItem.Kind.TEAPOT]))
+	if has_item(RetailItem.stock_id(RetailItem.Kind.LOOSE_TEA)):
+		var teas: Array[MenuItem] = get_available_recipes(MenuItem.Category.TEA)
+		for recipe: MenuItem in teas:
+			var tea_recipe := recipe as TeaRecipe
+			if tea_recipe:
+				var share: float = float(weights[RetailItem.Kind.LOOSE_TEA]) / teas.size()
+				result.append(RetailItem.with_weight(RetailItem.make(RetailItem.Kind.LOOSE_TEA, tea_recipe), share))
+	if has_item(RetailItem.stock_id(RetailItem.Kind.COFFEE_BAG)) and is_coffee_on_menu():
+		result.append(RetailItem.with_weight(RetailItem.make(RetailItem.Kind.COFFEE_BAG),
+			weights[RetailItem.Kind.COFFEE_BAG]))
+	return result
+
+
+## Coffee beans are only sold from the Accessory Shelf once there's coffee on the menu.
+func is_coffee_on_menu() -> bool:
+	return not get_available_recipes(MenuItem.Category.COFFEE).is_empty()
+
+
 ## Drinks only (tea and coffee).
 func get_orderable_drinks() -> Array[MenuItem]:
 	var result: Array[MenuItem] = []
@@ -573,15 +607,23 @@ func try_buy_upgrade(upgrade_id: StringName, price: int) -> bool:
 
 # --- Orders -----------------------------------------------------------------
 
+## How the last served order added up, for the "+$" toast:
+## {"price": menu price, "tip": tip, "tip_jar": tip jar bonus, "rush": rush hour bonus}.
+var last_sale: Dictionary = {}
+
+
 ## Call when a customer accepts an order. Pays out cash + XP and returns the cash earned.
-func serve_order(recipe: MenuItem, extras: int, tip_multiplier: float) -> int:
+## extras and temperature: what the customer asked for and actually got (that's what they pay for).
+func serve_order(recipe: MenuItem, extras: int, tip_multiplier: float,
+		temperature: MenuItem.Temperature = MenuItem.Temperature.HOT) -> int:
 	if recipe == null:
 		return 0
-	var cash_earned := recipe.get_payout(extras, tip_multiplier)
-	if has_upgrade(TIP_JAR_UPGRADE):
-		cash_earned += TIP_JAR_BONUS
-	if ShopClock.is_rush_hour():
-		cash_earned += RUSH_BONUS
+	var price := recipe.get_price(temperature, extras)
+	var tip := recipe.get_tip(tip_multiplier)
+	var tip_jar := TIP_JAR_BONUS if has_upgrade(TIP_JAR_UPGRADE) else 0
+	var rush := RUSH_BONUS if ShopClock.is_rush_hour() else 0
+	last_sale = {"price": price, "tip": tip + rush, "tip_jar": tip_jar}
+	var cash_earned := price + tip + tip_jar + rush
 	var xp_earned := recipe.xp_reward
 	drinks_served += 1
 	add_cash(cash_earned)
@@ -728,6 +770,7 @@ func save_game() -> bool:
 		"xp": xp,
 		"lifetime_xp": lifetime_xp,
 		"drinks_served": drinks_served,
+		"practice_orders_rung": practice_orders_rung,
 		"inventory": inventory_out,
 		"unlocked_recipes": _ids_to_strings(unlocked_recipe_ids),
 		"unlocked_addins": _ids_to_strings(unlocked_addin_ids),
@@ -773,6 +816,7 @@ func _apply_save_data(data: Dictionary) -> void:
 	xp = maxi(int(data.get("xp", STARTING_XP)), 0)
 	lifetime_xp = maxi(int(data.get("lifetime_xp", xp)), xp)
 	drinks_served = maxi(int(data.get("drinks_served", 0)), 0)
+	practice_orders_rung = maxi(int(data.get("practice_orders_rung", 0)), 0)
 
 	var saved_inventory: Variant = data.get("inventory", {})
 	if saved_inventory is Dictionary:
@@ -843,6 +887,7 @@ func _apply_defaults() -> void:
 	xp = STARTING_XP
 	lifetime_xp = 0
 	drinks_served = 0
+	practice_orders_rung = 0
 	inventory.clear()
 	for item_id: StringName in STARTING_INVENTORY:
 		inventory[item_id] = STARTING_INVENTORY[item_id]

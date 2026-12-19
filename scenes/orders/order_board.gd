@@ -18,6 +18,8 @@ signal needs_cooking(plate: Plate)
 const GROUP := &"order_board"
 ## Chance that a customer who orders a drink also wants something to eat (once food is on the menu).
 const FOOD_CHANCE: float = 0.45
+## With the Accessory Shelf, how often a customer also wants something to take home.
+const RETAIL_CHANCE: float = 0.25
 ## Seasonal specials are this many times more popular while they're around.
 const SEASONAL_POPULARITY: float = 2.5
 
@@ -64,12 +66,21 @@ func count_practice_orders() -> int:
 	return count
 
 
+func practice_orders_left() -> int:
+	return maxi(GameManager.TUTORIAL_PRACTICE_ORDERS - GameManager.practice_orders_rung, 0)
+
+
 func can_add_practice_order() -> bool:
-	return count_practice_orders() < max_practice_orders and not GameManager.get_orderable_recipes().is_empty()
+	return practice_orders_left() > 0 and count_practice_orders() < max_practice_orders \
+		and not GameManager.get_orderable_recipes().is_empty()
 
 
 ## A practice order for anything on the menu that can be made right now.
 func create_random_order(seat_index: int = -1, is_practice: bool = false, customer: Customer = null) -> ShopOrder:
+	if is_practice:
+		if practice_orders_left() <= 0:
+			return null
+		GameManager.practice_orders_rung += 1
 	var options: Array[MenuItem] = GameManager.get_orderable_recipes()
 	if options.is_empty():
 		return null
@@ -86,6 +97,12 @@ func create_visit_orders(seat_index: int, customer: Customer) -> Array[ShopOrder
 		result.append(create_order_for(_pick_weighted(drinks), seat_index, false, customer))
 	if not foods.is_empty() and (drinks.is_empty() or _rng.randf() < FOOD_CHANCE):
 		result.append(create_order_for(_pick_weighted(foods), seat_index, false, customer))
+	# Something to take home from the Accessory Shelf (only what's in stock and on the menu now).
+	if not result.is_empty() and _rng.randf() < RETAIL_CHANCE:
+		var goods: Array[MenuItem] = []
+		goods.assign(GameManager.get_available_retail())
+		if not goods.is_empty():
+			result.append(create_order_for(_pick_weighted(goods), seat_index, false, customer))
 	return result
 
 
@@ -131,8 +148,12 @@ func try_serve(item: Holdable, spot: ServingSpot) -> bool:
 		return false
 	var mistakes := order.describe_mistakes(item)
 	var tip := order.quality_for(item) * order.accuracy_for(item)
+	# They pay for the add-ins they asked for and got, and for ice if it's iced as asked.
 	var paid_extras: int = (order.extras & cup.extras) if cup else 0
-	var cash: int = GameManager.serve_order(order.recipe, paid_extras, tip)
+	var paid_temperature := MenuItem.Temperature.HOT
+	if cup and order.temperature == MenuItem.Temperature.ICED and cup.get_temperature() == MenuItem.Temperature.ICED:
+		paid_temperature = MenuItem.Temperature.ICED
+	var cash: int = GameManager.serve_order(order.recipe, paid_extras, tip, paid_temperature)
 	orders.erase(order)
 	order_removed.emit(order)
 	order_completed.emit(order, cash, order.recipe.xp_reward, mistakes)

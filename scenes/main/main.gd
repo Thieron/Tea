@@ -7,6 +7,9 @@ extends Node3D
 ## the Player and TeaShop are set to Pausable in main.tscn.
 
 const MAIN_MENU_SCENE := "res://scenes/main/main_menu.tscn"
+const PATIO_UPGRADE := &"patio_tables"
+## Bonuses shown after the price in the "+$" toast, in this order.
+const SALE_EXTRAS := {"tip": "tip", "tip_jar": "tip jar"}
 
 @onready var player: Player = $Player
 @onready var hud: HUD = $UI/HUD
@@ -38,8 +41,6 @@ func _ready() -> void:
 	creator.closed.connect(_on_creator_closed)
 	hours_board.hours_requested.connect(_open_hours_panel)
 	calendar.read_requested.connect(_on_calendar_read)
-	ShopClock.rush_started.connect(_on_rush_started)
-	ShopClock.rush_ended.connect(_on_rush_ended)
 	hours_panel.closed.connect(_on_hours_panel_closed)
 	pos_interactable.interacted.connect(_on_pos_used)
 	computer.closed.connect(_on_computer_closed)
@@ -84,6 +85,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key.keycode == KEY_F11:
 			if ShopClock.is_open:
 				ShopClock.debug_start_rush()
+				hud.show_toast("Test: a rush starts now (players never see this message).", 3.0)
 			else:
 				hud.show_toast("Test: open the shop first, then press F11 for a rush.", 3.0)
 			return
@@ -166,16 +168,32 @@ func _on_computer_closed() -> void:
 
 func _on_order_added(order: ShopOrder) -> void:
 	if order.is_practice:
-		hud.show_toast("Practice order: %s" % order.get_text())
+		var left: int = order_board.practice_orders_left()
+		var tail := "%d practice left." % left if left > 0 else "That's the last practice one!"
+		hud.show_toast("Practice order: %s. %s" % [order.get_text(), tail], 3.5)
 	else:
 		hud.show_toast("%s would like %s" % [CustomerSeat.place_name_for(order.seat_index), order.get_text()], 3.5)
 
 
 func _on_order_completed(_order: ShopOrder, cash: int, xp: int, mistakes: PackedStringArray) -> void:
+	var paid := "+$%d %s  +%d XP" % [cash, _sale_breakdown(), xp]
 	if mistakes.is_empty():
-		hud.show_toast("Perfect!  +$%d  +%d XP" % [cash, xp])
+		hud.show_toast("Perfect!  " + paid)
 	else:
-		hud.show_toast("+$%d  +%d XP  (%s)" % [cash, xp, ", ".join(mistakes)], 3.5)
+		hud.show_toast("%s  (%s)" % [paid, ", ".join(mistakes)], 3.5)
+
+
+## e.g. "(7 + 3 tip + 1 tip jar)" in dollars: the menu price first, so it matches the board and the order list.
+func _sale_breakdown() -> String:
+	var sale: Dictionary = GameManager.last_sale
+	if sale.is_empty():
+		return ""
+	var parts := PackedStringArray(["$%d" % int(sale.get("price", 0))])
+	for key: String in SALE_EXTRAS:
+		var amount := int(sale.get(key, 0))
+		if amount > 0:
+			parts.append("$%d %s" % [amount, SALE_EXTRAS[key]])
+	return "(%s)" % " + ".join(parts)
 
 
 func _on_served_at_wrong_seat(_item: Holdable, order: ShopOrder) -> void:
@@ -183,6 +201,10 @@ func _on_served_at_wrong_seat(_item: Holdable, order: ShopOrder) -> void:
 
 
 func _on_wrong_item_served(item: Holdable) -> void:
+	var bag := item as RetailGood
+	if bag and bag.is_empty_bag():
+		hud.show_toast("Fill the bag first: hold it and use a tea tin on the back shelf.", 3.5)
+		return
 	hud.show_toast("Nobody ordered %s. Check the order list (top right)." % item.describe(), 3.5)
 
 
@@ -204,15 +226,13 @@ func _on_season_changed(_season: int) -> void:
 
 
 func _on_day_started(_day: int) -> void:
+	# (Rushes are a surprise, so the morning message never mentions them.)
 	var weather := _weather_line()
-	var rush := ""
-	if ShopClock.has_rush_today():
-		rush = " Busy day ahead: %s." % ShopClock.get_rush_text().to_lower()
 	if _new_season:
 		_new_season = false
-		hud.show_toast("%s is here! %s %s%s" % [ShopClock.get_season_name(), _seasonal_menu_line(), weather, rush], 7.0)
+		hud.show_toast("%s is here! %s %s" % [ShopClock.get_season_name(), _seasonal_menu_line(), weather], 7.0)
 		return
-	hud.show_toast("Good morning! %s. %s%s Open until %s." % [ShopClock.get_date_text(), weather, rush,
+	hud.show_toast("Good morning! %s. %s Open until %s." % [ShopClock.get_date_text(), weather,
 		ShopClock.format_time(ShopClock.close_minute)], 5.0)
 
 
@@ -220,27 +240,14 @@ func _on_calendar_read(text: String) -> void:
 	hud.show_toast(text, 6.0)
 
 
-func _on_rush_started() -> void:
-	Audio.play(&"desk_bell", null, -2.0)
-	hud.show_toast("%s! Customers are pouring in. Every order pays $%d extra until it's over." % [
-		ShopClock.rush_name, GameManager.RUSH_BONUS], 5.0)
-
-
-func _on_rush_ended(served: int) -> void:
-	if not ShopClock.is_open:
-		return  # Closing time; the day summary says it all.
-	if served > 0:
-		hud.show_toast("Phew, the %s is over. You served %d during it!" % [ShopClock.rush_name.to_lower(), served], 4.5)
-	else:
-		hud.show_toast("The %s has died down." % ShopClock.rush_name.to_lower(), 3.5)
-
-
 func _weather_line() -> String:
+	# Only mention the patio once it's been bought.
+	var has_patio := GameManager.has_upgrade(PATIO_UPGRADE)
 	match ShopClock.weather:
 		Seasons.Weather.RAINY:
-			return "It's raining, so the patio's closed today."
+			return "It's raining, so the patio's closed today." if has_patio else "A rainy one today."
 		Seasons.Weather.SNOWY:
-			return "It's snowing! The patio's closed today."
+			return "It's snowing! The patio's closed today." if has_patio else "It's snowing!"
 		Seasons.Weather.FOGGY:
 			return "A foggy one today."
 		Seasons.Weather.CLOUDY:

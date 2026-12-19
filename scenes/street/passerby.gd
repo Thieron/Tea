@@ -27,7 +27,7 @@ func setup(start: Vector3, walk_direction: float, walk_speed: float, path_end_x:
 func _ready() -> void:
 	_rng.randomize()
 	var look := CharacterAppearance.new()
-	look.randomize_look(_rng, false)  # Passersby aren't baristas: no apron.
+	look.randomize_look(_rng, false, ShopClock.get_season(), ShopClock.is_wet())  # No apron; dressed for the weather.
 	_model.apply_appearance(look)
 	# The model faces -Z; turn it to face the way they're walking.
 	rotation.y = -PI / 2.0 if direction > 0.0 else PI / 2.0

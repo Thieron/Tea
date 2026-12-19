@@ -238,7 +238,7 @@ outside = true
 [node name="SpotW" parent="Table1" instance=ExtResource("3_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.165, 0.62, 0.03)
 seat_index = 20
-accepts = 65
+accepts = 193
 coaster_color = Color(0.784314, 0.392157, 0.247059, 1)
 
 [node name="ChairE" type="CSGCombiner3D" parent="Table1"]
@@ -314,7 +314,7 @@ outside = true
 [node name="SpotE" parent="Table1" instance=ExtResource("3_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, 0.62, 0.03)
 seat_index = 21
-accepts = 65
+accepts = 193
 coaster_color = Color(0.784314, 0.392157, 0.247059, 1)
 
 [node name="Table2" type="Node3D" parent="."]
@@ -458,7 +458,7 @@ outside = true
 [node name="SpotW" parent="Table2" instance=ExtResource("3_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.165, 0.62, 0.03)
 seat_index = 22
-accepts = 65
+accepts = 193
 coaster_color = Color(0.784314, 0.392157, 0.247059, 1)
 
 [node name="ChairE" type="CSGCombiner3D" parent="Table2"]
@@ -534,5 +534,5 @@ outside = true
 [node name="SpotE" parent="Table2" instance=ExtResource("3_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, 0.62, 0.03)
 seat_index = 23
-accepts = 65
+accepts = 193
 coaster_color = Color(0.784314, 0.392157, 0.247059, 1)

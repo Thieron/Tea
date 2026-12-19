@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_tea_bags"
+display_name = "Loose-Leaf Bags"
+description = "Ten empty kraft bags. Fill them from your tea tins."
+category = 0
+price = 20
+swatch_color = Color(0.788235, 0.658824, 0.470588, 1)
+sort_order = 22
+stock_item_id = &"tea_bags"
+stock_amount = 10
+requires_upgrade_id = &"accessory_shelf"

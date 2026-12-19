@@ -78,6 +78,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		_try_interact()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("swap"):
+		_try_swap()
+		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
@@ -229,3 +232,30 @@ func _try_interact() -> void:
 	var target := get_focused_interactable()
 	if target:
 		target.interact(self)
+
+
+## The item you're looking at, if R (swap) would trade it for the one in your hands: it sits on
+## a counter spot that also takes what you're holding. Customers' serving spots don't count.
+func get_swap_target() -> Holdable:
+	var target := get_focused_interactable() as Holdable
+	var held := held_item as Holdable
+	if target == null or held == null or target == held or target.is_delivered():
+		return null
+	var spot := target.current_spot
+	if spot == null or spot is ServingSpot or not target.is_focusable(self):
+		return null
+	if not spot.is_visible_in_tree() or not spot.accepts_item(held):
+		return null
+	return target
+
+
+## Puts down what you're holding where the item you're looking at was, and picks that one up.
+func _try_swap() -> void:
+	var target := get_swap_target()
+	if target == null:
+		return
+	var spot := target.current_spot
+	var held := release_held() as Holdable
+	target.pick_up(self)
+	spot.place(held)
+	Audio.play(&"place", spot, -3.0)

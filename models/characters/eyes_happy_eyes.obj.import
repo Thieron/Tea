@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ccvtcgm6qu50n"
+path="res://.godot/imported/eyes_happy_eyes.obj-aab38d1574caafb733698688a505da36.mesh"
+
+[deps]
+
+files=["res://.godot/imported/eyes_happy_eyes.obj-aab38d1574caafb733698688a505da36.mesh"]
+
+source_file="res://models/characters/eyes_happy_eyes.obj"
+dest_files=["res://.godot/imported/eyes_happy_eyes.obj-aab38d1574caafb733698688a505da36.mesh", "res://.godot/imported/eyes_happy_eyes.obj-aab38d1574caafb733698688a505da36.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

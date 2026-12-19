@@ -68,6 +68,42 @@ static func build(parent: Node3D, shape: FoodRecipe.Shape, main_material: Materi
 				var angle := i * TAU / 3.0
 				_add(parent, _sphere(0.024), colors[i], Vector3(cos(angle) * 0.03, 0.02, sin(angle) * 0.03),
 					Vector3.ZERO, Vector3(1.0, 0.8, 1.0))
+		FoodRecipe.Shape.SHORTCAKE:
+			# A square stack: golden sponge, cream and sliced berries, sponge, whipped cream,
+			# then strawberries, tip up, on top. main = the cream, accent = the strawberries.
+			var sponge := make_material(SPONGE_COLOR)
+			_add(parent, _box(0.072, 0.024, 0.062), sponge, Vector3(0.0, 0.012, 0.0))
+			_add(parent, _box(0.074, 0.012, 0.064), main_material, Vector3(0.0, 0.03, 0.0))
+			for i in 3:
+				_add(parent, _box(0.016, 0.009, 0.004), accent_material, Vector3((i - 1) * 0.024, 0.03, 0.033))
+			_add(parent, _box(0.072, 0.022, 0.062), sponge, Vector3(0.0, 0.047, 0.0))
+			_add(parent, _box(0.074, 0.01, 0.064), main_material, Vector3(0.0, 0.063, 0.0))
+			for i in 2:
+				var x := -0.016 + i * 0.032
+				_add(parent, _sphere(0.011), main_material, Vector3(x, 0.07, -0.016))
+				_add(parent, _cylinder(0.002, 0.012, 0.024), accent_material, Vector3(x, 0.08, 0.012))
+		FoodRecipe.Shape.CHEESECAKE:
+			# A tall smooth wedge on a biscuit crust, with berry sauce on top running down the front.
+			# main = the cheesecake, accent = the berry sauce.
+			var crust := PrismMesh.new()
+			crust.size = Vector3(0.1, 0.11, 0.014)
+			crust.left_to_right = 0.5
+			_add(parent, crust, make_material(CRUST_COLOR, 0.9), Vector3(0.0, 0.007, 0.0), Vector3(-90.0, 0.0, 0.0))
+			var body := PrismMesh.new()
+			body.size = Vector3(0.096, 0.106, 0.05)
+			body.left_to_right = 0.5
+			_add(parent, body, main_material, Vector3(0.0, 0.039, 0.0), Vector3(-90.0, 0.0, 0.0))
+			var sauce := PrismMesh.new()
+			sauce.size = Vector3(0.098, 0.108, 0.006)
+			sauce.left_to_right = 0.5
+			_add(parent, sauce, accent_material, Vector3(0.0, 0.067, 0.0), Vector3(-90.0, 0.0, 0.0))
+			for i in 3:
+				_add(parent, _box(0.008, 0.016 + i * 0.006, 0.003), accent_material,
+					Vector3((i - 1) * 0.026, 0.058 - i * 0.003, 0.0545))
+
+
+const SPONGE_COLOR := Color("e3b866")
+const CRUST_COLOR := Color("a8743f")
 
 
 static func make_material(color: Color, roughness: float = 0.75) -> StandardMaterial3D:
@@ -96,6 +132,12 @@ static func _sphere(radius: float) -> SphereMesh:
 	sphere.radial_segments = 12
 	sphere.rings = 6
 	return sphere
+
+
+static func _box(x: float, y: float, z: float) -> BoxMesh:
+	var box := BoxMesh.new()
+	box.size = Vector3(x, y, z)
+	return box
 
 
 static func _cylinder(top: float, bottom: float, height: float) -> CylinderMesh:

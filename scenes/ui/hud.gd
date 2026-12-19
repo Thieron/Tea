@@ -87,6 +87,10 @@ func _process(_delta: float) -> void:
 	if target:
 		_prompt.text = "[E]  %s" % target.get_prompt(player)
 		_prompt.modulate = PROMPT_READY if target.can_interact(player) else PROMPT_HINT
+		var swap_target: Holdable = player.get_swap_target()
+		if swap_target:
+			_prompt.text += "     [R]  Swap for %s" % swap_target.describe()
+			_prompt.modulate = PROMPT_READY
 	_prompt.visible = _gameplay_visible and target != null and _prompt.text != "[E]  "
 	var held: Holdable = (player.held_item as Holdable) if player else null
 	_held_label.visible = _gameplay_visible and held != null
@@ -166,8 +170,6 @@ func _on_weather_changed(_weather: int) -> void:
 func _update_clock() -> void:
 	var state := "OPEN" if ShopClock.is_open else "CLOSED"
 	var text := "%s  ·  %s  ·  %s" % [ShopClock.get_weather_name(), ShopClock.format_time(ShopClock.minute), state]
-	if ShopClock.is_rush_hour():
-		text += "  ·  RUSH HOUR"
 	_clock_label.text = text
 
 
@@ -196,7 +198,7 @@ func _rebuild_orders() -> void:
 	for order: ShopOrder in order_board.orders:
 		var label := Label.new()
 		var where := "Practice" if order.is_practice else CustomerSeat.place_name_for(order.seat_index)
-		label.text = "%s:  %s" % [where, order.get_text()]
+		label.text = "%s:  %s  ($%d)" % [where, order.get_text(), order.get_price()]
 		_orders_list.add_child(label)
 	_orders_panel.show()
 	_orders_panel.reset_size()  # Shrink back after orders are served.

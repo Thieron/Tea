@@ -15,6 +15,7 @@ static func ensure_actions() -> void:
 	_ensure(&"sprint", [_key(KEY_SHIFT)])
 	_ensure(&"jump", [_key(KEY_SPACE)])
 	_ensure(&"interact", [_key(KEY_E), _mouse(MOUSE_BUTTON_LEFT)])
+	_ensure(&"swap", [_key(KEY_R), _mouse(MOUSE_BUTTON_RIGHT)])
 	_ensure(&"pause", [_key(KEY_ESCAPE)])
 
 

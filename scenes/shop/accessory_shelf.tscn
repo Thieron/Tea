@@ -1,0 +1,507 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/retail_source.gd" id="1_retailsour"]
+[ext_resource type="Script" path="res://scenes/shop/owned_decoration.gd" id="2_owneddecor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat0"]
+albedo_color = Color(0.478431, 0.258824, 0.156863, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat1"]
+albedo_color = Color(0.356863, 0.227451, 0.14902, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat2"]
+albedo_color = Color(0.788235, 0.658824, 0.470588, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat3"]
+albedo_color = Color(0.670588, 0.560784, 0.4, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat4"]
+albedo_color = Color(0.964706, 0.945098, 0.905882, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat5"]
+albedo_color = Color(0.65098, 0.827451, 0.847059, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat6"]
+albedo_color = Color(0.290196, 0.184314, 0.133333, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat7"]
+albedo_color = Color(0.788235, 0.635294, 0.419608, 1)
+roughness = 0.8
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat8"]
+albedo_color = Color(0.168627, 0.227451, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shop_mugs"]
+size = Vector3(1.22, 0.36, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat9"]
+albedo_color = Color(0.784314, 0.392157, 0.247059, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shop_mesh0"]
+top_radius = 0.04
+bottom_radius = 0.036
+height = 0.09
+radial_segments = 16
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_shop_mesh1"]
+inner_radius = 0.018
+outer_radius = 0.027
+rings = 12
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat10"]
+albedo_color = Color(0.184314, 0.419608, 0.368627, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat11"]
+albedo_color = Color(0.94902, 0.788235, 0.298039, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat12"]
+albedo_color = Color(0.243137, 0.290196, 0.478431, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat13"]
+albedo_color = Color(0.909804, 0.639216, 0.709804, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shop_mat14"]
+albedo_color = Color(0.560784, 0.658824, 0.462745, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_shop_mesh2"]
+size = Vector3(0.16, 0.05, 0.006)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shop_teapots"]
+size = Vector3(0.6, 0.36, 0.32)
+
+[sub_resource type="SphereMesh" id="SphereMesh_shop_mesh3"]
+radius = 0.07
+height = 0.14
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shop_mesh4"]
+top_radius = 0.036
+bottom_radius = 0.04
+height = 0.02
+radial_segments = 16
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_shop_mesh5"]
+radius = 0.012
+height = 0.024
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_shop_mesh6"]
+top_radius = 0.008
+bottom_radius = 0.013
+height = 0.07
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shop_coffee"]
+size = Vector3(0.6, 0.36, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shop_mesh7"]
+size = Vector3(0.085, 0.13, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shop_mesh8"]
+size = Vector3(0.06, 0.055, 0.003)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shop_teabags"]
+size = Vector3(1.22, 0.36, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shop_mesh9"]
+size = Vector3(0.08, 0.12, 0.045)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shop_mesh10"]
+size = Vector3(0.082, 0.018, 0.022)
+
+[node name="AccessoryShelf" type="Node3D" groups=["navigation_geometry"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.8, 0, 0.95)
+script = ExtResource("2_owneddecor")
+upgrade_id = &"accessory_shelf"
+toggle_collision = true
+
+[node name="Back" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.615, -0.17)
+size = Vector3(1.3, 1.23, 0.02)
+material = SubResource("StandardMaterial3D_shop_mat1")
+
+[node name="SideL" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.635, 0.615, 0)
+size = Vector3(0.03, 1.23, 0.36)
+material = SubResource("StandardMaterial3D_shop_mat0")
+
+[node name="SideR" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.635, 0.615, 0)
+size = Vector3(0.03, 1.23, 0.36)
+material = SubResource("StandardMaterial3D_shop_mat0")
+
+[node name="Board1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+size = Vector3(1.3, 0.03, 0.36)
+material = SubResource("StandardMaterial3D_shop_mat0")
+
+[node name="Board2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.435, 0)
+size = Vector3(1.3, 0.03, 0.36)
+material = SubResource("StandardMaterial3D_shop_mat0")
+
+[node name="Board3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+size = Vector3(1.3, 0.03, 0.36)
+material = SubResource("StandardMaterial3D_shop_mat0")
+
+[node name="Board4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.215, 0)
+size = Vector3(1.3, 0.03, 0.36)
+material = SubResource("StandardMaterial3D_shop_mat0")
+
+[node name="Kick" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0225, 0.17)
+size = Vector3(1.24, 0.045, 0.02)
+material = SubResource("StandardMaterial3D_shop_mat1")
+
+[node name="Mugs" type="Area3D" parent="."]
+script = ExtResource("1_retailsour")
+goods_kind = 0
+take_name = "a shop mug"
+plural_name = "shop mugs"
+per_piece = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Mugs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0.02)
+shape = SubResource("BoxShape3D_shop_mugs")
+
+[node name="Stock" type="Node3D" parent="Mugs"]
+
+[node name="Mug1" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.885, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh0")
+material_override = SubResource("StandardMaterial3D_shop_mat9")
+
+[node name="Handle1" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.454, 0.888, 0.02)
+mesh = SubResource("TorusMesh_shop_mesh1")
+material_override = SubResource("StandardMaterial3D_shop_mat9")
+
+[node name="Mug2" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.885, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh0")
+material_override = SubResource("StandardMaterial3D_shop_mat10")
+
+[node name="Handle2" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.254, 0.888, 0.02)
+mesh = SubResource("TorusMesh_shop_mesh1")
+material_override = SubResource("StandardMaterial3D_shop_mat10")
+
+[node name="Mug3" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.885, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh0")
+material_override = SubResource("StandardMaterial3D_shop_mat11")
+
+[node name="Handle3" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.054, 0.888, 0.02)
+mesh = SubResource("TorusMesh_shop_mesh1")
+material_override = SubResource("StandardMaterial3D_shop_mat11")
+
+[node name="Mug4" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.885, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh0")
+material_override = SubResource("StandardMaterial3D_shop_mat12")
+
+[node name="Handle4" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.146, 0.888, 0.02)
+mesh = SubResource("TorusMesh_shop_mesh1")
+material_override = SubResource("StandardMaterial3D_shop_mat12")
+
+[node name="Mug5" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.885, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh0")
+material_override = SubResource("StandardMaterial3D_shop_mat13")
+
+[node name="Handle5" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.346, 0.888, 0.02)
+mesh = SubResource("TorusMesh_shop_mesh1")
+material_override = SubResource("StandardMaterial3D_shop_mat13")
+
+[node name="Mug6" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.885, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh0")
+material_override = SubResource("StandardMaterial3D_shop_mat14")
+
+[node name="Handle6" type="MeshInstance3D" parent="Mugs/Stock"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.546, 0.888, 0.02)
+mesh = SubResource("TorusMesh_shop_mesh1")
+material_override = SubResource("StandardMaterial3D_shop_mat14")
+
+[node name="MugsTag" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.184)
+mesh = SubResource("BoxMesh_shop_mesh2")
+material_override = SubResource("StandardMaterial3D_shop_mat8")
+
+[node name="MugsPrice" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.188)
+double_sided = false
+modulate = Color(0.945098, 0.92549, 0.886275, 1)
+pixel_size = 0.0011
+font_size = 28
+outline_size = 0
+text = "Mugs $12"
+
+[node name="Teapots" type="Area3D" parent="."]
+script = ExtResource("1_retailsour")
+goods_kind = 1
+take_name = "a gift teapot"
+plural_name = "gift teapots"
+per_piece = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Teapots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.64, 0.02)
+shape = SubResource("BoxShape3D_shop_teapots")
+
+[node name="Stock" type="Node3D" parent="Teapots"]
+
+[node name="Pot1" type="MeshInstance3D" parent="Teapots/Stock"]
+transform = Transform3D(1, 0, 0, 0, 0.82, 0, 0, 0, 1, -0.47, 0.508, 0.02)
+mesh = SubResource("SphereMesh_shop_mesh3")
+material_override = SubResource("StandardMaterial3D_shop_mat5")
+
+[node name="Lid1" type="MeshInstance3D" parent="Teapots/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 0.565, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh4")
+material_override = SubResource("StandardMaterial3D_shop_mat5")
+
+[node name="Knob1" type="MeshInstance3D" parent="Teapots/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47, 0.58, 0.02)
+mesh = SubResource("SphereMesh_shop_mesh5")
+material_override = SubResource("StandardMaterial3D_shop_mat4")
+
+[node name="Spout1" type="MeshInstance3D" parent="Teapots/Stock"]
+transform = Transform3D(0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0, 0, 1, -0.39, 0.52, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh6")
+material_override = SubResource("StandardMaterial3D_shop_mat5")
+
+[node name="Pot2" type="MeshInstance3D" parent="Teapots/Stock"]
+transform = Transform3D(1, 0, 0, 0, 0.82, 0, 0, 0, 1, -0.17, 0.508, 0.02)
+mesh = SubResource("SphereMesh_shop_mesh3")
+material_override = SubResource("StandardMaterial3D_shop_mat5")
+
+[node name="Lid2" type="MeshInstance3D" parent="Teapots/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.565, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh4")
+material_override = SubResource("StandardMaterial3D_shop_mat5")
+
+[node name="Knob2" type="MeshInstance3D" parent="Teapots/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.58, 0.02)
+mesh = SubResource("SphereMesh_shop_mesh5")
+material_override = SubResource("StandardMaterial3D_shop_mat4")
+
+[node name="Spout2" type="MeshInstance3D" parent="Teapots/Stock"]
+transform = Transform3D(0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 0, 0, 1, -0.09, 0.52, 0.02)
+mesh = SubResource("CylinderMesh_shop_mesh6")
+material_override = SubResource("StandardMaterial3D_shop_mat5")
+
+[node name="TeapotsTag" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.41, 0.184)
+mesh = SubResource("BoxMesh_shop_mesh2")
+material_override = SubResource("StandardMaterial3D_shop_mat8")
+
+[node name="TeapotsPrice" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.41, 0.188)
+double_sided = false
+modulate = Color(0.945098, 0.92549, 0.886275, 1)
+pixel_size = 0.0011
+font_size = 28
+outline_size = 0
+text = "Teapots $24"
+
+[node name="Coffee" type="Area3D" parent="."]
+script = ExtResource("1_retailsour")
+goods_kind = 3
+take_name = "a bag of coffee beans"
+plural_name = "coffee beans"
+per_piece = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Coffee"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.64, 0.02)
+shape = SubResource("BoxShape3D_shop_coffee")
+
+[node name="Stock" type="Node3D" parent="Coffee"]
+
+[node name="Bag1" type="MeshInstance3D" parent="Coffee/Stock"]
+transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, 0.11, 0.515, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh7")
+material_override = SubResource("StandardMaterial3D_shop_mat6")
+
+[node name="Label1" type="MeshInstance3D" parent="Coffee/Stock"]
+transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, 0.11, 0.515, 0.047)
+mesh = SubResource("BoxMesh_shop_mesh8")
+material_override = SubResource("StandardMaterial3D_shop_mat4")
+
+[node name="Bag2" type="MeshInstance3D" parent="Coffee/Stock"]
+transform = Transform3D(0.99863, 0, 0.052336, 0, 1, 0, -0.052336, 0, 0.99863, 0.25, 0.515, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh7")
+material_override = SubResource("StandardMaterial3D_shop_mat6")
+
+[node name="Label2" type="MeshInstance3D" parent="Coffee/Stock"]
+transform = Transform3D(0.99863, 0, 0.052336, 0, 1, 0, -0.052336, 0, 0.99863, 0.25, 0.515, 0.047)
+mesh = SubResource("BoxMesh_shop_mesh8")
+material_override = SubResource("StandardMaterial3D_shop_mat4")
+
+[node name="Bag3" type="MeshInstance3D" parent="Coffee/Stock"]
+transform = Transform3D(0.999391, 0, -0.0348995, 0, 1, 0, 0.0348995, 0, 0.999391, 0.39, 0.515, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh7")
+material_override = SubResource("StandardMaterial3D_shop_mat6")
+
+[node name="Label3" type="MeshInstance3D" parent="Coffee/Stock"]
+transform = Transform3D(0.999391, 0, -0.0348995, 0, 1, 0, 0.0348995, 0, 0.999391, 0.39, 0.515, 0.047)
+mesh = SubResource("BoxMesh_shop_mesh8")
+material_override = SubResource("StandardMaterial3D_shop_mat4")
+
+[node name="Bag4" type="MeshInstance3D" parent="Coffee/Stock"]
+transform = Transform3D(0.992546, 0, -0.121869, 0, 1, 0, 0.121869, 0, 0.992546, 0.53, 0.515, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh7")
+material_override = SubResource("StandardMaterial3D_shop_mat6")
+
+[node name="Label4" type="MeshInstance3D" parent="Coffee/Stock"]
+transform = Transform3D(0.992546, 0, -0.121869, 0, 1, 0, 0.121869, 0, 0.992546, 0.53, 0.515, 0.047)
+mesh = SubResource("BoxMesh_shop_mesh8")
+material_override = SubResource("StandardMaterial3D_shop_mat4")
+
+[node name="CoffeeTag" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.41, 0.184)
+mesh = SubResource("BoxMesh_shop_mesh2")
+material_override = SubResource("StandardMaterial3D_shop_mat8")
+
+[node name="CoffeePrice" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.41, 0.188)
+double_sided = false
+modulate = Color(0.945098, 0.92549, 0.886275, 1)
+pixel_size = 0.0011
+font_size = 28
+outline_size = 0
+text = "Beans $11"
+
+[node name="TeaBags" type="Area3D" parent="."]
+script = ExtResource("1_retailsour")
+goods_kind = 2
+take_name = "an empty tea bag"
+plural_name = "tea bags"
+per_piece = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeaBags"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.02)
+shape = SubResource("BoxShape3D_shop_teabags")
+
+[node name="Stock" type="Node3D" parent="TeaBags"]
+
+[node name="Bag1" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(0.994522, 0, -0.104528, 0, 1, 0, 0.104528, 0, 0.994522, -0.5, 0.12, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh9")
+material_override = SubResource("StandardMaterial3D_shop_mat2")
+
+[node name="Fold1" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(0.994522, 0, -0.104528, 0, 1, 0, 0.104528, 0, 0.994522, -0.5, 0.186, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh10")
+material_override = SubResource("StandardMaterial3D_shop_mat3")
+
+[node name="Bag2" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.12, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh9")
+material_override = SubResource("StandardMaterial3D_shop_mat2")
+
+[node name="Fold2" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.186, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh10")
+material_override = SubResource("StandardMaterial3D_shop_mat3")
+
+[node name="Bag3" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, 0.994522, -0.1, 0.12, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh9")
+material_override = SubResource("StandardMaterial3D_shop_mat2")
+
+[node name="Fold3" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, 0.994522, -0.1, 0.186, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh10")
+material_override = SubResource("StandardMaterial3D_shop_mat3")
+
+[node name="Bag4" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(0.994522, 0, -0.104528, 0, 1, 0, 0.104528, 0, 0.994522, 0.1, 0.12, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh9")
+material_override = SubResource("StandardMaterial3D_shop_mat2")
+
+[node name="Fold4" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(0.994522, 0, -0.104528, 0, 1, 0, 0.104528, 0, 0.994522, 0.1, 0.186, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh10")
+material_override = SubResource("StandardMaterial3D_shop_mat3")
+
+[node name="Bag5" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.12, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh9")
+material_override = SubResource("StandardMaterial3D_shop_mat2")
+
+[node name="Fold5" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.186, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh10")
+material_override = SubResource("StandardMaterial3D_shop_mat3")
+
+[node name="Bag6" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, 0.994522, 0.5, 0.12, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh9")
+material_override = SubResource("StandardMaterial3D_shop_mat2")
+
+[node name="Fold6" type="MeshInstance3D" parent="TeaBags/Stock"]
+transform = Transform3D(0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, 0.994522, 0.5, 0.186, 0.02)
+mesh = SubResource("BoxMesh_shop_mesh10")
+material_override = SubResource("StandardMaterial3D_shop_mat3")
+
+[node name="TeaBagsTag" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.184)
+mesh = SubResource("BoxMesh_shop_mesh2")
+material_override = SubResource("StandardMaterial3D_shop_mat8")
+
+[node name="TeaBagsPrice" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0.188)
+double_sided = false
+modulate = Color(0.945098, 0.92549, 0.886275, 1)
+pixel_size = 0.0011
+font_size = 28
+outline_size = 0
+text = "Loose-leaf $9"
+
+[node name="Rail" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.28, 0.16)
+radius = 0.008
+height = 1.22
+sides = 8
+material = SubResource("StandardMaterial3D_shop_mat7")
+
+[node name="Header" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.155, 0.17)
+size = Vector3(1.24, 0.09, 0.02)
+material = SubResource("StandardMaterial3D_shop_mat1")
+
+[node name="Sign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.155, 0.184)
+double_sided = false
+modulate = Color(0.945098, 0.92549, 0.886275, 1)
+outline_modulate = Color(0.356863, 0.227451, 0.14902, 1)
+pixel_size = 0.0014
+font_size = 40
+outline_size = 8
+text = "Take one home"

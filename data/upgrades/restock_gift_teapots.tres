@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"restock_gift_teapots"
+display_name = "Gift Teapots"
+description = "Three little teapots for the Accessory Shelf."
+category = 0
+price = 39
+swatch_color = Color(0.65098, 0.827451, 0.847059, 1)
+sort_order = 21
+stock_item_id = &"gift_teapots"
+stock_amount = 3
+requires_upgrade_id = &"accessory_shelf"

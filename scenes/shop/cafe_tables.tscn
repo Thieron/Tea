@@ -168,7 +168,7 @@ stand_offset = Vector3(0, 0, 0.6)
 [node name="SpotW" parent="Table1" instance=ExtResource("6_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.176, 0.62, 0.02)
 seat_index = 10
-accepts = 65
+accepts = 193
 coaster_color = Color(0.65098, 0.827451, 0.847059, 1)
 
 [node name="ChairE" type="CSGCombiner3D" parent="Table1"]
@@ -243,7 +243,7 @@ stand_offset = Vector3(0, 0, 0.6)
 [node name="SpotE" parent="Table1" instance=ExtResource("6_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.176, 0.62, 0.02)
 seat_index = 11
-accepts = 65
+accepts = 193
 coaster_color = Color(0.65098, 0.827451, 0.847059, 1)
 
 [node name="Table2" type="Node3D" parent="."]
@@ -361,7 +361,7 @@ stand_offset = Vector3(0, 0, 0.6)
 [node name="SpotW" parent="Table2" instance=ExtResource("6_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.176, 0.62, 0.02)
 seat_index = 12
-accepts = 65
+accepts = 193
 coaster_color = Color(0.65098, 0.827451, 0.847059, 1)
 
 [node name="ChairE" type="CSGCombiner3D" parent="Table2"]
@@ -436,5 +436,5 @@ stand_offset = Vector3(0, 0, 0.6)
 [node name="SpotE" parent="Table2" instance=ExtResource("6_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.176, 0.62, 0.02)
 seat_index = 13
-accepts = 65
+accepts = 193
 coaster_color = Color(0.65098, 0.827451, 0.847059, 1)

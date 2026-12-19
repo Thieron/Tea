@@ -1,8 +1,8 @@
 class_name WallCalendar
 extends Interactable
 ## The calendar on the wall behind the counter (beside the menu board): this season's 21 days
-## with today circled and the days gone by crossed off, today's weather, and whether a rush is
-## expected. Use it to hear the details. Main shows them as a message (read_requested).
+## with today circled and the days gone by crossed off, and today's weather. Use it to hear the
+## details. Main shows them as a message (read_requested). (Rushes are a surprise: not shown.)
 
 signal read_requested(text: String)
 
@@ -39,7 +39,7 @@ func _on_interact(_player: Player) -> void:
 	read_requested.emit(get_summary())
 
 
-## "Spring, Day 3 of 21. Rainy today. Expect a lunch rush around 12:15 PM. Summer starts in 19 days."
+## "Spring, Day 3 of 21. Rainy today. Summer starts in 19 days."
 func get_summary() -> String:
 	var today: int = ShopClock.get_day_of_season()
 	var lines := PackedStringArray()
@@ -48,12 +48,6 @@ func get_summary() -> String:
 		date += " (Year %d)" % ShopClock.get_year()
 	lines.append(date + ".")
 	lines.append("%s today." % ShopClock.get_weather_name())
-	if ShopClock.is_rush_hour():
-		lines.append("The %s is on right now!" % ShopClock.rush_name.to_lower())
-	elif ShopClock.has_rush_today():
-		lines.append("Expect a %s." % ShopClock.get_rush_text().to_lower())
-	else:
-		lines.append("No rush expected today.")
 	var days_left := DAYS - today + 1
 	var next_season := Seasons.season_name(ShopClock.get_season() + 1)
 	if days_left <= 1:
@@ -85,9 +79,4 @@ func _refresh() -> void:
 		number.modulate = FADED_INK if i + 1 < today else INK
 		if i + 1 == today:
 			_today_ring.position = Vector3(cell.position.x, cell.position.y, _today_ring.position.z)
-	var footer := "Today: %s" % ShopClock.get_weather_name()
-	if ShopClock.is_rush_hour():
-		footer += "\nRush on now!"
-	elif ShopClock.has_rush_today():
-		footer += "\n%s ~%s" % [ShopClock.rush_name, ShopClock.format_time(ShopClock.rush_start)]
-	_footer.text = footer
+	_footer.text = "Today: %s" % ShopClock.get_weather_name()

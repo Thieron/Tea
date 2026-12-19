@@ -11,6 +11,7 @@ extends Node
 const SAVE_SECTION := "counter"
 const CUP_SCENE: PackedScene = preload("res://scenes/brewing/cup.tscn")
 const PLATE_SCENE: PackedScene = preload("res://scenes/brewing/plate.tscn")
+const GOOD_SCENE: PackedScene = preload("res://scenes/brewing/retail_good.tscn")
 
 ## Spot paths are saved relative to this node (the TeaShop root).
 @export var shop_root_path: NodePath = ^".."
@@ -83,6 +84,8 @@ func _restore() -> void:
 			item = CUP_SCENE.instantiate() as Cup
 		elif kind == Holdable.KIND_PLATE:
 			item = PLATE_SCENE.instantiate() as Plate
+		elif kind == Holdable.KIND_GOODS:
+			item = GOOD_SCENE.instantiate() as RetailGood
 		elif kind == Holdable.KIND_TIN:
 			item = tins.get(str(data.get("recipe", "")))
 			tins.erase(str(data.get("recipe", "")))

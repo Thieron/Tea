@@ -38,7 +38,7 @@ func _refresh() -> void:
 			lines.append("%s  $%d" % [recipe.display_name, recipe.base_price])
 	for addin: AddIn in GameManager.get_seasonal_addins(season):
 		if GameManager.is_addin_available(addin):
-			lines.append("+ %s syrup" % addin.display_name.to_lower())
+			lines.append("+ %s syrup  $%d" % [addin.display_name.to_lower(), MenuItem.ADD_ON_PRICE])
 	if lines.is_empty():
 		lines.append("Seasonal treats\ncoming soon!")
 	_items.text = "\n".join(lines)

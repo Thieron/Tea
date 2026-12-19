@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="UpgradeItem" format=3]
+
+[ext_resource type="Script" path="res://resources/upgrade_item.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"accessory_shelf"
+display_name = "Accessory Shelf"
+description = "A wooden shelf by the left wall with shop mugs, gift teapots, coffee beans and loose-leaf bags you fill from your tea tins. Some customers will buy one to take home. Comes with a starter stock."
+category = 1
+price = 160
+xp_cost = 50
+swatch_color = Color(0.788235, 0.658824, 0.470588, 1)
+sort_order = 39
+bonus_items = {&"gift_mugs": 6, &"gift_teapots": 2, &"tea_bags": 8, &"coffee_bags": 4}

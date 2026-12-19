@@ -2,6 +2,7 @@ class_name TeaTin
 extends Holdable
 ## A tin of one tea. The back shelf creates one for every unlocked tea.
 ## Carry it to the teapot and use the teapot to scoop leaves (or hold the teapot and use the tin).
+## Holding an empty take-home tea bag, use the tin to fill the bag with this tea.
 
 var recipe: TeaRecipe = null
 
@@ -27,6 +28,9 @@ func get_prompt(player: Player) -> String:
 	var teapot := player.held_item as Teapot
 	if teapot and recipe:
 		return teapot.scoop_prompt_for(self)
+	var bag := player.held_item as RetailGood
+	if bag and bag.is_empty_bag() and recipe:
+		return "Fill the bag with %s" % RetailItem.leaf_name(recipe)
 	return super.get_prompt(player)
 
 
@@ -34,6 +38,9 @@ func can_interact(player: Player) -> bool:
 	var teapot := player.held_item as Teapot
 	if teapot:
 		return is_focusable(player) and teapot.can_scoop(self)
+	var bag := player.held_item as RetailGood
+	if bag and bag.is_empty_bag():
+		return is_focusable(player) and recipe != null
 	return super.can_interact(player)
 
 
@@ -41,6 +48,10 @@ func _on_interact(player: Player) -> void:
 	var teapot := player.held_item as Teapot
 	if teapot:
 		teapot.scoop(self)
+		return
+	var bag := player.held_item as RetailGood
+	if bag and bag.is_empty_bag():
+		bag.fill_with(self)
 		return
 	super._on_interact(player)
 

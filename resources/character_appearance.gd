@@ -15,10 +15,10 @@ enum EyeStyle { ROUND, WIDE, HAPPY, SLEEPY }
 enum Mouth { SMILE, GRIN, CALM }
 enum Cheeks { BLUSH, FRECKLES, NONE }
 enum FacialHair { NONE, MUSTACHE, BEARD, GOATEE }
-enum Top { TEE, SWEATER, HOODIE, COLLAR }
+enum Top { TEE, SWEATER, HOODIE, COLLAR, COAT }
 enum ApronStyle { FULL, HALF, NONE }
 enum Bottoms { TROUSERS, SHORTS, SKIRT }
-enum Accessory { NONE, GLASSES, BEANIE, CAP, FLOWER, BOW, HEADPHONES }
+enum Accessory { NONE, GLASSES, BEANIE, CAP, FLOWER, BOW, HEADPHONES, SCARF, SUN_HAT }
 
 const SKIN_TONES := [
 	"fbe3d1", "f1c9a5", "e0ac8a", "c68642", "a26a42", "8d5524", "6b3f24", "4a2a1a",
@@ -63,8 +63,34 @@ const ACCESSORY_COLORS := [
 @export var pants_color: Color = Color("3e4a7a")
 @export var shoe_color: Color = Color("3b2a20")
 @export var accessory: Accessory = Accessory.NONE
-## Glasses frames, hats, flower petals, bow, headphones.
+## Glasses frames, hats, flower petals, bow, headphones, scarf.
 @export var accessory_color: Color = Color("2b2b2b")
+
+## What people wear outside in each season (Seasons.Season order), as weights. A customer's
+## outfit is picked from these, so winter brings coats and scarves and summer sun hats and shorts.
+const SEASON_TOPS := [
+	{Top.TEE: 30, Top.COLLAR: 25, Top.HOODIE: 20, Top.SWEATER: 15, Top.COAT: 10},
+	{Top.TEE: 55, Top.COLLAR: 25, Top.HOODIE: 10, Top.SWEATER: 5, Top.COAT: 5},
+	{Top.SWEATER: 30, Top.HOODIE: 25, Top.COAT: 20, Top.COLLAR: 15, Top.TEE: 10},
+	{Top.COAT: 38, Top.SWEATER: 32, Top.HOODIE: 20, Top.COLLAR: 6, Top.TEE: 4},
+]
+const SEASON_BOTTOMS := [
+	{Bottoms.TROUSERS: 55, Bottoms.SKIRT: 30, Bottoms.SHORTS: 15},
+	{Bottoms.SHORTS: 40, Bottoms.SKIRT: 30, Bottoms.TROUSERS: 30},
+	{Bottoms.TROUSERS: 70, Bottoms.SKIRT: 25, Bottoms.SHORTS: 5},
+	{Bottoms.TROUSERS: 85, Bottoms.SKIRT: 15},
+]
+const SEASON_ACCESSORIES := [
+	{Accessory.NONE: 42, Accessory.FLOWER: 14, Accessory.BOW: 10, Accessory.CAP: 10, Accessory.GLASSES: 12,
+		Accessory.HEADPHONES: 6, Accessory.SCARF: 6},
+	{Accessory.NONE: 36, Accessory.SUN_HAT: 24, Accessory.CAP: 14, Accessory.GLASSES: 10, Accessory.FLOWER: 10,
+		Accessory.HEADPHONES: 6},
+	{Accessory.NONE: 40, Accessory.SCARF: 18, Accessory.BEANIE: 12, Accessory.CAP: 8, Accessory.GLASSES: 12,
+		Accessory.HEADPHONES: 6, Accessory.BOW: 4},
+	{Accessory.NONE: 24, Accessory.SCARF: 36, Accessory.BEANIE: 26, Accessory.GLASSES: 8, Accessory.HEADPHONES: 6},
+]
+## Hats: hair is tucked under them (the model shows each hairstyle's "UnderHat" version).
+const HATS := [Accessory.BEANIE, Accessory.CAP, Accessory.SUN_HAT]
 
 
 # --- Names ------------------------------------------------------------------
@@ -110,8 +136,15 @@ static func palette(hex_codes: Array) -> Array[Color]:
 
 # --- Randomize --------------------------------------------------------------
 
+static func is_hat(value: Accessory) -> bool:
+	return HATS.has(value)
+
+
 ## A random look. with_apron = false for customers and passersby (they aren't baristas).
-func randomize_look(rng: RandomNumberGenerator = null, with_apron: bool = true) -> void:
+## season (a Seasons.Season, or -1 for any) dresses them for the time of year, and wet = rain or
+## snow (coats and hoods, no sun hats).
+func randomize_look(rng: RandomNumberGenerator = null, with_apron: bool = true, season: int = -1,
+		wet: bool = false) -> void:
 	if rng == null:
 		rng = RandomNumberGenerator.new()  # New generators get a random seed.
 	skin_tone = _pick(rng, SKIN_TONES)
@@ -145,6 +178,36 @@ func randomize_look(rng: RandomNumberGenerator = null, with_apron: bool = true) 
 		accessory = Accessory.NONE
 	else:
 		accessory = rng.randi_range(1, Accessory.size() - 1) as Accessory
+	if season >= 0 and season < SEASON_TOPS.size():
+		_dress_for(rng, season, wet)
+	# Big, tall hair doesn't fit under a hat, so random people skip the hat (you still can).
+	if is_hat(accessory) and (hair_style == HairStyle.AFRO or hair_style == HairStyle.SPIKY):
+		accessory = Accessory.SCARF if season == 3 else Accessory.NONE
+
+
+## Seasonal wardrobe for customers and people outside.
+func _dress_for(rng: RandomNumberGenerator, season: int, wet: bool) -> void:
+	var tops: Dictionary = SEASON_TOPS[season].duplicate()
+	var extras: Dictionary = SEASON_ACCESSORIES[season].duplicate()
+	if wet:
+		tops[Top.COAT] = int(tops.get(Top.COAT, 0)) + 30
+		tops[Top.HOODIE] = int(tops.get(Top.HOODIE, 0)) + 15
+		extras.erase(Accessory.SUN_HAT)
+	top = _weighted(rng, tops) as Top
+	bottoms = _weighted(rng, SEASON_BOTTOMS[season]) as Bottoms
+	accessory = _weighted(rng, extras) as Accessory
+
+
+static func _weighted(rng: RandomNumberGenerator, weights: Dictionary) -> int:
+	var total := 0
+	for value: int in weights:
+		total += int(weights[value])
+	var roll := rng.randi_range(1, maxi(total, 1))
+	for value: int in weights:
+		roll -= int(weights[value])
+		if roll <= 0:
+			return value
+	return int(weights.keys()[0])
 
 
 static func _pick(rng: RandomNumberGenerator, hex_codes: Array) -> Color:

@@ -359,13 +359,13 @@ material_override = SubResource("StandardMaterial3D_lounge_mat3")
 [node name="SofaSpot1" parent="CoffeeTable" instance=ExtResource("6_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.38, 0.06)
 seat_index = 30
-accepts = 65
+accepts = 193
 coaster_color = Color(0.945098, 0.92549, 0.886275, 1)
 
 [node name="SofaSpot2" parent="CoffeeTable" instance=ExtResource("6_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.38, 0.06)
 seat_index = 31
-accepts = 65
+accepts = 193
 coaster_color = Color(0.945098, 0.92549, 0.886275, 1)
 
 [node name="Armchair" type="CSGCombiner3D" parent="."]
@@ -465,7 +465,7 @@ material = ExtResource("2_counterwoo")
 [node name="ArmchairSpot" parent="SideTable" instance=ExtResource("6_servingspo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4775, 0)
 seat_index = 32
-accepts = 65
+accepts = 193
 coaster_color = Color(0.945098, 0.92549, 0.886275, 1)
 
 [node name="FloorLamp" type="Node3D" parent="."]

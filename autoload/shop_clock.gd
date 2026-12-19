@@ -5,8 +5,9 @@ extends Node
 ## Seasons: 21 days each, spring -> summer -> autumn -> winter (see Seasons). Each new day rolls
 ## its weather from the season's odds; it stays the same all day and is saved with the clock.
 ##
-## Rushes: some days (not every day) have a busy spell (a morning, lunch, afternoon or dinner
-## rush) when customers pour in. It's rolled each morning, saved, and shown on the wall calendar.
+## Rushes: some days (not every day) a busy spell starts at a random time while you're open and
+## customers pour in. It's a surprise: nothing shows or announces it, the shop just gets busy
+## (and busy customers tip a little more). Rolled each morning and saved, but never shown.
 ##
 ## How a day works:
 ##  - Flip the sign by the door to OPEN to start the day. The clock jumps to opening time.
@@ -54,14 +55,9 @@ const MIN_OPEN_LENGTH: int = 2 * 60
 const HOURS_STEP: int = 30
 ## Closing early still lets you reopen the same day if at least this much time is left.
 const REOPEN_GRACE: int = 15
-## Possible rushes: name, start (minutes after midnight), length in minutes. A rush only happens if
-## it fits inside today's opening hours; it can start up to half an hour earlier or later.
-const RUSH_WINDOWS := [
-	["Morning rush", 8 * 60, 75],
-	["Lunch rush", 12 * 60, 90],
-	["Afternoon rush", 15 * 60 + 30, 75],
-	["Dinner rush", 18 * 60, 60],
-]
+## How long a rush lasts, in minutes (picked at random between these).
+const RUSH_MIN_LENGTH: int = 40
+const RUSH_MAX_LENGTH: int = 90
 ## No rushes on the first days, while you're finding your feet.
 const FIRST_RUSH_DAY: int = 3
 
@@ -308,20 +304,16 @@ func _roll_rush() -> void:
 	rng.seed = hash([_weather_seed, day, "rush"])
 	if rng.randf() >= Seasons.rush_chance(get_season(), weather):
 		return
-	var options: Array = []
-	for window: Array in RUSH_WINDOWS:
-		var start := int(window[1])
-		if start >= open_minute + 30 and start + int(window[2]) <= close_minute:
-			options.append(window)
-	if options.is_empty():
+	# Any time of the open day, as long as it fits before closing.
+	var length := rng.randi_range(RUSH_MIN_LENGTH, RUSH_MAX_LENGTH)
+	var latest := close_minute - length
+	var earliest := open_minute + 20
+	if latest <= earliest:
 		return
-	var pick: Array = options[rng.randi_range(0, options.size() - 1)]
-	var length := int(pick[2])
-	var start_at := int(pick[1]) + rng.randi_range(-2, 2) * 15
-	start_at = clampi(start_at, open_minute + 15, close_minute - length)
+	var start_at := rng.randi_range(earliest, latest)
 	rush_start = start_at
 	rush_end = start_at + length
-	rush_name = str(pick[0])
+	rush_name = "Rush"
 
 
 func _roll_weather() -> void:

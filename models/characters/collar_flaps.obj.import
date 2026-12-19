@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d3r771vrcj7v3"
+path="res://.godot/imported/collar_flaps.obj-5497f5bd53ba30b78db3e65cfe1637df.mesh"
+
+[deps]
+
+files=["res://.godot/imported/collar_flaps.obj-5497f5bd53ba30b78db3e65cfe1637df.mesh"]
+
+source_file="res://models/characters/collar_flaps.obj"
+dest_files=["res://.godot/imported/collar_flaps.obj-5497f5bd53ba30b78db3e65cfe1637df.mesh", "res://.godot/imported/collar_flaps.obj-5497f5bd53ba30b78db3e65cfe1637df.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

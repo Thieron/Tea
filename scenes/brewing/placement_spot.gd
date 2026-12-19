@@ -14,7 +14,7 @@ signal item_removed(item: Holdable)
 const COASTER_HEIGHT: float = 0.006
 
 ## Which kinds of item can go here.
-@export_flags("Cup", "Teapot", "Tin", "Kettle", "Coffee Pot", "Milk Pitcher", "Plate") var accepts: int = Holdable.ALL_KINDS
+@export_flags("Cup", "Teapot", "Tin", "Kettle", "Coffee Pot", "Milk Pitcher", "Plate", "Goods") var accepts: int = Holdable.ALL_KINDS
 @export var show_coaster: bool = true
 @export var coaster_color: Color = Color("f1ece2")
 ## Added to the prompt, e.g. "on the prep mat".
